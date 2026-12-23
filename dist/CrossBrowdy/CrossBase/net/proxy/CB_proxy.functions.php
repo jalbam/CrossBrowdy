@@ -27,19 +27,19 @@
             foreach ($value as $index => $valueReal)
             {
                 //Decodes and trims it:
-				if ($getOrPost === "GET") { $valueReal = urldecode($valueReal); }
+				//if ($getOrPost === "GET") { $valueReal = urldecode($valueReal); }
 				if ($trim) { $valueReal = trim($valueReal); }
 				$value[$index] = $valueReal;
         
                 //If necessary (magic_quotes_gpc is enabled), removes the dashes:
-                if (function_exists("get_magic_quotes_gpc") && get_magic_quotes_gpc()) { $value[$index] = stripslashes($valueReal); }
+				if ((!function_exists('version_compare') || version_compare(PHP_VERSION, '7.4.0', '<')) && function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc()) { $value[$index] = stripslashes($valueReal); }
             }
         }
         //...otherwise, it is a normal variable:
         else
         {
 			//Decodes and trims it:
-			if ($getOrPost === "GET") { $value = urldecode($value); }
+			//if ($getOrPost === "GET") { $value = urldecode($value); }
 			if ($trim) { $value = trim($value); }
 
 			//If necessary (magic_quotes_gpc is enabled), removes the dashes:
@@ -341,7 +341,7 @@
 
 	//Calls an external page (by desired request method) and sends desired data:
 	//* TODO: add support for multiple asynchronous requests using curl_multi_* functions.
-	function getSslPage($url, $method = "POST", $fields, $header = NULL, $forceJSON = FALSE, $getHeadersResponse = FALSE, $callbackOk = NULL, $callbackError = NULL, $callbackHeaders = NULL, $allowedSuccessStatuses = NULL, $headersForceOneDimension = FALSE, $headersForceOneDimensionValues = FALSE)
+	function getSslPage($url, $method = "POST", $fields = "", $header = NULL, $forceJSON = FALSE, $getHeadersResponse = FALSE, $callbackOk = NULL, $callbackError = NULL, $callbackHeaders = NULL, $allowedSuccessStatuses = NULL, $headersForceOneDimension = FALSE, $headersForceOneDimensionValues = FALSE)
 	{
 		$method = strtoupper($method);
 		$fields = trim($fields);

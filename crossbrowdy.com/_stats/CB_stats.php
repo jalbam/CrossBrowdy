@@ -101,12 +101,16 @@
 			if ($file)
 			{
 				fwrite($file, "<?php\r\n");
-					if ($addHeader) { fwrite($file, "\t\$x = 0;\r\n"); }
-					fwrite($file, "\t\$stats[\$x][\"CB_VERSION\"] = \"" . addslashes($cb) . "\";\r\n");
-					fwrite($file, "\t\$stats[\$x][\"timestamp_local\"] = \"" . addslashes($time) . "\";\r\n");
-					fwrite($file, "\t\$stats[\$x][\"url\"] = \"" . addslashes($url) . "\";\r\n");
-					fwrite($file, "\t\$stats[\$x][\"timestamp_server\"] = \"" . addslashes(time()) . "\";\r\n");
-					fwrite($file, "\t\$stats[\$x][\"server_array\"] = \"" . addslashes(json_encode($server)) . "\";\r\n");
+					if ($addHeader)
+					{
+						fwrite($file, "\tif (realpath(__FILE__) === realpath(\$_SERVER[\"SCRIPT_FILENAME\"])) { header(\"HTTP/1.1 403 Forbidden\"); exit(\"Access denied.\"); }");
+						fwrite($file, "\t\$x = 0;\r\n");
+					}
+					fwrite($file, "\t\$stats[\$x][\"CB_VERSION\"] = " . var_export((string) $cb, true) . ";\r\n");
+					fwrite($file, "\t\$stats[\$x][\"timestamp_local\"] = " . var_export((string) $time, true) . ";\r\n");
+					fwrite($file, "\t\$stats[\$x][\"url\"] = " . var_export((string) $url, true) . ";\r\n");
+					fwrite($file, "\t\$stats[\$x][\"timestamp_server\"] = " . addslashes(time()) . ";\r\n");
+					fwrite($file, "\t\$stats[\$x][\"server_array\"] = " . var_export(json_encode($server), true) . ";\r\n");
 					fwrite($file, "\t\$x++;\r\n");
 				fwrite($file, "?>\r\n");
 				

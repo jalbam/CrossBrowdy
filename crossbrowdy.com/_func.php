@@ -30,7 +30,7 @@
             foreach ($value as $index => $valueReal)
             {
                 //Decodes and trims it:
-				if ($getOrPost === "GET") { $valueReal = urldecode($valueReal); }
+				//if ($getOrPost === "GET") { $valueReal = urldecode($valueReal); }
 				if ($trim) { $valueReal = trim($valueReal); }
 				$value[$index] = $valueReal;
         
@@ -42,7 +42,7 @@
         else
         {
 			//Decodes and trims it:
-			if ($getOrPost === "GET") { $value = urldecode($value); }
+			//if ($getOrPost === "GET") { $value = urldecode($value); }
 			if ($trim) { $value = trim($value); }
 
 			//If necessary (magic_quotes_gpc is enabled), removes the dashes:

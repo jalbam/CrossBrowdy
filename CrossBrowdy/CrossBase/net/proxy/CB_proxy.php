@@ -34,22 +34,22 @@
 		if (CB_PROXY_DEBUG_MODE) { $errorMessage = "URL not sent!"; }
 		endRequest(400, $errorMessage);
 	}
-	$url = urldecode($url);
 	
 	//If there are any restrictions defined, applies them if necessary:
-	if (isset($allowedURLs) && is_array($allowedURLs))
+	if (isset($allowedURLs) && is_array($allowedURLs) && sizeof($allowedURLs) > 0)
 	{
 		function searchURLmatch($urlToCheck, $URLsArray)
 		{
-			foreach ($URLsArray as $URLLoop)
+			foreach ($URLsArray as $urlLoop)
 			{
-				$URLLoop = trim($URLLoop);
-				if ($URLLoop === "" || strpos($urlToCheck, $URLLoop) !== false) { return true; }
+				$urlLoop = trim($urlLoop);
+				if ($urlLoop === "" || (strpos($urlToCheck, "?") === false && $urlToCheck === $urlLoop) || (strpos($urlToCheck, "?") !== false && strstr($urlToCheck, "?", true) === $urlLoop)) { return true; }
+				else if (strpos($urlLoop, "*") !== false && strstr($urlLoop, "*", true) === substr($urlToCheck, 0, strpos($urlLoop, "*"))) { return true; }
 			}
 			return false;
 		}
 		//If the URL requested if not found in the allowed ones for any domain, exits:
-		if (is_array($allowedURLs) && sizeof($allowedURLs) > 0 && searchURLmatch($url, $allowedURLs) === false)
+		if (searchURLmatch($url, $allowedURLs) === false)
 		{
 			endRequest(403, "This proxy does not allow to request this URL. Please, configure the '\$allowedURLs' array in the 'CB_proxy.config.php' file to solve this.");
 		}

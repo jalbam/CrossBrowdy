@@ -18,8 +18,10 @@
 	$allowedURLs = Array
 	(
 		//The URLs requested will only be allowed when contain the following strings (they just need to contain them, do not need to match exactly so be careful with false positives):
-		"crossbrowdy.com",
-		"dhtmlgames.com"
+		"https://crossbrowdy.com/*", //Asterisk for allowing any URL which starts with the text before it (only one asterisk supported and always at the end).
+		"http://crossbrowdy.com/*",
+		"https://dhtmlgames.com/",
+		"http://dhtmlgames.com/"
 	);
 	
 	//TODO: Think about implementing a way to define forbidden URLs.

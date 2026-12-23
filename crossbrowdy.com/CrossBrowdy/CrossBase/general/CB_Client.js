@@ -10,16 +10,17 @@
  * @namespace
  * @todo Think about implementing a getDocumentParents function (similar to {@link CB_Client.getWindowParents}).
  * @todo Think about implementing "onClose" event (to fire when app/web is going to be closed).
+ * @todo Think about implementing isRunningOnCordova and isRunningOnCapacitor.
  */
 var CB_Client = function() { return CB_Client; };
 {
-	CB_Client.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Client.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	
 	//Initializes all values:
 	CB_Client.init = function()
 	{
-		//If this is the fist time:
+		//If this is the first time:
 		if (CB_Client.initialized) { return CB_Client; }
 
 		//The object has been initialized:
@@ -54,17 +55,22 @@ var CB_Client = function() { return CB_Client; };
 	CB_Client._getLanguagesPreferred =
 		function(allowNavigatorLanguages, PHPAcceptedLanguagesFirst)
 		{
-			if (typeof(PHPAcceptedLanguagesFirst) !== true && PHPAcceptedLanguagesFirst !== false) { PHPAcceptedLanguagesFirst = CB_Configuration[CB_BASE_NAME].CB_Client_PHPAcceptedLanguagesFirst_DEFAULT; }
+			if (PHPAcceptedLanguagesFirst !== true && PHPAcceptedLanguagesFirst !== false) { PHPAcceptedLanguagesFirst = CB_Configuration[CB_BASE_NAME].CB_Client_PHPAcceptedLanguagesFirst_DEFAULT; }
 			if (PHPAcceptedLanguagesFirst && typeof(CB_PHPAcceptedLanguages) !== "undefined" && CB_isArray(CB_PHPAcceptedLanguages) && CB_PHPAcceptedLanguages.length > 0) { return CB_PHPAcceptedLanguages; }
 			if (allowNavigatorLanguages !== true && allowNavigatorLanguages !== false) { allowNavigatorLanguages = CB_Configuration[CB_BASE_NAME].CB_Client_allowNavigatorLanguages_DEFAULT; }
-			if (allowNavigatorLanguages && window.navigator.languages) { return window.navigator.languages; }
-			var languages = [];
-			if (window.navigator.language && CB_indexOf(languages, window.navigator.language) === -1) { languages[languages.length] = window.navigator.language; }
-			if (window.navigator.userLanguage && CB_indexOf(languages, window.navigator.userLanguage) === -1) { languages[languages.length] = window.navigator.userLanguage; }
-			if (window.navigator.browserLanguage && CB_indexOf(languages, window.navigator.browserLanguage) === -1) { languages[languages.length] = window.navigator.browserLanguage; }
-			if (window.navigator.systemLanguage && CB_indexOf(languages, window.navigator.systemLanguage) === -1) { languages[languages.length] = window.navigator.systemLanguage; }
-			if (languages.length > 0) { return languages; }
-			else { return [CB_Configuration[CB_BASE_NAME].CB_Client_language_DEFAULT]; }
+			
+			if (window.navigator)
+			{
+				if (allowNavigatorLanguages && window.navigator.languages) { return window.navigator.languages; }
+				var languages = [];
+				if (window.navigator.language && CB_indexOf(languages, window.navigator.language) === -1) { languages[languages.length] = window.navigator.language; }
+				if (window.navigator.userLanguage && CB_indexOf(languages, window.navigator.userLanguage) === -1) { languages[languages.length] = window.navigator.userLanguage; }
+				if (window.navigator.browserLanguage && CB_indexOf(languages, window.navigator.browserLanguage) === -1) { languages[languages.length] = window.navigator.browserLanguage; }
+				if (window.navigator.systemLanguage && CB_indexOf(languages, window.navigator.systemLanguage) === -1) { languages[languages.length] = window.navigator.systemLanguage; }
+				if (languages.length > 0) { return languages; }
+			}
+			
+			return [CB_Configuration[CB_BASE_NAME].CB_Client_language_DEFAULT];
 		};
 		
 	/**
@@ -138,7 +144,7 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.getVersionMain = CB_Client.getBrowserVersionMain = function()
 	{
-		return parseInt(CB_Client.getBrowserVersion().split(".")[0]);
+		return parseInt(CB_Client.getBrowserVersion().split(".")[0]) || 0;
 	}
 
 
@@ -198,14 +204,15 @@ var CB_Client = function() { return CB_Client; };
 		try
 		{
 			//If defined, we use window.top to get the topmost window:
-			if (typeof(window.top) !== "undefined" && window.top !== null) { windowBase = window.top; }
-			//...otherwise, we get all the parents and chose the last one (which will be the topmost):
-			else
-			{
-				var windowParents = CB_Client.getWindowParents();
-				windowBase = windowParents[windowParents.length - 1];
-			}
+			if (typeof(window.top) !== "undefined" && window.top !== null && window.top.document) { windowBase = window.top; } //Tries to read window.top.document to fire any possible error.
 		} catch(E) {}
+		
+		//If the base continues being same, we get all the parents and choose the last one (which will be the topmost):
+		if (windowBase === window.self)
+		{
+			var windowParents = CB_Client.getWindowParents();
+			windowBase = windowParents[windowParents.length - 1];
+		}
 
 		CB_Client._getWindowBaseReturnCache = windowBase;
 		
@@ -287,14 +294,17 @@ var CB_Client = function() { return CB_Client; };
 	/**
 	 * Tells whether [CSS3]{@link https://developer.mozilla.org/en-US/docs/Web/CSS/CSS3} [transform]{@link https://developer.mozilla.org/en-US/docs/Web/CSS/transform} is supported natively or not.
 	 *  @function
-	 *  @returns {boolean}
+	 *  @returns {boolean|undefined} It could return undefined at first on some clients when [document.body]{@link https://developer.mozilla.org/es/docs/Web/API/Document/body} is not ready.
 	 */
 	CB_Client.supportsCSS3Transform = function()
 	{
 		if (typeof(CB_Client._supportsCSS3TransformReturnCache) === "undefined" || CB_Client._supportsCSS3TransformReturnCache === null)
 		{
-			var documentBodyStyle = document.body.style;
-			CB_Client._supportsCSS3TransformReturnCache = (typeof(documentBodyStyle.transform) !== "undefined" || typeof(documentBodyStyle.WebkitTransform) !== "undefined" || typeof(documentBodyStyle.MozTransform) !== "undefined"  || typeof(documentBodyStyle.OTransform) !== "undefined" || typeof(documentBodyStyle.MsTransform) !== "undefined" || typeof(documentBodyStyle.KhtmlTransform) !== "undefined");
+			if (document && document.body && document.body.style)
+			{
+				var documentBodyStyle = document.body.style;
+				CB_Client._supportsCSS3TransformReturnCache = (typeof(documentBodyStyle.transform) !== "undefined" || typeof(documentBodyStyle.WebkitTransform) !== "undefined" || typeof(documentBodyStyle.MozTransform) !== "undefined"  || typeof(documentBodyStyle.OTransform) !== "undefined" || typeof(documentBodyStyle.MsTransform) !== "undefined" || typeof(documentBodyStyle.KhtmlTransform) !== "undefined");
+			}
 		}
 		
 		return CB_Client._supportsCSS3TransformReturnCache;
@@ -320,7 +330,7 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.getPHPVersion = function(asString)
 	{
-		if (typeof(CB_PHPVersion) === "undefined") { CB_PHPVersion = 0; }
+		if (typeof(CB_PHPVersion) === "undefined") { CB_Client.getWindow(false).CB_PHPVersion = 0; }
 		return asString ? (CB_PHPVersion + "") : (CB_PHPVersion + "").split(".");
 	}
 
@@ -367,7 +377,7 @@ var CB_Client = function() { return CB_Client; };
 		}
 		catch(E)
 		{
-			if (navigator.plugins["Silverlight Plug-In"])
+			if (navigator && navigator.plugins && navigator.plugins["Silverlight Plug-In"])
 			{
 				isSilverlightInstalled = true;
 			}
@@ -386,7 +396,7 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.getSilverlightVersion = function(asString)
 	{
-		if (navigator.plugins["Silverlight Plug-In"] && navigator.plugins["Silverlight Plug-In"].description && CB_isString(navigator.plugins["Silverlight Plug-In"].description) && CB_trim(navigator.plugins["Silverlight Plug-In"].description) !== "")
+		if (navigator && navigator.plugins && navigator.plugins["Silverlight Plug-In"] && navigator.plugins["Silverlight Plug-In"].description && CB_isString(navigator.plugins["Silverlight Plug-In"].description) && CB_trim(navigator.plugins["Silverlight Plug-In"].description) !== "")
 		{
 			return asString ? navigator.plugins["Silverlight Plug-In"].description : navigator.plugins["Silverlight Plug-In"].description.replace(CB_regularExpressionString("-", true, true), ".").split(".");
 		}
@@ -413,7 +423,7 @@ var CB_Client = function() { return CB_Client; };
 			catch(E) { isFlashInstalled = false; }
 		}
 
-		if (!isFlashInstalled && typeof(navigator.mimeTypes) !== "undefined")
+		if (!isFlashInstalled && navigator && typeof(navigator.mimeTypes) !== "undefined")
 		{
 			var mime = navigator.mimeTypes['application/x-shockwave-flash']
 			if (typeof(mime) !== "undefined" && mime !== null && mime.enabledPlugin)
@@ -422,7 +432,7 @@ var CB_Client = function() { return CB_Client; };
 			}
 		}
 		
-		if (!isFlashInstalled && typeof(navigator.plugins) !== "undefined")
+		if (!isFlashInstalled && navigator && typeof(navigator.plugins) !== "undefined")
 		{
 			var plugin = navigator.plugins["Shockwave Flash"];
 			isFlashInstalled = !!plugin;
@@ -527,7 +537,7 @@ var CB_Client = function() { return CB_Client; };
 	}
 
 
-	CB_Client._isRunningOnElctronReturnCache = null;
+	CB_Client._isRunningOnElectronReturnCache = null;
 	/**
 	 * Tells whether the script is running on [Electron (Electron.js)]{@link https://electronjs.org/} or not.
 	 *  @function
@@ -551,7 +561,7 @@ var CB_Client = function() { return CB_Client; };
 	 *  @function
 	 *  @param {boolean} [allowWindowCloseFallback=true] - Defines whether to allow using the [window.close]{@link https://developer.mozilla.org/en-US/docs/Web/API/Window/close} method as a fallback.
 	 *  @param {boolean} [allowRedirectionFallback=true] - Defines whether to redirect the current client as a fallback (to the URL defined in the "redirectionAddress" parameter).
-	 *  @param {boolean} [redirectionAddress='about:blank'] - Defines the URL where the current client will be redirected to in the case that the window cannot be closed. Only used if the "allowRedirectionFallback" parameter is set to true.
+	 *  @param {string} [redirectionAddress='about:blank'] - Defines the URL where the current client will be redirected to in the case that the window cannot be closed. Only used if the "allowRedirectionFallback" parameter is set to true.
 	 *  @todo Have in mind iframes (think about it).
 	 */
 	CB_Client.exit = function(allowWindowCloseFallback, allowRedirectionFallback, redirectionAddress)
@@ -649,8 +659,8 @@ var CB_Client = function() { return CB_Client; };
 					
 					var thisWindow = window.open(allowRedirectionFallback ? redirectionAddress : "", "_self", "", "true");
 					thisWindow.opener = top;
-					CB_windowCloseEncapsulated = thisWindow.close;
-					CB_windowCloseEncapsulated();
+					var CB_windowCloseEncapsulated = thisWindow.close;
+					CB_windowCloseEncapsulated.call(thisWindow);
 					
 					//if (navigator.userAgent.indexOf('MSIE') !== -1 && (navigator.appVersion.indexOf("MSIE 5") !== -1 || navigator.appVersion.indexOf("MSIE 6") !== -1))
 					//{
@@ -667,7 +677,7 @@ var CB_Client = function() { return CB_Client; };
 						//var thisWindow = CB_Client.getWindow(true).open(allowRedirectionFallback ? redirectionAddress : "", "_self", "", "true");
 						//thisWindow.opener = CB_Client.getWindow().top;
 						//CB_windowCloseEncapsulated = thisWindow.close;
-						//CB_windowCloseEncapsulated();
+						//CB_windowCloseEncapsulated.call(thisWindow);
 					//}
 				}
 				catch(E)
@@ -720,6 +730,7 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.redirectTo = function(address, getData, mindIframes)
 	{
+		address = address || "";
 		getData = CB_ltrim(CB_trim(getData), ["&", "?"]);
 		if (getData !== "")
 		{
@@ -761,12 +772,19 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.getAddressWithoutFile = function(address, fallbackURL, allowsLocal)
 	{
-		if (allowsLocal !== true && allowsLocal !== false) { allowsLocal = true; }
+		address = address || "";
+		if (allowsLocal !== false) { allowsLocal = true; }
 		
 		address = CB_trim(address);
-		address = CB_rtrim(address.substring(0, address.lastIndexOf("/")), "/") + "/";
+		address = address.split("?")[0].split("#")[0];
+		var protocolEnd = address.indexOf("://");
+		var lastSlash = address.lastIndexOf("/");
+		//address = CB_rtrim(address.substring(0, address.lastIndexOf("/")), "/");
+		//if (address !== "") { address += "/"; }
+		
+		address = (lastSlash >= (protocolEnd !== -1 ? protocolEnd + 3 : 0)) ? CB_rtrim(address.substring(0, lastSlash), "/") + "/" : (address !== "" ? address + "/" : "");
 
-		if (allowsLocal || address.indexOf("://localhost") === -1 && address.indexOf("://127.0.0.1") === -1 && address.indexOf("://192.168") === -1 || !CB_isString(fallbackURL))
+		if (allowsLocal || address.indexOf("://localhost") === -1 && address.indexOf("://127.0.0.1") === -1 && address.indexOf("://192.168") === -1 && address.indexOf("file://") === -1 || !CB_isString(fallbackURL))
 		{
 			return address;
 		}
@@ -797,13 +815,15 @@ var CB_Client = function() { return CB_Client; };
 	 */
 	CB_Client.getBoundingClientRectMargin = function(leftOrTop)
 	{
-		leftOrTop = leftOrTop.toLowerCase();
+		var margin = 0;
+
+		leftOrTop = typeof(leftOrTop) !== "string" ? "" : leftOrTop.toLowerCase();
 		if (leftOrTop === "" || leftOrTop !== "left" && leftOrTop !== "top") { leftOrTop = "left"; }
 
 		var getBoundingClientRectMarginDiv = CB_Elements.id("getBoundingClientRectMarginDiv");
 		if (getBoundingClientRectMarginDiv === null)
 		{
-			var getBoundingClientRectMarginDiv = document.createElement("div");
+			getBoundingClientRectMarginDiv = document.createElement("div");
 			getBoundingClientRectMarginDiv.id = "getBoundingClientRectMarginDiv";
 			getBoundingClientRectMarginDiv.style.position = "absolute";
 			getBoundingClientRectMarginDiv.style.width = getBoundingClientRectMarginDiv.style.height = "0px";
@@ -821,7 +841,6 @@ var CB_Client = function() { return CB_Client; };
 		if (typeof(getBoundingClientRectMarginDiv.getBoundingClientRect) !== "undefined" && getBoundingClientRectMarginDiv.getBoundingClientRect !== null)
 		{
 			var rectMargin = getBoundingClientRectMarginDiv.getBoundingClientRect();
-			var margin = 0;
 			if (typeof(rectMargin[leftOrTop]) !== "undefined" && rectMargin[leftOrTop] !== null && !isNaN(rectMargin[leftOrTop]))
 			{
 				margin = rectMargin[leftOrTop];
@@ -842,7 +861,7 @@ var CB_Client = function() { return CB_Client; };
 	/**
 	 * Tries to change the [document title]{@link https://developer.mozilla.org/en-US/docs/Web/API/Document/title} and returns it.
 	 *  @function
-	 *  @param {newTitle} newTitle - The desired new title.
+	 *  @param {string} newTitle - The desired new title.
 	 *  @returns {string}
 	 */
 	CB_Client.setTitle = function(newTitle)
@@ -855,8 +874,7 @@ var CB_Client = function() { return CB_Client; };
 			tagTitle = tagTitle[0];
 			try { tagTitle.innerHTML = newTitle; } catch(E) {} //Catch to avoid IE8 error.
 		}
-		titleCurrent = CB_Client.getTitle();
-		return titleCurrent;
+		return CB_Client.getTitle();
 	}
 
 

@@ -20,7 +20,8 @@ if (!Date.now) { Date.now = function() { return new Date().getTime(); } }
 
 	if
 	(
-		window.performance.timing && window.performance.timing.navigationStart &&
+		window.performance.timing &&
+		window.performance.timing.navigationStart &&
 		window.performance.mark &&
 		window.performance.clearMarks &&
 		window.performance.getEntriesByName
@@ -39,7 +40,7 @@ if (!Date.now) { Date.now = function() { return new Date().getTime(); } }
 
 		if (window.performance.timing && window.performance.timing.navigationStart)
 		{
-			nowOffset = window.performance.timing.navigationStart
+			nowOffset = window.performance.timing.navigationStart;
 		}
 
 		window.performance.now = function now()

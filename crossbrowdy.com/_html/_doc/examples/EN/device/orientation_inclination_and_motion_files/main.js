@@ -13,22 +13,22 @@ function main()
 		CB_Elements.insertContentById("orientation_supported", "Yes");
 
 		//Checks when the orientation changes:
-		var orientationChangedTimes = 0;
-		CB_Device.Orientation.onChange
-		(
+		var orientationChangedTimes = { "relative" : 0, "absolute" : 0 };
+		var orientationOnChangeFunction = function(data) //Data will be normalized automatically.
+		{
 			//Orientation is obtained successfully:
-			function(data) //Data will be normalized automatically.
-			{
-				var output =
-					"Times fired: " + (++orientationChangedTimes) + "\n" +
-					"Alpha: " + data.alpha + "\n" +
-					"Beta: " + data.beta + "\n" +
-					"Gamma: " + data.gamma + "\n" +
-					"Absolute: " + (data.absolute ? "yes" : "no");
-				CB_console(output);
-				CB_Elements.insertContentById("orientation_data", CB_nl2br(output));
-			}
-		);
+			var output =
+			"Times fired: " + (++orientationChangedTimes[data.absolute ? "absolute" : "relative"]) + "\n" +
+			"Alpha: " + data.alpha + "\n" +
+			"Beta: " + data.beta + "\n" +
+			"Gamma: " + data.gamma + "\n" +
+			"Quaternion: " + JSON.stringify(data.quaternion) + "\n" +
+			"Absolute: " + (data.absolute ? "yes" : "no");
+			CB_console(output);
+			CB_Elements.insertContentById("orientation_data" + (data.absolute ? "_absolute" : ""), CB_nl2br(output));		
+		};
+		CB_Device.Orientation.onChange(orientationOnChangeFunction); // Relative orientation.
+		CB_Device.Orientation.onChange(orientationOnChangeFunction, true); // Absolute orientation.
 	}
 	else
 	{

@@ -37,5 +37,5 @@
 	}
 	else
 	{
-		echo "File not found! Tried to get: " . $fileToDownload;
+		echo "File not found! Tried to get: " . htmlspecialchars($fileToDownload);
 	}

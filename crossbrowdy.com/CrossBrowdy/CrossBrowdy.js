@@ -22,7 +22,7 @@ var CB_NAME = "CrossBrowdy";
  *	@constant
  *  @type {string}
  */
-var CB_VERSION = "0.99.96.37";
+var CB_VERSION = "0.99.96.38";
 
 /**
  * Keeps the CrossBrowdy "this" context.

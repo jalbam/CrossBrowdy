@@ -116,6 +116,6 @@ function showError(error, dataType, watchID)
 	var output = error;
 	if (!isNaN(watchID)) { output = "[watchID=" + watchID + "] " + error; CB_console("watchID=" + watchID); }
 	CB_console(output);
-	CB_Elements.insertContentById("location_" + dataType, "ERROR: " + output);
+	CB_Elements.insertContentById("location_" + dataType, "ERROR: " + output + ", code: " + error.code + ", message: " + error.message);
 	
 }
