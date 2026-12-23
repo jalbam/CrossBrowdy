@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const baseUrlCode = "https://crossbrowdy.com/CrossBrowdy/";
-const baseUrlApi = "https://crossbrowdy.com/_html/_doc/api/";
+const baseUrlCode = "https://crossbrowdy.com";
+const baseUrlApi = "https://crossbrowdy.com";
 
 // 1. Load documentation_jsdoc_conf.json configuration
 const config = JSON.parse(fs.readFileSync('./documentation_jsdoc_conf.json', 'utf8'));
@@ -50,7 +50,6 @@ function getJsFiles(dir, baseDir = dir)
 		}
 		else if (entry.isFile() && entry.name.endsWith('.js'))
 		{
-			// Keep relative path with forward slashes (e.g., "Subfolder/CB_file.js")
 			const relativePath = path.relative(baseDir, fullPath).split(path.sep).join('/');
 			results.push(relativePath);
 		}
@@ -58,17 +57,31 @@ function getJsFiles(dir, baseDir = dir)
 	return results;
 }
 
-// 4. Gather files across all included folders and sort by depth, then alphabetically
+// 4. Gather files across all included folders and sort by folder tree (files in a folder first, then its subfolders)
 const jsFiles = includeDirs.flatMap(dir => getJsFiles(dir)).sort((a, b) =>
 {
-	const depthA = a.split('/').length;
-	const depthB = b.split('/').length;
+	const partsA = a.split('/');
+	const partsB = b.split('/');
+	const minLen = Math.min(partsA.length, partsB.length);
 
-	if (depthA !== depthB)
+	for (let i = 0; i < minLen; i++)
 	{
-		return depthA - depthB; // Fewer subfolders first
+		const isFileA = (i === partsA.length - 1);
+		const isFileB = (i === partsB.length - 1);
+
+		if (isFileA !== isFileB)
+		{
+			return isFileA ? -1 : 1;
+		}
+
+		const cmp = partsA[i].localeCompare(partsB[i], undefined, { sensitivity: 'base' });
+		if (cmp !== 0)
+		{
+			return cmp;
+		}
 	}
-	return a.localeCompare(b, undefined, { sensitivity: 'base' }); // Case-insensitive A -> Z
+
+	return partsA.length - partsB.length;
 });
 
 // 5. Build Markdown links keeping folder structure
@@ -77,24 +90,22 @@ const links = jsFiles.map(relPath =>
 	const fileName = path.basename(relPath);
 	const dirName = path.dirname(relPath);
 
-	// Trim filename from "CB_" to end, then re-attach folder path
 	const idx = fileName.indexOf('CB_');
 	const cleanFileName = idx !== -1 ? fileName.slice(idx) : fileName;
 	const label = dirName === '.' ? cleanFileName : `${dirName}/${cleanFileName}`;
 
-	// JSDoc flattens slashes to underscores in generated .js.html filenames
 	const jsdocHtmlTarget = `${relPath.replace(/\//g, '_')}.html`;
 
 	const linkToJs = baseUrlCode + label;
 	const linkToJsInHtml = baseUrlApi + jsdocHtmlTarget;
 
-	return "- [" + label + "](" + linkToJs + ") [\[html\]](" + linkToJsInHtml + ")";
+	return `- [${label}](${linkToJs}) [\\[html\\]](${linkToJsInHtml})`;
 }).join('\n');
 
 // 6. Update README.md
 const readmePath = config.opts?.readme || './README.md';
-let readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Source code\n';
-const sectionHeader = '\n\n## Source files';
+let readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+const sectionHeader = '\n\n# Source code files';
 const newSection = `${sectionHeader}\n${links}`;
 
 if (readme.includes(sectionHeader))
