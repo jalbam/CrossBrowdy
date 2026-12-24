@@ -1,0 +1,374 @@
+# CrossBrowdy
+
+> Multimedia JavaScript framework to create real cross-platform and hybrid game engines, games, emulators, multimedia libraries, and apps.
+
+
+## Documentation & Resources
+
+- [CrossBrowdy official website](https://crossbrowdy.com/): CrossBrowdy official web site.
+- [CrossBrowdy GitHub project](https://github.com/jalbam/CrossBrowdy): CrossBrowdy source code hosted on GitHub (includes its website).
+- [About CrossBrowdy](https://crossbrowdy.com/about): Information about CrossBrowdy framework.
+- [CrossBrowdy News](https://crossbrowdy.com/news): News about CrossBrowdy framework.
+- [Community & Get Involved](https://crossbrowdy.com/community): Information about CrossBrowdy open source community and how to get involved in the project.
+- [Download CrossBrowdy](https://crossbrowdy.com/download): Links to download CrossBrowdy framework files.
+- [Basic tutorial](https://crossbrowdy.com/guides#basic_tutorial): Step-by-step guide and documentation organized by module and topic.
+  - [Basic tutorial LLMS](https://crossbrowdy.com/llms-tutorial.txt)
+- [Examples](https://crossbrowdy.com/guides#examples): Live examples with direct links to their HTML, CSS, and JavaScript files.
+  - [Examples LLMS](https://crossbrowdy.com/llms-examples.txt)
+- [API and Source code](https://crossbrowdy.com/api): Annotated API documentation and raw JavaScript source files.
+  - [Source code LLMS](https://crossbrowdy.com/llms-source-code.txt)
+
+
+# CrossBrowdy - Tutorial
+
+> Basic tutorial showing how to use CrossBrowdy. Step-by-step guide and documentation for using CrossBrowdy, organized by module and topic. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+
+
+## General
+- [Getting started](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/getting_started_files/)
+- [Options](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/options_files/)
+- [Modules](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/modules_files/)
+- [More](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/more_files/)
+
+
+## Client
+- [Client detection](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/client_detection_files/)
+- [Language detection and management](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/language_detection_and_management_files/)
+- [Features and plug-in detection (CSS3, native canvas, Silverlight, Flash...)](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/features_and_plugin_detection_files/)
+- [Platform and back-end detection (PHP, Node.js, NW.js, Electron...)](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/platform_and_backend_detection_files/)
+- [Exiting the app and address management](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/exiting_app_and_address_management_files/)
+- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/others_files/)
+
+
+## Input
+- [Keyboard](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/keyboard_files/)
+- [TV remotes, gamepads and others with keyboard events](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/tv_remotes_gamepads_and_others_with_keyboard_events_files/)
+- [Controllers and Gamepads](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/controllers_and_gamepads_files/)
+- [Mouse](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/mouse_files/)
+- [Touch and gestures](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/touch_and_gestures_files/)
+- [Pointer](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/pointer_files/)
+
+
+## Device
+- [Geolocation (GPS, wifi and others)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/geolocation_files/)
+- [Orientation and inclination (compass / magnetometer, gyroscope)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/orientation_files/)
+- [Motion (accelerometer)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/motion_files/)
+- [Light sensor](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/light_sensor_files/)
+- [Proximity sensor](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/proximity_sensor_files/)
+- [Battery](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/battery_files/)
+- [Vibration](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/vibration_files/)
+- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/others_files/)
+
+
+## Networking
+- [HTTP parameters and hash](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/http_parameters_and_hash_files/)
+- [Fetch](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/fetch_files/)
+- [XHR (AJAX) and XDR (Cross-domain requests)](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/xhr_and_xdr_files/)
+- [REST](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/rest_files/)
+- [WebSockets](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/websockets_files/)
+
+
+## Data
+- [Numbers, Formatting and Base conversion](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/numbers_formatting_and_base_conversion_files/)
+- [Strings and Template rendering](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/strings_and_template_rendering_files/)
+- [Arrays](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/arrays_files/)
+- [Objects and JSON](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/objects_and_json_files/)
+- [Cookies and local storage](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/cookies_and_local_storage_files/)
+- [Compression](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/compression_files/)
+- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/others_files/)
+
+
+## Image
+- [Screen](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/screen_files/)
+- [Canvas and emulation](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/canvas_files/)
+- [Graphic sprites](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/graphic_sprites_files/)
+- [Graphic sprites scene](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/graphic_sprites_scene_files/)
+
+
+## Audio
+- [Web Audio API and emulation](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/web_audio_api_files/)
+- [Support detection](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/support_detection_files/)
+- [Audio files](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_files_files/)
+- [Audio files cache](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_files_cache_files/)
+- [Audio sprites](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_sprites_files/)
+- [Audio sprites pool](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_sprites_pool_files/)
+- [Speaker](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/speaker_files/)
+- [Sound FX](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/sound_fx_files/)
+- [Music composition](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/music_composition_files/)
+- [Processing and synthesizing](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/processing_and_synthesizing_files/)
+
+
+## Others
+- [DOM elements](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/dom_elements_files/)
+- [Events](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/events_files/)
+- [Collisions](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/collisions_files/)
+- [Statistics](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/statistics_files/)
+- [More](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/more_files/)
+
+
+# CrossBrowdy - Examples
+
+> List of examples using CrossBrowdy. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+
+
+## General
+
+### [Hello, World!](https://crossbrowdy.com/_html/_doc/examples/EN/general/hello_world_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/general/hello_world_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/general/hello_world_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/general/hello_world_files/main.js)
+
+
+## Client
+
+### [Languages, features, plug-ins, platform and back-end](https://crossbrowdy.com/_html/_doc/examples/EN/client/languages_features_plugins_platform_backend_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/client/languages_features_plugins_platform_backend_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/client/languages_features_plugins_platform_backend_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/client/languages_features_plugins_platform_backend_files/main.js)
+
+### [Exiting the app and address management](https://crossbrowdy.com/_html/_doc/examples/EN/client/exiting_app_and_address_management_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/client/exiting_app_and_address_management_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/client/exiting_app_and_address_management_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/client/exiting_app_and_address_management_files/main.js)
+
+
+## Input
+
+### [Keyboard, TV remotes, gamepads and other controllers](https://crossbrowdy.com/_html/_doc/examples/EN/input/keyboard_tv_remotes_gamepads_and_other_controllers_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/input/keyboard_tv_remotes_gamepads_and_other_controllers_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/input/keyboard_tv_remotes_gamepads_and_other_controllers_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/input/keyboard_tv_remotes_gamepads_and_other_controllers_files/main.js)
+
+### [Mouse, Touch and Pointer](https://crossbrowdy.com/_html/_doc/examples/EN/input/mouse_touch_and_pointer_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/input/mouse_touch_and_pointer_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/input/mouse_touch_and_pointer_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/input/mouse_touch_and_pointer_files/main.js)
+
+### [Touch gestures](https://crossbrowdy.com/_html/_doc/examples/EN/input/touch_gestures_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/input/touch_gestures_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/input/touch_gestures_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/input/touch_gestures_files/main.js)
+
+
+## Device
+
+### [Geolocation](https://crossbrowdy.com/_html/_doc/examples/EN/device/geolocation_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/device/geolocation_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/device/geolocation_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/device/geolocation_files/main.js)
+
+### [Orientation, inclination and motion](https://crossbrowdy.com/_html/_doc/examples/EN/device/orientation_inclination_and_motion_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/device/orientation_inclination_and_motion_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/device/orientation_inclination_and_motion_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/device/orientation_inclination_and_motion_files/main.js)
+
+### [Light and proximity sensors](https://crossbrowdy.com/_html/_doc/examples/EN/device/sensors_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/device/sensors_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/device/sensors_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/device/sensors_files/main.js)
+
+### [Battery](https://crossbrowdy.com/_html/_doc/examples/EN/device/battery_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/device/battery_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/device/battery_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/device/battery_files/main.js)
+
+### [Vibration and others](https://crossbrowdy.com/_html/_doc/examples/EN/device/vibration_and_others_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/device/vibration_and_others_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/device/vibration_and_others_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/device/vibration_and_others_files/main.js)
+
+
+## Networking
+
+### [Fetch](https://crossbrowdy.com/_html/_doc/examples/EN/networking/fetch_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/networking/fetch_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/networking/fetch_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/networking/fetch_files/main.js)
+
+### [XHR (AJAX) and XDR (Cross-domain requests)](https://crossbrowdy.com/_html/_doc/examples/EN/networking/xhr_and_xdr_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/networking/xhr_and_xdr_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/networking/xhr_and_xdr_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/networking/xhr_and_xdr_files/main.js)
+
+### [REST](https://crossbrowdy.com/_html/_doc/examples/EN/networking/rest_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/networking/rest_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/networking/rest_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/networking/rest_files/main.js)
+
+### [WebSockets](https://crossbrowdy.com/_html/_doc/examples/EN/networking/websockets_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/networking/websockets_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/networking/websockets_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/networking/websockets_files/main.js)
+
+
+## Data
+
+### [Numbers, Formatting and Base conversion](https://crossbrowdy.com/_html/_doc/examples/EN/data/numbers_formatting_and_base_conversion_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/data/numbers_formatting_and_base_conversion_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/data/numbers_formatting_and_base_conversion_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/data/numbers_formatting_and_base_conversion_files/main.js)
+
+### [Strings and Template rendering](https://crossbrowdy.com/_html/_doc/examples/EN/data/strings_and_template_rendering_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/data/strings_and_template_rendering_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/data/strings_and_template_rendering_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/data/strings_and_template_rendering_files/main.js)
+
+### [Arrays, Objects and JSON](https://crossbrowdy.com/_html/_doc/examples/EN/data/arrays_objects_and_json_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/data/arrays_objects_and_json_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/data/arrays_objects_and_json_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/data/arrays_objects_and_json_files/main.js)
+
+### [Cookies and local storage](https://crossbrowdy.com/_html/_doc/examples/EN/data/cookies_and_local_storage_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/data/cookies_and_local_storage_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/data/cookies_and_local_storage_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/data/cookies_and_local_storage_files/main.js)
+
+### [Compression](https://crossbrowdy.com/_html/_doc/examples/EN/data/compression_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/data/compression_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/data/compression_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/data/compression_files/main.js)
+
+
+## Image
+
+### [Screen](https://crossbrowdy.com/_html/_doc/examples/EN/image/screen_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/image/screen_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/image/screen_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/image/screen_files/main.js)
+
+### [Canvas and emulation](https://crossbrowdy.com/_html/_doc/examples/EN/image/canvas_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/image/canvas_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/image/canvas_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/image/canvas_files/main.js)
+
+### [Graphic sprites scene](https://crossbrowdy.com/_html/_doc/examples/EN/image/graphic_sprites_scene_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/image/graphic_sprites_scene_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/image/graphic_sprites_scene_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/image/graphic_sprites_scene_files/main.js)
+
+
+## Audio
+
+### [Support detection](https://crossbrowdy.com/_html/_doc/examples/EN/audio/support_detection_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/audio/support_detection_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/audio/support_detection_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/audio/support_detection_files/main.js)
+
+### [Audio sprites pool and Speaker](https://crossbrowdy.com/_html/_doc/examples/EN/audio/audio_sprites_pool_and_speaker_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/audio/audio_sprites_pool_and_speaker_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/audio/audio_sprites_pool_and_speaker_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/audio/audio_sprites_pool_and_speaker_files/main.js)
+
+### [Sound FX](https://crossbrowdy.com/_html/_doc/examples/EN/audio/sound_fx_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/audio/sound_fx_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/audio/sound_fx_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/audio/sound_fx_files/main.js)
+
+### [Music composition](https://crossbrowdy.com/_html/_doc/examples/EN/audio/music_composition_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/audio/music_composition_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/audio/music_composition_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/audio/music_composition_files/main.js)
+
+### [Processing and synthesizing](https://crossbrowdy.com/_html/_doc/examples/EN/audio/processing_and_synthesizing_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/audio/processing_and_synthesizing_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/audio/processing_and_synthesizing_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/audio/processing_and_synthesizing_files/main.js)
+
+
+## Others
+
+### [Collisions](https://crossbrowdy.com/_html/_doc/examples/EN/others/collisions_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/others/collisions_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/others/collisions_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/others/collisions_files/main.js)
+
+### [Symmetric intervals](https://crossbrowdy.com/_html/_doc/examples/EN/others/symmetric_intervals_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/others/symmetric_intervals_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/others/symmetric_intervals_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/others/symmetric_intervals_files/main.js)
+
+
+## Advanced
+
+### [Graphic rendering engine](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/main.js)
+- [rendering_engine.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/rendering_engine.js)
+- [rendering_engine_module.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/graphic_rendering_engine_files/rendering_engine_module.js)
+
+### [Simple game engine](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/main.css)
+- [game_engine.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/game_engine.js)
+- [game_engine_module.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/game_engine_module.js)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/simple_game_engine_files/main.js)
+
+### [Balloon popping game](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/balloon_popping_game_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/balloon_popping_game_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/balloon_popping_game_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/balloon_popping_game_files/main.js)
+
+### [Pong game](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/pong_game_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/pong_game_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/pong_game_files/main.css)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/pong_game_files/main.js)
+
+### [Sokoban game](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/sokoban_game_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/sokoban_game_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/sokoban_game_files/main.css)
+- [levels.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/sokoban_game_files/levels.js)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/sokoban_game_files/main.js)
+
+### [CHIP-8 emulator](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/)
+- [index.html](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/index.html)
+- [main.css](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/main.css)
+- [cpu.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/cpu.js)
+- [main.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/main.js)
+- [rom_loader.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/rom_loader.js)
+- [roms_data.js](https://crossbrowdy.com/_html/_doc/examples/EN/advanced/chip_8_emulator_files/roms_data.js)
+
+
+# CrossBrowdy - Source Code
+
+> Direct links to the annotated API documentation (HTML) and raw JavaScript source files (`[raw]`) for the CrossBrowdy framework. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+
+## Source code files
+- [CrossBrowdy.js](https://crossbrowdy.com/_html/_doc/api/CrossBrowdy.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBrowdy.js)
+- [CrossBase/CrossBase.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_CrossBase.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/CrossBase.js)
+- [CrossBase/audiovisual/audio/CB_AudioDetector.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioDetector.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioDetector.js)
+- [CrossBase/audiovisual/audio/CB_AudioFile_API_AAPI.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFile_API_AAPI.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFile_API_AAPI.js)
+- [CrossBase/audiovisual/audio/CB_AudioFile_API_ACMP.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFile_API_ACMP.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFile_API_ACMP.js)
+- [CrossBase/audiovisual/audio/CB_AudioFile_API_SM2.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFile_API_SM2.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFile_API_SM2.js)
+- [CrossBase/audiovisual/audio/CB_AudioFile_API_WAAPI.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFile_API_WAAPI.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFile_API_WAAPI.js)
+- [CrossBase/audiovisual/audio/CB_AudioFile.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFile.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFile.js)
+- [CrossBase/audiovisual/audio/CB_AudioFileCache.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFileCache.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFileCache.js)
+- [CrossBase/audiovisual/audio/CB_AudioFileSprites.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFileSprites.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFileSprites.js)
+- [CrossBase/audiovisual/audio/CB_AudioFileSpritesPool.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_AudioFileSpritesPool.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_AudioFileSpritesPool.js)
+- [CrossBase/audiovisual/audio/CB_Speaker.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_audio_CB_Speaker.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/audio/CB_Speaker.js)
+- [CrossBase/audiovisual/image/CB_GraphicSprites.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_image_CB_GraphicSprites.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/image/CB_GraphicSprites.js)
+- [CrossBase/audiovisual/image/CB_GraphicSpritesScene.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_image_CB_GraphicSpritesScene.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/image/CB_GraphicSpritesScene.js)
+- [CrossBase/audiovisual/image/CB_Screen.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_image_CB_Screen.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/image/CB_Screen.js)
+- [CrossBase/audiovisual/image/canvas/CB_Canvas.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_audiovisual_image_canvas_CB_Canvas.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/audiovisual/image/canvas/CB_Canvas.js)
+- [CrossBase/device/CB_Device.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_device_CB_Device.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/device/CB_Device.js)
+- [CrossBase/general/CB_Arrays.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_Arrays.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_Arrays.js)
+- [CrossBase/general/CB_Client.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_Client.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_Client.js)
+- [CrossBase/general/CB_Collisions.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_Collisions.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_Collisions.js)
+- [CrossBase/general/CB_data.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_data.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_data.js)
+- [CrossBase/general/CB_Elements.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_Elements.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_Elements.js)
+- [CrossBase/general/CB_Events.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_Events.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_Events.js)
+- [CrossBase/general/CB_others.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_general_CB_others.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/general/CB_others.js)
+- [CrossBase/input/CB_Keyboard.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_CB_Keyboard.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/CB_Keyboard.js)
+- [CrossBase/input/CB_Mouse.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_CB_Mouse.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/CB_Mouse.js)
+- [CrossBase/input/CB_Pointer.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_CB_Pointer.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/CB_Pointer.js)
+- [CrossBase/input/CB_Touch.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_CB_Touch.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/CB_Touch.js)
+- [CrossBase/input/controllers/CB_Controllers_Proprietary_WII_U.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_controllers_CB_Controllers_Proprietary_WII_U.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/controllers/CB_Controllers_Proprietary_WII_U.js)
+- [CrossBase/input/controllers/CB_Controllers_Proprietary_WII.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_controllers_CB_Controllers_Proprietary_WII.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/controllers/CB_Controllers_Proprietary_WII.js)
+- [CrossBase/input/controllers/CB_Controllers.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_input_controllers_CB_Controllers.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/input/controllers/CB_Controllers.js)
+- [CrossBase/net/CB_Net.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_net_CB_Net.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/net/CB_Net.js)
+- [CrossBase/net/fetch/CB_Net_Fetch.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_net_fetch_CB_Net_Fetch.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/net/fetch/CB_Net_Fetch.js)
+- [CrossBase/net/REST/CB_Net_REST.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_net_REST_CB_Net_REST.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/net/REST/CB_Net_REST.js)
+- [CrossBase/net/sockets/CB_Net_Sockets.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_net_sockets_CB_Net_Sockets.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/net/sockets/CB_Net_Sockets.js)
+- [CrossBase/net/XHR/CB_Net_XHR.js](https://crossbrowdy.com/_html/_doc/api/CrossBase_net_XHR_CB_Net_XHR.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBase/net/XHR/CB_Net_XHR.js)
+
+

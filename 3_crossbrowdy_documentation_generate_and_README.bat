@@ -1,8 +1,5 @@
 @echo OFF
 
-REM Adds source code files links to the README.md:
-call node _scripts/insert_js_files_links_into_readme.js
-
 REM Copies README.md to the README website:
 copy /y README.md README_website
 

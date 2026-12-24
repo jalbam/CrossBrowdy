@@ -20,7 +20,8 @@
 	}
 	$links .= "\r\n\t\t";
 
-	$indexTemplateFile = file_exists("_scripts/examples_index_template.html") ? "_scripts/examples_index_template.html" : "examples_index_template.html";
+	$indexTemplateFileName = "examples_index_template.html";
+	$indexTemplateFile = file_exists("_scripts/" . $indexTemplateFileName) ? "_scripts/" . $indexTemplateFileName : $indexTemplateFileName;
 	if (!file_exists($indexTemplateFile)) { echo "Template index.html file ('" . $indexTemplateFile . "') not found!"; return; }
 
 	$indexTemplate = file_get_contents($indexTemplateFile);

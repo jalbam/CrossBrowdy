@@ -2,8 +2,8 @@
 <widget xmlns   = "http://www.w3.org/ns/widgets"
         xmlns:gap   = "http://phonegap.com/ns/1.0"
         id          = "crossbrowdy"
-        versionCode = "999633"
-        version     = "0.99.96.33" >
+        versionCode = "0999638"
+        version     = "0.99.96.38" >
 
 	<!-- versionCode is optional and Android only -->
 	

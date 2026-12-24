@@ -1,0 +1,19 @@
+# CrossBrowdy
+
+> Multimedia JavaScript framework to create real cross-platform and hybrid game engines, games, emulators, multimedia libraries, and apps.
+
+
+## Documentation & Resources
+
+- [CrossBrowdy official website](https://crossbrowdy.com/): CrossBrowdy official web site.
+- [CrossBrowdy GitHub project](https://github.com/jalbam/CrossBrowdy): CrossBrowdy source code hosted on GitHub (includes its website).
+- [About CrossBrowdy](https://crossbrowdy.com/about): Information about CrossBrowdy framework.
+- [CrossBrowdy News](https://crossbrowdy.com/news): News about CrossBrowdy framework.
+- [Community & Get Involved](https://crossbrowdy.com/community): Information about CrossBrowdy open source community and how to get involved in the project.
+- [Download CrossBrowdy](https://crossbrowdy.com/download): Links to download CrossBrowdy framework files.
+- [Basic tutorial](https://crossbrowdy.com/guides#basic_tutorial): Step-by-step guide and documentation organized by module and topic.
+  - [Basic tutorial LLMS](https://crossbrowdy.com/llms-tutorial.txt)
+- [Examples](https://crossbrowdy.com/guides#examples): Live examples with direct links to their HTML, CSS, and JavaScript files.
+  - [Examples LLMS](https://crossbrowdy.com/llms-examples.txt)
+- [API and Source code](https://crossbrowdy.com/api): Annotated API documentation and raw JavaScript source files.
+  - [Source code LLMS](https://crossbrowdy.com/llms-source-code.txt)

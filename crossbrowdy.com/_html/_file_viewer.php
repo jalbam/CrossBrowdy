@@ -70,7 +70,7 @@
 		
 		if (file_exists($dirPath))
 		{
-			$files = scandir("_html/_doc/" . $category . "/" . $language . "/" . $subcategory . "/" . $topic . "_files/");
+			$files = scandir($dirPath);
 
 			$indexHTMLPosition = array_search("index.html", $files);
 			$onlineLinkingAdvice = "\r\n\t\t&lt;!-- Note: it is recommended to download CrossBrowdy instead of hotlinking the online version. This is just for the example! --&gt;";
@@ -80,22 +80,23 @@
 				//$output = str_replace("../../../../../../CrossBrowdy", "CrossBrowdy", $fileCode);
 				$output = str_replace("../../../../../../CrossBrowdy/", $projectURLDefault . "CrossBrowdy/", $fileCode);
 				
-				$output = str_replace
+				$stringsToExtend = Array
 				(
 					"&lt;!-- Loads FlashCanvas (Flash emulation) before CrossBrowdy. Needed also to use ExplorerCanvas (VML emulation) without problems: --&gt;",
-					"&lt;!-- Loads FlashCanvas (Flash emulation) before CrossBrowdy. Needed also to use ExplorerCanvas (VML emulation) without problems: --&gt;" . $onlineLinkingAdvice,
-					$output
+					"&lt;!-- Loads CrossBrowdy.js (main file): --&gt;"
 				);
-
-				$output = str_replace
-				(
-					"&lt;!-- Loads CrossBrowdy.js (main file): --&gt;",
-					"&lt;!-- Loads CrossBrowdy.js (main file): --&gt;" . $onlineLinkingAdvice,
-					$output
-				);
+				
+				foreach ($stringsToExtend as $stringToExtend)
+				{
+					$output = str_replace
+					(
+						$stringToExtend,
+						$stringToExtend . $onlineLinkingAdvice,
+						$output
+					);				
+				}
 								
 				$output = str_replace("../../../../../../guides", "/guides", $output);
-				
 			}
 
 			$output .= getFilesCode("html", $files, "language-html", Array("index.html"));
