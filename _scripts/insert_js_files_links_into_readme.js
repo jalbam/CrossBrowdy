@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const baseUrlCode = "https://crossbrowdy.com";
-const baseUrlApi = "https://crossbrowdy.com";
+const baseUrlCode = "https://crossbrowdy.com/CrossBrowdy/";
+const baseUrlApi = "https://crossbrowdy.com/_html/_doc/api/";
 
 // 1. Load documentation_jsdoc_conf.json configuration
 const config = JSON.parse(fs.readFileSync('./documentation_jsdoc_conf.json', 'utf8'));
