@@ -37,3 +37,6 @@ RewriteRule ^([^\.]+)$ $1.php [NC,L,END]
 
 DefaultType application/x-httpd-php
 DirectoryIndex index.php index.html
+
+AddType text/plain .txt
+AddCharset UTF-8 .txt
