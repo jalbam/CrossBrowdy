@@ -4,82 +4,82 @@
 
 
 ## General
-- [Getting started](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/getting_started_files/)
-- [Options](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/options_files/)
-- [Modules](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/modules_files/)
-- [More](https://crossbrowdy.com/_html/_doc/tutorial/EN/general/more_files/)
+- [Getting started](https://crossbrowdy.com/basic_tutorial/general/getting_started/)
+- [Options](https://crossbrowdy.com/basic_tutorial/general/options/)
+- [Modules](https://crossbrowdy.com/basic_tutorial/general/modules/)
+- [More](https://crossbrowdy.com/basic_tutorial/general/more/)
 
 
 ## Client
-- [Client detection](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/client_detection_files/)
-- [Language detection and management](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/language_detection_and_management_files/)
-- [Features and plug-in detection (CSS3, native canvas, Silverlight, Flash...)](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/features_and_plugin_detection_files/)
-- [Platform and back-end detection (PHP, Node.js, NW.js, Electron...)](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/platform_and_backend_detection_files/)
-- [Exiting the app and address management](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/exiting_app_and_address_management_files/)
-- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/client/others_files/)
+- [Client detection](https://crossbrowdy.com/basic_tutorial/client/client_detection/)
+- [Language detection and management](https://crossbrowdy.com/basic_tutorial/client/language_detection_and_management/)
+- [Features and plug-in detection (CSS3, native canvas, Silverlight, Flash...)](https://crossbrowdy.com/basic_tutorial/client/features_and_plugin_detection/)
+- [Platform and back-end detection (PHP, Node.js, NW.js, Electron...)](https://crossbrowdy.com/basic_tutorial/client/platform_and_backend_detection/)
+- [Exiting the app and address management](https://crossbrowdy.com/basic_tutorial/client/exiting_app_and_address_management/)
+- [Others](https://crossbrowdy.com/basic_tutorial/client/others/)
 
 
 ## Input
-- [Keyboard](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/keyboard_files/)
-- [TV remotes, gamepads and others with keyboard events](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/tv_remotes_gamepads_and_others_with_keyboard_events_files/)
-- [Controllers and Gamepads](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/controllers_and_gamepads_files/)
-- [Mouse](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/mouse_files/)
-- [Touch and gestures](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/touch_and_gestures_files/)
-- [Pointer](https://crossbrowdy.com/_html/_doc/tutorial/EN/input/pointer_files/)
+- [Keyboard](https://crossbrowdy.com/basic_tutorial/input/keyboard/)
+- [TV remotes, gamepads and others with keyboard events](https://crossbrowdy.com/basic_tutorial/input/tv_remotes_gamepads_and_others_with_keyboard_events/)
+- [Controllers and Gamepads](https://crossbrowdy.com/basic_tutorial/input/controllers_and_gamepads/)
+- [Mouse](https://crossbrowdy.com/basic_tutorial/input/mouse/)
+- [Touch and gestures](https://crossbrowdy.com/basic_tutorial/input/touch_and_gestures/)
+- [Pointer](https://crossbrowdy.com/basic_tutorial/input/pointer/)
 
 
 ## Device
-- [Geolocation (GPS, wifi and others)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/geolocation_files/)
-- [Orientation and inclination (compass / magnetometer, gyroscope)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/orientation_files/)
-- [Motion (accelerometer)](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/motion_files/)
-- [Light sensor](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/light_sensor_files/)
-- [Proximity sensor](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/proximity_sensor_files/)
-- [Battery](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/battery_files/)
-- [Vibration](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/vibration_files/)
-- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/device/others_files/)
+- [Geolocation (GPS, wifi and others)](https://crossbrowdy.com/basic_tutorial/device/geolocation/)
+- [Orientation and inclination (compass / magnetometer, gyroscope)](https://crossbrowdy.com/basic_tutorial/device/orientation/)
+- [Motion (accelerometer)](https://crossbrowdy.com/basic_tutorial/device/motion/)
+- [Light sensor](https://crossbrowdy.com/basic_tutorial/device/light_sensor/)
+- [Proximity sensor](https://crossbrowdy.com/basic_tutorial/device/proximity_sensor/)
+- [Battery](https://crossbrowdy.com/basic_tutorial/device/battery/)
+- [Vibration](https://crossbrowdy.com/basic_tutorial/device/vibration/)
+- [Others](https://crossbrowdy.com/basic_tutorial/device/others/)
 
 
 ## Networking
-- [HTTP parameters and hash](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/http_parameters_and_hash_files/)
-- [Fetch](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/fetch_files/)
-- [XHR (AJAX) and XDR (Cross-domain requests)](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/xhr_and_xdr_files/)
-- [REST](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/rest_files/)
-- [WebSockets](https://crossbrowdy.com/_html/_doc/tutorial/EN/networking/websockets_files/)
+- [HTTP parameters and hash](https://crossbrowdy.com/basic_tutorial/networking/http_parameters_and_hash/)
+- [Fetch](https://crossbrowdy.com/basic_tutorial/networking/fetch/)
+- [XHR (AJAX) and XDR (Cross-domain requests)](https://crossbrowdy.com/basic_tutorial/networking/xhr_and_xdr/)
+- [REST](https://crossbrowdy.com/basic_tutorial/networking/rest/)
+- [WebSockets](https://crossbrowdy.com/basic_tutorial/networking/websockets/)
 
 
 ## Data
-- [Numbers, Formatting and Base conversion](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/numbers_formatting_and_base_conversion_files/)
-- [Strings and Template rendering](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/strings_and_template_rendering_files/)
-- [Arrays](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/arrays_files/)
-- [Objects and JSON](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/objects_and_json_files/)
-- [Cookies and local storage](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/cookies_and_local_storage_files/)
-- [Compression](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/compression_files/)
-- [Others](https://crossbrowdy.com/_html/_doc/tutorial/EN/data/others_files/)
+- [Numbers, Formatting and Base conversion](https://crossbrowdy.com/basic_tutorial/data/numbers_formatting_and_base_conversion/)
+- [Strings and Template rendering](https://crossbrowdy.com/basic_tutorial/data/strings_and_template_rendering/)
+- [Arrays](https://crossbrowdy.com/basic_tutorial/data/arrays/)
+- [Objects and JSON](https://crossbrowdy.com/basic_tutorial/data/objects_and_json/)
+- [Cookies and local storage](https://crossbrowdy.com/basic_tutorial/data/cookies_and_local_storage/)
+- [Compression](https://crossbrowdy.com/basic_tutorial/data/compression/)
+- [Others](https://crossbrowdy.com/basic_tutorial/data/others/)
 
 
 ## Image
-- [Screen](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/screen_files/)
-- [Canvas and emulation](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/canvas_files/)
-- [Graphic sprites](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/graphic_sprites_files/)
-- [Graphic sprites scene](https://crossbrowdy.com/_html/_doc/tutorial/EN/image/graphic_sprites_scene_files/)
+- [Screen](https://crossbrowdy.com/basic_tutorial/image/screen/)
+- [Canvas and emulation](https://crossbrowdy.com/basic_tutorial/image/canvas/)
+- [Graphic sprites](https://crossbrowdy.com/basic_tutorial/image/graphic_sprites/)
+- [Graphic sprites scene](https://crossbrowdy.com/basic_tutorial/image/graphic_sprites_scene/)
 
 
 ## Audio
-- [Web Audio API and emulation](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/web_audio_api_files/)
-- [Support detection](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/support_detection_files/)
-- [Audio files](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_files_files/)
-- [Audio files cache](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_files_cache_files/)
-- [Audio sprites](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_sprites_files/)
-- [Audio sprites pool](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/audio_sprites_pool_files/)
-- [Speaker](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/speaker_files/)
-- [Sound FX](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/sound_fx_files/)
-- [Music composition](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/music_composition_files/)
-- [Processing and synthesizing](https://crossbrowdy.com/_html/_doc/tutorial/EN/audio/processing_and_synthesizing_files/)
+- [Web Audio API and emulation](https://crossbrowdy.com/basic_tutorial/audio/web_audio_api/)
+- [Support detection](https://crossbrowdy.com/basic_tutorial/audio/support_detection/)
+- [Audio files](https://crossbrowdy.com/basic_tutorial/audio/audio_files/)
+- [Audio files cache](https://crossbrowdy.com/basic_tutorial/audio/audio_files_cache/)
+- [Audio sprites](https://crossbrowdy.com/basic_tutorial/audio/audio_sprites/)
+- [Audio sprites pool](https://crossbrowdy.com/basic_tutorial/audio/audio_sprites_pool/)
+- [Speaker](https://crossbrowdy.com/basic_tutorial/audio/speaker/)
+- [Sound FX](https://crossbrowdy.com/basic_tutorial/audio/sound_fx/)
+- [Music composition](https://crossbrowdy.com/basic_tutorial/audio/music_composition/)
+- [Processing and synthesizing](https://crossbrowdy.com/basic_tutorial/audio/processing_and_synthesizing/)
 
 
 ## Others
-- [DOM elements](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/dom_elements_files/)
-- [Events](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/events_files/)
-- [Collisions](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/collisions_files/)
-- [Statistics](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/statistics_files/)
-- [More](https://crossbrowdy.com/_html/_doc/tutorial/EN/others/more_files/)
+- [DOM elements](https://crossbrowdy.com/basic_tutorial/others/dom_elements/)
+- [Events](https://crossbrowdy.com/basic_tutorial/others/events/)
+- [Collisions](https://crossbrowdy.com/basic_tutorial/others/collisions/)
+- [Statistics](https://crossbrowdy.com/basic_tutorial/others/statistics/)
+- [More](https://crossbrowdy.com/basic_tutorial/others/more/)

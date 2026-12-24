@@ -6,9 +6,9 @@
 	include_once "crossbrowdy.com/_config.php";
 
 	$language = "EN";
-	$pathToFiles = "_html/_doc/" . $category . "/" . $language . "/";
-	$linkToFiles = $projectURLDefault . $pathToFiles;
-	$pathToFiles = "crossbrowdy.com/" . $pathToFiles;
+	$pathToFilesAfterDomain = "_html/_doc/" . $category . "/" . $language . "/";
+	$linkToFiles = $projectURLDefault . $category . "/";
+	$pathToFiles = "crossbrowdy.com/" . $pathToFilesAfterDomain;
 	
 	$description .= " Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.";
 
@@ -43,7 +43,7 @@
 	//Shows all files:
 	function getFilesAll($subcategory, $topic)
 	{
-		global $pathToFiles, $linkToFiles, $dirPath, $category, $language, $projectURLDefault, $linkToFile;
+		global $pathToFiles, $pathToFilesAfterDomain, $linkToFiles, $dirPath, $category, $language, $projectURLDefault, $linkToFile;
 		
 		$dirPath = $pathToFiles . $subcategory . "/" . $topic . "_files/";
 		
@@ -51,7 +51,7 @@
 		
 		if (file_exists($dirPath))
 		{
-			$linkToFile = $linkToFiles .  $subcategory . "/" . $topic . "_files/";
+			$linkToFile = $projectURLDefault . $pathToFilesAfterDomain .  $subcategory . "/" . $topic . "_files/";
 			
 			$files = scandir($dirPath);
 			
@@ -82,7 +82,7 @@
 			$links .= "\n\n\n## " . $subcategoryArray["subcategory"][$language];
 			foreach ($subcategoryArray["topics"] as $topic => $topicsArray)
 			{
-				$linkLoop = $linkToFiles . $subcategory . "/" . $topic . "_files/";
+				$linkLoop = $linkToFiles . $subcategory . "/" . $topic . "/";
 				$files = getFilesAll($subcategory, $topic);
 				$bulletOrTopic = trim($files) === "" ? "-" : "\n###";
 				$links .= "\n" . $bulletOrTopic . " [" . $topicsArray[$language] . "](" . $linkLoop . ")";

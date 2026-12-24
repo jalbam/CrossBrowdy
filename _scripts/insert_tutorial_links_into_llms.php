@@ -1,5 +1,5 @@
 <?php
-	$category = "tutorial";
+	$category = "basic_tutorial";
 	$title = "CrossBrowdy - Tutorial";
 	$description = "Basic tutorial showing how to use CrossBrowdy. Step-by-step guide and documentation for using CrossBrowdy, organized by module and topic.";
 
