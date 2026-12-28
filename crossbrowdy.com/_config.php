@@ -329,6 +329,20 @@
 	
 	$menuOptionsHidden = Array("basic_tutorial", "examples");
 	
+	$llmsFiles = Array();
+	$llmsDirectory = "./";
+	$files = scandir($llmsDirectory);
+	foreach ($files as $file)
+	{
+		$fileExtension = explode(".", $file);
+		if (sizeof($fileExtension) === 1) { continue; }
+		$fileNameWithoutExtension = implode("", array_slice($fileExtension, 0, -1));
+		$fileExtension = $fileExtension[sizeof($fileExtension)-1];
+		if (strtolower($fileExtension) === "txt" && str_starts_with(strtolower($fileNameWithoutExtension), 'llms'))
+		{
+			$llmsFiles[] = $file;
+		}
+	}
 	
 	//Others:
 	define("CATEGORY_DEFAULT", "index");

@@ -646,7 +646,7 @@ function setPointerEvents()
 			pointerCoordinates.touchesCoordinates[touchId] = touchesCoordinates[touchId];
 		}
 		e.preventDefault(); //Prevents default behaviour (it will be polyfilled internally if needed, automatically).
-	}
+	};
 	CB_Touch.onStart(touchesGet);
 	CB_Touch.onEnter(touchesGet);
 	CB_Touch.onMove(touchesGet);
@@ -656,6 +656,8 @@ function setPointerEvents()
 		if (pointerCoordinates.touchesCoordinates)
 		{
 			var touchesCoordinates = {};
+			var touchId = null;
+
 			for (var x = e.touches.length - 1; x >= 0; x--)
 			{
 				touchId = typeof(e.touches[x].identifier) !== "undefined" ? e.touches[x].identifier : x;

@@ -366,6 +366,7 @@ function emulationLoop()
 
 //Performs a CPU cycle:
 var a, b; //It will execute the opcode's argument being executed.
+var vRegisterToStoreKey;
 var lastTiming = 0;
 function performCycle()
 {

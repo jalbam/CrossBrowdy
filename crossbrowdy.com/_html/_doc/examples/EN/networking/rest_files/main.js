@@ -143,7 +143,7 @@ function main()
 	};
 	
 
-	//Sets a permanent "callbackOk" that will be used always (used before the one from the action or the default one):
+	//Sets a permanent "callbackBefore" that will be used always (used before the one from the action or the default one):
 	CB_Net.REST.callbackBefore_PERMANENT =
 		function(actionName, XHR, callbackError, additionalData)
 		{
@@ -186,7 +186,7 @@ function call(actionName)
 //Aborts the given XHR call:
 function abort(actionName)
 {
-	XHR = XHRs[actionName];
+	var XHR = XHRs[actionName];
 	if (!XHR) { CB_console("XHR not available! Cannot be aborted."); }
 	
 	//Aborts the REST action (marks it as aborted):

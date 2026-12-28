@@ -58,7 +58,7 @@ function main()
 	};
 
 	//Creates a canvas object for the canvas whose ID is "my_canvas" with the desired context type ("2d"), width and height and using callback functions (recommended):
-	myCanvas = new CB_Canvas
+	var myCanvas = new CB_Canvas
 	(
 		"my_canvas", //canvasId. Unique required parameter.
 		"2d", //contextType. NOTE: some emulation methods only support "2d". Default: "2d".

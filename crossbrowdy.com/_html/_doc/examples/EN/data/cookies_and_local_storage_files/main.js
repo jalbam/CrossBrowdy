@@ -19,9 +19,10 @@ function main()
 	var myDatum_3 = CB_getDatum("my_index_3"); //Returns "my_value_3" (if cookies were finally used, only if we are in "/subfolder").
 	var myDatum_4 = CB_getDatum("my_index_4"); //Returns "my_value_4".
 	var myDatum_5 = CB_getDatum("my_index_5"); //Returns "my_value_5" (only if we are in "/subfolder").
+	var outputExpected;
 	if (myDatum_3) { outputExpected = "my_valuemy_value_2my_value_3my_value_4" + null; } //If cookies where not used for 'myDatum_3'.
 	else { outputExpected = "my_valuemy_value_2" + null + "my_value_4" + null; }
-	outputReal = myDatum + myDatum_2 + myDatum_3 + myDatum_4 + myDatum_5;
+	var outputReal = myDatum + myDatum_2 + myDatum_3 + myDatum_4 + myDatum_5;
 	checkOutput(outputExpected, outputReal);
 
 	//Sets data in a cookie:

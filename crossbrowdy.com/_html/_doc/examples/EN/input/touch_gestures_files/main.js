@@ -36,16 +36,16 @@ function main()
 	element.style.left = (parseInt(element.style.width) * 1.5) + "px";
 	element.style.top = (parseInt(element.style.height) * 1.5) + "px";
 
-	var mananger = new HammerJS.Manager(CB_Elements.id("container") || document.body);
+	var manager = new HammerJS.Manager(CB_Elements.id("container") || document.body);
 	
 	var pinch = new HammerJS.Pinch();
 	var rotate = new HammerJS.Rotate();
 	pinch.recognizeWith(rotate);
 	
-	mananger.add([pinch, rotate]);
+	manager.add([pinch, rotate]);
 	
 	//Function when rotating:
-	mananger.on
+	manager.on
 	(
 		"rotate",
 		function(e)
@@ -55,7 +55,7 @@ function main()
 	);
 	
 	//Function when pinching:
-	mananger.on
+	manager.on
 	(
 		"pinchin pinchout",
 		function(e)

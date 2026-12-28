@@ -541,10 +541,11 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 			}
 			else
 			{
-				image = new Image();
+				var image = new Image();
+				var that = this;
 				image.onload = function()
 				{
-					this.drawImage(image, element.srcLeft, element.srcTop, element.srcWidth, element.srcHeight, element._leftRelative, element._topRelative, element.width, element.height, canvasContext, null);
+					that.drawImage(image, element.srcLeft, element.srcTop, element.srcWidth, element.srcHeight, element._leftRelative, element._topRelative, element.width, element.height, canvasContext, null);
 					
 					//If we are not drawing a map (as map elements will manage callbacks in their loop):
 					if (!drawingMap)
@@ -1019,7 +1020,7 @@ CB_REM._getMapElement = function(elementIndexOrId, elementData, mapElement, CB_G
 		if (element !== null)
 		{
 			//Stores the element in the cache:
-			if (elementData.destroyOnRewnew && CB_REM._MAP_ELEMENTS_CACHE[mapElement.id].elements[elementCacheIndex] !== element)
+			if (elementData.destroyOnRenew && CB_REM._MAP_ELEMENTS_CACHE[mapElement.id].elements[elementCacheIndex] !== element)
 			{
 				if (typeof(CB_REM._MAP_ELEMENTS_CACHE[mapElement.id].elements[elementCacheIndex]) !== "undefined" && CB_REM._MAP_ELEMENTS_CACHE[mapElement.id].elements[elementCacheIndex] !== null)
 				{

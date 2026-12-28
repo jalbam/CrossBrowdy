@@ -103,8 +103,7 @@ function main()
 	output = { probably: "", maybe: "", unsupported: "" };
 	for (var x = 0; x < audioFormats.length; x++)
 	{
-		supportLevel = "";
-		supportLevel = CB_AudioDetector.isAudioFormatSupported(audioFormats[x], true); //Returns "probably", "maybe" or an empty string which means not supported. Checking support with data URIs.
+		var supportLevel = CB_AudioDetector.isAudioFormatSupported(audioFormats[x], true); //Returns "probably", "maybe" or an empty string which means not supported. Checking support with data URIs.
 		if (supportLevel)
 		{
 			output[supportLevel] += audioFormats[x] + " (with data URIs)<br />"

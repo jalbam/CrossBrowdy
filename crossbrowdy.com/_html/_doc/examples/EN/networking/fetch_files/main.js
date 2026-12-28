@@ -26,7 +26,7 @@ function main()
 		{
 			CB_console("Error:");
 			CB_console(error);
-			CB_Elements.insertContentById("content", "ERROR: " + content);
+			CB_Elements.insertContentById("content", "ERROR: " + error);
 		}
 	);	
 }

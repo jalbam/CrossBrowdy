@@ -339,6 +339,19 @@
 				</p>
 			</div>
 			
+			<div class="category_text">	
+				<p class="license">
+					LLMS files:
+					<br />
+					<?php
+						foreach ($llmsFiles as $llmsFile)
+						{
+							echo '<a href="' . $baseName . $llmsFile . '" target="_blank">' . $llmsFile . '</a><br />';
+						}
+					?>
+				</p>
+			</div>
+			
 			<address><div class="author"><?php echo $projectCopyright[$language]; ?></div></address>
 		</footer>
 		

@@ -27,8 +27,8 @@ function main()
 
 	//Checking the number of elements (length) of an array (equivalent to 'fruitsArray.length', 'CB_Arrays.sizeof', 'CB_sizeOf' and 'CB_sizeof'):
 	var elementLength = CB_Arrays.sizeOf(fruitsArray); //Returns 5.
-	outputExpected = 5;
-	outputReal = elementLength;
+	var outputExpected = 5;
+	var outputReal = elementLength;
 	checkOutput(outputExpected, outputReal);
 
 	//Getting the first position (index number) of an element inside an array (equivalent to 'CB_indexOf'):

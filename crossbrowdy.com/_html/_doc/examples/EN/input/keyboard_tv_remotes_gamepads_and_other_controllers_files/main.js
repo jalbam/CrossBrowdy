@@ -111,7 +111,7 @@ function showGamepadsButtonsInformation()
 				buttonsDownOutput += "Axis pressed: " + CB_Controllers.getAxes(controllersAll[system][gamepadType][gamepadIndex].id) + "<br />";
 				
 				buttonsDownOutput += "Buttons pressed: ";
-				for (buttonCode in CB_Controllers.getButtonsDown(controllersAll[system][gamepadType][gamepadIndex].id))
+				for (var buttonCode in CB_Controllers.getButtonsDown(controllersAll[system][gamepadType][gamepadIndex].id))
 				{
 					buttonsDownOutput += buttonCode + ", ";
 				}

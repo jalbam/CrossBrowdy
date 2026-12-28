@@ -25,7 +25,7 @@ function processNumber()
 	}
 	
 	//Stores the current number introduced as the last number checked:
-	numLast = numLast;
+	numLast = numIntroduced;
 
 	//Gets the number:
 	var num = parseFloat(CB_Elements.get("number").value) || 0;
@@ -44,10 +44,11 @@ function processNumber()
 	var baseABCSymbols = ["A", "B", "C"];
 	var baseABCMinusSymbols = "@*";
 	var baseABCPrefix = "!x";
+	var num_baseABC, num_baseABCMinus, num_baseABCMinusPrefix, num_base2NoPrefix, num_base2, num_base8NoPrefix, num_base8, num_base16NoPrefix, num_base16, num_base64, num_base66, num_base71, num_base87, num_base88, num_base128, num_base256, num_base512, num_base1024, num_base2048, num_base4096;
 	CB_Elements.insertContentById("base_abc", num_baseABC = CB_intToBase(num, baseABCSymbols)); //Returns the number in base ABC with our own symbols.
 	CB_Elements.appendContentById("base_abc", " [length: " + num_baseABC.length + "]");
 	CB_Elements.insertContentById("base_abc_minus", num_baseABCMinus = CB_intToBase(num, baseABCSymbols, false, baseABCMinusSymbols)); //Returns the number in base ABC with our own symbols, using desired minus symbols.
-	CB_Elements.appendContentById("base_abc_minux", " [length: " + num_baseABCMinus.length + "]");
+	CB_Elements.appendContentById("base_abc_minus", " [length: " + num_baseABCMinus.length + "]");
 	CB_Elements.insertContentById("base_abc_minus_prefix", num_baseABCMinusPrefix = CB_intToBase(num, baseABCSymbols, false, baseABCMinusSymbols, baseABCPrefix)); //Returns the number in base ABC with our own symbols, using desired minus symbols and prefix.
 	CB_Elements.appendContentById("base_abc_minus_prefix", " [length: " + num_baseABCMinusPrefix.length + "]");
 	CB_Elements.insertContentById("base_2", num_base2NoPrefix = CB_intToBase(num, 2)); //Returns the number in base 2 (binary) without prefix (string).

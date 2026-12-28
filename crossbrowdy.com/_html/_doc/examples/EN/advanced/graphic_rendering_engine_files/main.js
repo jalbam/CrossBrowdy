@@ -609,7 +609,7 @@ function createSpritesGroups()
 										var image = CB_REM._IMAGES_CACHE[src];
 										if (!image)
 										{
-											image = new Image()
+											image = new Image();
 											image.src = src;
 										}
 										return canvasContext.createPattern(image, 'repeat');
@@ -900,7 +900,7 @@ function createSpritesGroups()
 							id: "bird_sprite_1",
  							//Renews the internal cache by creating a new copy of the cached element ('CB_GraphicSprites', 'CB_GraphicSprites.SPRITE_OBJECT' or 'CB_GraphicSprites.SUBSPRITE_OBJECT') every time it is rendered:
 							renewCache: true,
-							destroyOnRewnew: true //Destroys the previous stored element before renewing the internal cache.
+							destroyOnRenew: true //Destroys the previous stored element before renewing the internal cache.
 						},
 						"!":
 						{

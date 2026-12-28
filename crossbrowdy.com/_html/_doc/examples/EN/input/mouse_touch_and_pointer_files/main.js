@@ -202,7 +202,7 @@ function mouseChangeCursorDHTMLStop()
 
 
 
-//Shows the mouse information constantly:
+//Shows the touch information constantly:
 var touchProperties = [ "targetTouches", "touches", "changedTouches" ]; //Different point groups.
 function showTouchInformation()
 {
@@ -212,7 +212,7 @@ function showTouchInformation()
 	if (lastTouchEventObject !== null && lastTouchEventObject.touches)
 	{
 		var data = "", y, points, point;
-		for (x = 0; x < touchProperties.length; x++)
+		for (var x = 0; x < touchProperties.length; x++)
 		{
 			points = lastTouchEventObject[touchProperties[x]];
 			if (!points) { continue; }

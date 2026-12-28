@@ -301,9 +301,9 @@ CB_GEM._processSpritesGroups = function(expectedCallingTime) //The "expectedCall
 	for (var x = 0; x < CB_GEM.options.RENDERING_CYCLES_PER_LOOP; x++)
 	{
 		//Executes the 'onLoopStart' callback (if any):
-		var skipRendering = CB_GEM.onLoopStart.call(CB_GEM, CB_GEM.graphicSpritesSceneObject, CB_GEM.REM_renderGraphicScene_data, expectedCallingTime);
+		var renderLoop = CB_GEM.onLoopStart.call(CB_GEM, CB_GEM.graphicSpritesSceneObject, CB_GEM.REM_renderGraphicScene_data, expectedCallingTime);
 		
-		if (skipRendering !== false)
+		if (renderLoop !== false)
 		{
 			//Renders the scene:
 			CB_GEM.REM.renderGraphicScene
