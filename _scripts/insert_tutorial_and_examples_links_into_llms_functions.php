@@ -11,12 +11,15 @@
 	$pathToFiles = "crossbrowdy.com/" . $pathToFilesAfterDomain;
 	
 	$description .= " Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.";
-
+	
+	$includeCode = $argc > 1 && strtolower($argv[1]) === "include_code" && strtolower($category) === "examples" ? TRUE : FALSE;
+	
+	if ($includeCode) { $description .= " Includes all the examples with full source code inline."; }
 	
 	//Shows the content of the files with the given extension (avoiding non desired files):
 	function getFilesByExtension($filesExtension = "js", $files, $filesToAvoid = Array())
 	{
-		global $linkToFile;
+		global $linkToFile, $includeCode, $dirPath;
 		
 		$output = "";
 		
@@ -28,11 +31,16 @@
 			
 			$fileExtension = explode(".", $file);
 			if (sizeof($fileExtension) === 1) { continue; }
-			
 			$fileExtension = $fileExtension[sizeof($fileExtension)-1];
 			if ($fileExtension === $filesExtension)
 			{
 				$output .= "\n- [" . $file . "](" . $linkToFile . $file . ")";
+				if ($includeCode)
+				{
+					$codeLanguage = strtolower($filesExtension) === "js" ? "javascript" : strtolower($filesExtension);
+					$fileContent = trim(str_replace(["\r\n", "\r"], "\n", file_get_contents($dirPath . $file)));
+					$output .= "\n```" . $codeLanguage . "\n" .  $fileContent . "\n```\n"; 
+				}
 			}
 		}
 		

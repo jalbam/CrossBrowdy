@@ -8,6 +8,10 @@ REM Add links to examples into llms-examples.txt:
 echo Inserting links to examples into llms-examples.txt...
 call php _scripts/insert_examples_links_into_llms.php >llms-examples.txt
 
+REM Add source code of examples into llms-examples-full.txt:
+echo Inserting source code of examples into llms-examples-full.txt...
+call php _scripts/insert_examples_links_into_llms.php include_code >llms-examples-full.txt
+
 REM Add tutorial links into llms-tutorial.txt:
 echo Inserting tutorial links into llms-tutorial.txt...
 call php _scripts/insert_tutorial_links_into_llms.php >llms-tutorial.txt

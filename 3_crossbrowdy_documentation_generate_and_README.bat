@@ -1,7 +1,9 @@
 @echo OFF
 
-REM Copies README.md to the README website:
+REM Copies README.md to the README website and also to official website:
+echo Copying README.md into README website and also to official web site...
 copy /y README.md README_website
+copy /y README.md crossbrowdy.com
 
 REM Generates the API documentation (normal and the more printer-friendly one):
 echo Generating normal API documentation...

@@ -145,8 +145,9 @@ See more at ["_What is the CrossBrowdy's copyright and license?_"](https://cross
 
 # LLMS files
 - [llms.txt](https://crossbrowdy.com/llms.txt)
-- [llms-examples.txt](https://crossbrowdy.com/llms-examples.txt)
 - [llms-tutorial.txt](https://crossbrowdy.com/llms-tutorial.txt)
+- [llms-examples.txt](https://crossbrowdy.com/llms-examples.txt)
+- [llms-examples-full.txt](https://crossbrowdy.com/llms-examples-full.txt)
 - [llms-source-code.txt](https://crossbrowdy.com/llms-source-code.txt)
 - [llms-full.txt](https://crossbrowdy.com/llms-full.txt)
 
