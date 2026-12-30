@@ -1,6 +1,7 @@
 # CrossBrowdy - Source Code
 
-> Direct links to the annotated API documentation (HTML) and raw JavaScript source files (`[raw]`) for the CrossBrowdy framework. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+> Direct links to the annotated API documentation (HTML) and raw JavaScript source files (`[raw]`) for the CrossBrowdy framework. Part of the [CrossBrowdy 0.99.96.38 main LLMS index](https://crossbrowdy.com/llms.txt) file.
+
 
 ## Source code files
 - [CrossBrowdy.js](https://crossbrowdy.com/_html/_doc/api/CrossBrowdy.js.html) [\[raw\]](https://crossbrowdy.com/CrossBrowdy/CrossBrowdy.js)

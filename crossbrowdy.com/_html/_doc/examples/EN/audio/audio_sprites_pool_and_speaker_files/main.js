@@ -850,7 +850,7 @@ function showSpriteInfo(spritesGroupId, spriteId)
 			CB_Elements.showById(spritesGroupId + "_" + spriteId + "_mute", "inline");
 			CB_Elements.showById(spritesGroupId + "_" + spriteId + "_unmute", "inline");
 		}
-		//...otherwise, if the sprite is nor playing nor paused:
+		//...otherwise, if the sprite is neither playing nor paused:
 		else
 		{
 			output += "Stopped";
@@ -915,7 +915,7 @@ function playSprite(spritesGroupId, spriteId)
 		//Defines the maximum amount of time (in milliseconds) to allow delayed play by skipping a part of the audio:
 		/*	NOTE:
 			If provided and the time expired trying to start playing the sound without success is still inside this amount of time provided, it will try to play the sound but skipping the part of the audio which should have already been played already.
-			In other words, it will try to start playing the sound as if the previous non-played part (which should have been playing during the time which already expired) was already being playing silently.
+			In other words, it will try to start playing the sound as if the previous non-played part (which should have been playing during the time which already expired) was already being played silently.
 			Only used when the time set in the "allowedRecursiveDelay" parameter has been reached and the audio did not start playing yet.
 		*/
 		undefined, //allowedRecursiveDelaySkipping. Optional. Default: stopAt-startAt. Set to undefined or null to use the default one.

@@ -8,7 +8,7 @@
 	CB_symmetricCall(function(timeCalled) { CB_console("Function called!"); }, 1000, "interval_id"); //Similar to 'requestAnimationFrame'.
 	
 	//Clears the stored last time used by 'CB_symmetricCall' for a given symmetric interval identifier:
-	CB_symmetricCallClear("interval_id");
+	CB_symmetricCallClear("interval_id"); //Note that we could also add a second parameter set to "true" to perform a clearTimeout automatically to the internal timeout ID stored.
 </code></pre>
 
 <p>

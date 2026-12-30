@@ -57,7 +57,7 @@ Enemy.prototype._init = function(type, level, x, y, map)
 	//If no coordinates were given, finds the starting point and locates the enemy there to start its way:
 	if (typeof(x) === "undefined" || typeof(y) === "undefined") { this.position = Enemy._findStartingPoint(map); }
 	
-	//Calculates the path which will be followed to reach the destiny:
+	//Calculates the path which will be followed to reach the destination:
 	this._pathCurrent = {};
 	this._pathCurrentCalculate(this.position.x, this.position.y, map);
 	this._pathCurrent.pathPointer = 0; //Resets the path pointer.
@@ -258,7 +258,7 @@ Enemy._findStartingPoint = function(map)
 }
 
 
-//Calcultes and returns the path which will be followed to reach its destiny:
+//Calcultes and returns the path which will be followed to reach its destination:
 Enemy._getPathPointsToDestinyCache = {};
 Enemy._getPathPointsToDestiny = function(x, y, map)
 {
@@ -283,7 +283,7 @@ Enemy._getPathPointsToDestiny = function(x, y, map)
 		Enemy._getPathPointsToDestinyCache[cacheIndex].originY = y;
 	}
 	
-	//Finds the destiny coordinates (assumes there is only one):
+	//Finds the destination coordinates (assumes there is only one):
 	var destinyCoordinates = Game.Levels._findDestinyOnMap(levelCurrent);
 	if (destinyCoordinates !== null)
 	{
@@ -292,15 +292,15 @@ Enemy._getPathPointsToDestiny = function(x, y, map)
 	}
 	else
 	{
-		logMessage("No destiny could be found on the given map! Cannot calculate path for the enemy.");
+		logMessage("No destination could be found on the given map! Cannot calculate path for the enemy.");
 		return [];
 	}
 	
-	//Calculates the path points from origin to the destiny:
+	//Calculates the path points from origin to the destination:
 	var pathPointsToDestiny = Game.Levels._calculatePathPointsToDestiny(x, y, destinyCoordinates.x, destinyCoordinates.y, map, levelCurrent);
 	if (pathPointsToDestiny === null)
 	{
-		logMessage("No path to the destiny could be found on the given map! Cannot calculate path for the enemy.");
+		logMessage("No path to the destination could be found on the given map! Cannot calculate path for the enemy.");
 		return [];
 	}
 	
@@ -310,7 +310,7 @@ Enemy._getPathPointsToDestiny = function(x, y, map)
 }
 
 
-//Calcultes and returns the path which will be followed to reach its destiny:
+//Calcultes and returns the path which will be followed to reach its destination:
 Enemy.prototype._pathCurrentCalculate = function(x, y, map, level)
 {
 	x = typeof(x) !== "undefined" && x !== null ? x : this.position.x || 0;
@@ -336,7 +336,7 @@ Enemy.prototype.loopStep = function()
 	//...otherwise, if the objective has been reached:
 	if (this._isObjectiveReached())
 	{
-		logMessage("Enemy #" + this.id + " reached destiny!");
+		logMessage("Enemy #" + this.id + " reached destination!");
 		Game.data.vitality -= Game.data._godMode ? 0 : this.levelDamage[this.level];
 		if (Game.data.vitality < 0) { Game.data.vitality = 0; }
 		this.succeeded = true;
@@ -375,7 +375,7 @@ Enemy.prototype._walk = function(pathX, pathY)
 	if (this.position.x === this._pathCurrent.points[this._pathCurrent.pathPointer].x && this.position.y === this._pathCurrent.points[this._pathCurrent.pathPointer].y)
 	{
 		if (this._pathCurrent.pathPointer < this._pathCurrent.points.length - 1) { this._pathCurrent.pathPointer++; }
-		else { return false; } //Last path point (destiny) reached.
+		else { return false; } //Last path point (destination) reached.
 	}
 	
 	this.isWalking = true;
@@ -432,13 +432,13 @@ Enemy.prototype.die = function()
 	if (this.succeeded)
 	{
 		Game.data.coins += (this.type + 1) * ((this.level + 1) * this.vitality);
-		logMessage("Enemy #" + this.id + " died! (destiny reached)");
+		logMessage("Enemy #" + this.id + " died! (destination reached)");
 	}
 	else
 	{
 		Game.data.score += 10 * ((this.level + 1) * this.vitality);
 		Game.data.coins += 10 * (this.type + 1) * ((this.level + 1) * this.vitality);
-		logMessage("Enemy #" + this.id + " died! (no destiny reached)");
+		logMessage("Enemy #" + this.id + " died! (no destination reached)");
 	}
 
 	this.isDead = true;

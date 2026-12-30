@@ -27,7 +27,7 @@ function start()
 		else
 		{
 			clearTimeout(times[id].timer);
-			CB_symmetricCallClear(id); //Clears the stored last time used by 'CB_symmetricCall' for a given symmetric interval identifiers.
+			CB_symmetricCallClear(id); //Clears the stored last time used by 'CB_symmetricCall' for a given symmetric interval identifiers. Note that we could also add a second parameter set to "true" to perform a clearTimeout automatically to the internal timeout ID stored.
 		}
 		times[id].min = null;
 		times[id].max = null;
@@ -58,7 +58,7 @@ function calculateTime(id, timeCalled)
 	if (typeof(timeCalled) === "undefined" || timeCalled === null) { return; }
 	else if (times[id].lastTimeCalled === null) { times[id].lastTimeCalled = timeCalled; return; }
 	
-	//Calculate and stores maximum and minimum times:
+	//Calculates and stores maximum and minimum times:
 	var timeDifference = timeCalled - times[id].lastTimeCalled;
 	if (timeDifference < times[id].min || times[id].min === null) { times[id].min = timeDifference; printMessage("Minimum set for '" + id + "': " + timeDifference); }
 	if (timeDifference > times[id].max || times[id].max === null) { times[id].max = timeDifference; printMessage("Maximum set for '" + id + "': " + timeDifference); }

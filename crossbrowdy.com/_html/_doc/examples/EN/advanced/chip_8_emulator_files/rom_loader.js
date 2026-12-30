@@ -63,7 +63,7 @@ function prepareROMSelector()
 //Loads a desired ROM through XHR (AJAX):
 var XHR = null;
 var XHRError = false;
-var XHRAllowedSuccessStatuses = null; //Array that will filled later with the status codes which will be used to consider an XHR request as successful.
+var XHRAllowedSuccessStatuses = null; //Array that will be filled later with the status codes which will be used to consider an XHR request as successful.
 function loadROMXHR(ROMId, cyclesPerLoop, keysMapping)
 {
 	if (!CB_GEM.data.emulatorStarted) { return; }
@@ -169,7 +169,7 @@ function loadROMLocally(e, filePath)
 
 	var file = e.target.files[0];
 
-    CB_console("Name: " + file.name);
+	CB_console("Name: " + file.name);
 	CB_console("Type: " + file.type);
 	CB_console("Size: " + file.size);
 
@@ -191,5 +191,5 @@ function loadROMLocally(e, filePath)
 		CB_Elements.showById("error");
 	};
 
-	fileReader.readAsArrayBuffer(file);    
+	fileReader.readAsArrayBuffer(file);
 }

@@ -27,7 +27,7 @@ function isExcluded(fullPath)
 	return false;
 }
 
-// 3. Recursively collect valid .js files with their relative paths
+// 3. Recursively collect valid .js files with their relative and full paths
 function getJsFiles(dir, baseDir = dir)
 {
 	let results = [];
@@ -51,7 +51,7 @@ function getJsFiles(dir, baseDir = dir)
 		else if (entry.isFile() && entry.name.endsWith('.js'))
 		{
 			const relativePath = path.relative(baseDir, fullPath).split(path.sep).join('/');
-			results.push(relativePath);
+			results.push({ relativePath, fullPath });
 		}
 	}
 	return results;
@@ -60,8 +60,8 @@ function getJsFiles(dir, baseDir = dir)
 // 4. Gather files across all included folders and sort by folder tree (files in a folder first, then its subfolders)
 const jsFiles = includeDirs.flatMap(dir => getJsFiles(dir)).sort((a, b) =>
 {
-	const partsA = a.split('/');
-	const partsB = b.split('/');
+	const partsA = a.relativePath.split('/');
+	const partsB = b.relativePath.split('/');
 	const minLen = Math.min(partsA.length, partsB.length);
 
 	for (let i = 0; i < minLen; i++)
@@ -84,50 +84,63 @@ const jsFiles = includeDirs.flatMap(dir => getJsFiles(dir)).sort((a, b) =>
 	return partsA.length - partsB.length;
 });
 
-// 5. Build Markdown links keeping folder structure
-const links = jsFiles.map(relPath =>
+// 5. Build Markdown links (and optionally source code blocks) keeping folder structure
+function buildSectionBody(includeSource)
 {
-	const fileName = path.basename(relPath);
-	const dirName = path.dirname(relPath);
+	return jsFiles.map(({ relativePath, fullPath }) =>
+	{
+		const fileName = path.basename(relativePath);
+		const dirName = path.dirname(relativePath);
 
-	const idx = fileName.indexOf('CB_');
-	const cleanFileName = idx !== -1 ? fileName.slice(idx) : fileName;
-	const label = dirName === '.' ? cleanFileName : `${dirName}/${cleanFileName}`;
+		const idx = fileName.indexOf('CB_');
+		const cleanFileName = idx !== -1 ? fileName.slice(idx) : fileName;
+		const label = dirName === '.' ? cleanFileName : `${dirName}/${cleanFileName}`;
 
-	const jsdocHtmlTarget = `${relPath.replace(/\//g, '_')}.html`;
+		const jsdocHtmlTarget = `${relativePath.replace(/\//g, '_')}.html`;
 
-	const linkToJs = baseUrlCode + label;
-	const linkToJsInHtml = baseUrlApi + jsdocHtmlTarget;
+		const linkToJs = baseUrlCode + label;
+		const linkToJsInHtml = baseUrlApi + jsdocHtmlTarget;
 
-	return `- [${label}](${linkToJsInHtml}) [\\[raw\\]](${linkToJs})`;
-}).join('\n');
+		let entry = `- [${label}](${linkToJsInHtml}) [\\[raw\\]](${linkToJs})`;
 
-// 6. Update README.md and other fles:
-function updateFile(fileName, headerTitle)
+		if (includeSource)
+		{
+			const sourceCode = fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n').trim();
+			entry += `\n\`\`\`javascript\n${sourceCode}\n\`\`\`\n`;
+		}
+
+		return entry;
+	}).join(includeSource ? '\n\n' : '\n');
+}
+
+// 6. Update README.md and other files:
+function updateFile(fileName, headerTitle, includeSource = false)
 {
 	const filePath = fileName || config.opts?.readme || "README.md";
 	let fileContent = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
-	
+
 	fileContent = fileContent.replace(/\r\n/g, '\n');
 
 	const title = headerTitle || '# Source code files';
-	const newSection = `${title}\n${links}`;
+	const body = buildSectionBody(includeSource);
+	const newSection = `${title}\n${body}`;
 
 	const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	const sectionRegex = new RegExp(`^${escapedTitle}[\\s\\S]*$`, 'm');
 
+	// Use a replacer function so '$' patterns inside JS source code (like $&, $', $`) are never interpreted by String.prototype.replace
 	if (sectionRegex.test(fileContent))
 	{
-		fileContent = fileContent.replace(sectionRegex, newSection);
+		fileContent = fileContent.replace(sectionRegex, () => newSection);
 	}
 	else
 	{
 		fileContent = fileContent.trimEnd() + `\n\n\n${newSection}\n`;
 	}
-	
+
 	fs.writeFileSync(filePath, fileContent, 'utf8');
 }
 
 updateFile(); // README.md
 updateFile("llms-source-code.txt", "## Source code files");
-
+updateFile("llms-source-code-full.txt", "## Source code files", true);

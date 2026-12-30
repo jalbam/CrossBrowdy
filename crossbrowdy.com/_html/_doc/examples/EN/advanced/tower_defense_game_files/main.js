@@ -3,7 +3,7 @@
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = false;
 
 //Adds the game engine module to CrossBrowdy:

@@ -295,7 +295,7 @@ Game.Levels._loadDataRows = function(levelData, maxWidthFound, fillOverflow)
 }
 
 
-//Fills the level array with same (if not destiny) or unwalkable and unbuildable tiles the columns needed (to adapt it to the screen) and returns it:
+//Fills the level array with same (if not destination) or unwalkable and unbuildable tiles the columns needed (to adapt it to the screen) and returns it:
 Game.Levels._loadDataColumnsRoundingFunction = null;
 Game.Levels._loadDataColumns = function(levelData, fillOverflow)
 {
@@ -634,7 +634,7 @@ Game.Levels.getMapTop = function(y)
 }
 
 
-//Returns the coordinates of the destiny of a given map (assumes there is only one):
+//Returns the coordinates of the destination of a given map (assumes there is only one):
 Game.Levels._findDestinyOnMapCache = {};
 Game.Levels._findDestinyOnMap = function(level)
 {
@@ -661,14 +661,14 @@ Game.Levels._findDestinyOnMap = function(level)
 }
 
 
-//Tells whether a given map symbol is walkable/destiny or not:
+//Tells whether a given map symbol is walkable/destination or not:
 Game.Levels._isWalkableOrDestiny = function(symbol)
 {
 	return Game.Levels.getTypeFromSymbols(symbol) === Game.Levels.SYMBOL_TYPES.SOIL_WALKABLE || Game.Levels.getTypeFromSymbols(symbol) === Game.Levels.SYMBOL_TYPES.DESTINY;
 }
 
 
-//Returns the best path for a given origin and destiny in the desired map:
+//Returns the best path for a given origin and destination in the desired map:
 Game.Levels._calculatePathPointsToDestinyDirections = [ "up", "down", "left", "right" ];
 Game.Levels._calculatePathPointsToDestinyCache = [];
 Game.Levels._calculatePathPointsToDestiny = function(originX, originY, destinyX, destinyY, map, level, avoidCache, steps, stepsCounter, directionPrevious, stepsPrevious)
@@ -713,7 +713,7 @@ Game.Levels._calculatePathPointsToDestiny = function(originX, originY, destinyX,
 	steps.pathPoints = stepsPrevious && CB_isArray(stepsPrevious.pathPoints) ? CB_Arrays.copy(stepsPrevious.pathPoints) : [];
 	steps.pathPoints[steps.pathPoints.length] = { x: originX, y: originY, direction: directionPrevious || null };
 
-	//If destiny is found:
+	//If destination is found:
 	if (originX === destinyX && originY === destinyY)
 	{
 		steps.destiny = true;
@@ -775,7 +775,7 @@ Game.Levels._calculatePathPointsToDestiny = function(originX, originY, destinyX,
 		}
 	}
 
-	//A dead end was found (no destiny could be reached and cannot perform more movements):
+	//A dead end was found (no destination could be reached and cannot perform more movements):
 	if (!steps["up"] && !steps["down"] && !steps["left"] && !steps["right"])
 	{
 		steps = null;

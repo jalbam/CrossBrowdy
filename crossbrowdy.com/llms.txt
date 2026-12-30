@@ -1,21 +1,24 @@
 # CrossBrowdy
 
-> Multimedia JavaScript framework to create real cross-platform and hybrid game engines, games, emulators, multimedia libraries, and apps.
+> Multimedia JavaScript framework to create real cross-platform and hybrid game engines, games, emulators, multimedia libraries, and apps. Current CrossBrowdy version is 0.99.96.38.
 
 
 ## Documentation & Resources
 
-- [CrossBrowdy official website](https://crossbrowdy.com/): CrossBrowdy official web site.
-- [CrossBrowdy ReadMe.md file](https://crossbrowdy.com/README.md): README.md file.
+- [CrossBrowdy official website](https://crossbrowdy.com/): CrossBrowdy official website.
 - [CrossBrowdy GitHub project](https://github.com/jalbam/CrossBrowdy): CrossBrowdy source code hosted on GitHub (includes its website).
-- [About CrossBrowdy](https://crossbrowdy.com/about): Information about CrossBrowdy framework.
+- [CrossBrowdy ReadMe.md file](https://crossbrowdy.com/README.md): README.md file.
+- [CrossBrowdy LICENSE file](https://crossbrowdy.com/CrossBrowdy/LICENSE): LICENSE file.
+- [About CrossBrowdy & FAQ](https://crossbrowdy.com/about): Information about CrossBrowdy framework.
+  - [About CrossBrowdy & FAQ LLMS file](https://crossbrowdy.com/llms-about-and-faq.txt)
 - [CrossBrowdy News](https://crossbrowdy.com/news): News about CrossBrowdy framework.
-- [Community & Get Involved](https://crossbrowdy.com/community): Information about CrossBrowdy open source community and how to get involved in the project.
+- [CrossBrowdy Community & Get Involved](https://crossbrowdy.com/community): Information about CrossBrowdy open source community and how to get involved in the project.
 - [Download CrossBrowdy](https://crossbrowdy.com/download): Links to download CrossBrowdy framework files.
-- [Basic tutorial](https://crossbrowdy.com/guides#basic_tutorial): Step-by-step guide and documentation organized by module and topic.
-  - [Basic tutorial LLMS](https://crossbrowdy.com/llms-tutorial.txt)
-- [Examples](https://crossbrowdy.com/guides#examples): Live examples with direct links to their HTML, CSS, and JavaScript files.
-  - [Examples LLMS](https://crossbrowdy.com/llms-examples.txt)
-  - [Examples LLMS with full source code](https://crossbrowdy.com/llms-examples-full.txt)
-- [API and Source code](https://crossbrowdy.com/api): Annotated API documentation and raw JavaScript source files.
-  - [Source code LLMS](https://crossbrowdy.com/llms-source-code.txt)
+- [CrossBrowdy Basic tutorial](https://crossbrowdy.com/guides#basic_tutorial): Step-by-step guide and documentation organized by module and topic.
+  - [CrossBrowdy Basic tutorial LLMS file](https://crossbrowdy.com/llms-tutorial.txt)
+- [CrossBrowdy Examples](https://crossbrowdy.com/guides#examples): Live examples with direct links to their HTML, CSS, and JavaScript files.
+  - [CrossBrowdy Examples LLMS file](https://crossbrowdy.com/llms-examples.txt)
+  - [CrossBrowdy Examples LLMS file with full source code](https://crossbrowdy.com/llms-examples-full.txt)
+- [CrossBrowdy API and Source code](https://crossbrowdy.com/api): Annotated API documentation and raw JavaScript source files.
+  - [CrossBrowdy Source code links LLMS file](https://crossbrowdy.com/llms-source-code.txt)
+  - [CrossBrowdy Source code LLMS file](https://crossbrowdy.com/llms-source-code-full.txt)

@@ -1,6 +1,6 @@
 # CrossBrowdy - Examples
 
-> List of examples using CrossBrowdy. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+> List of examples using CrossBrowdy. Part of the [CrossBrowdy 0.99.96.38 main LLMS index](https://crossbrowdy.com/llms.txt) file.
 
 
 ## General

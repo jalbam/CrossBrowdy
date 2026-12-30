@@ -13,7 +13,7 @@
  */
 var CB_Speaker = CB_Speakers = function() { return CB_Speaker; };
 {
-	CB_Speaker.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Speaker.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	CB_Speaker._silentAudioFilePlayed = false; //Defines whether a silent audio file has already been played when the user has clicked (hack for some web clients that doesn't start playing sounds unless the first sound is played when the user has clicked).
 	CB_Speaker._silentAudioFilePlayedWAAPI = false; //Defines whether a silent audio file has already been played using WAAPI when the user has clicked (hack for some web clients that doesn't start playing sounds unless the first sound is played when the user has clicked).	
@@ -356,7 +356,7 @@ var CB_Speaker = CB_Speakers = function() { return CB_Speaker; };
 	 * Returns the [timbre.js]{@link https://mohayonao.github.io/timbre.js/} object (if any). Useful for functional processing and synthesizing audio.
 	 *  @function
 	 *  @returns {Object|null} Returns the current [timbre.js]{@link https://mohayonao.github.io/timbre.js/} object (if any) or null otherwise.
-	 *  @todo timbre.js should have into account the CB_Speaker._volume
+	 *  @todo timbre.js should take into account the CB_Speaker._volume
 	 */
 	CB_Speaker.getTimbreJSObject = function()
 	{
@@ -368,7 +368,7 @@ var CB_Speaker = CB_Speakers = function() { return CB_Speaker; };
 	 * Returns a new [Band.js]{@link https://github.com/meenie/band.js/} object (if possible). Useful for managing music composition.
 	 *  @function
 	 *  @returns {Object|null} Returns a new [Band.js]{@link https://github.com/meenie/band.js/} object (if possible) or null otherwise.
-	 *  @todo Band.js should have into account the CB_Speaker._volume
+	 *  @todo Band.js should take into account the CB_Speaker._volume
 	 */
 	CB_Speaker.getBandJSObject = function()
 	{
@@ -380,7 +380,7 @@ var CB_Speaker = CB_Speakers = function() { return CB_Speaker; };
 	 * Returns the [jsfx]{@link https://github.com/loov/jsfx} object (if any). Useful for managing sound effects generation.
 	 *  @function
 	 *  @returns {Object|null} Returns the current [jsfx]{@link https://github.com/loov/jsfx} object (if any) or null otherwise.
-	 *  @todo jsfx should have into account the CB_Speaker._volume
+	 *  @todo jsfx should take into account the CB_Speaker._volume
 	 */
 	CB_Speaker.getJsfxObject = function()
 	{

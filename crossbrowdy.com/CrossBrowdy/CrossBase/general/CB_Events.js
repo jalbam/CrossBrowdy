@@ -11,7 +11,7 @@
  */
 var CB_Events = function() { return CB_Events; };
 {
-	CB_Events.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Events.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	CB_Events._stored = []; //Array that stores the events (so we could delete all from one type if we wanted).
 

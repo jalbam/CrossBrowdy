@@ -32,7 +32,7 @@ CB_GEM.options.overwriteViewPort = CB_GEM.options.overwriteViewPort === true || 
 //Sets some options:
 var CB_OPTIONS = CB_OPTIONS || { CrossBrowdy: {} };
 CB_OPTIONS.CrossBrowdy = CB_OPTIONS.CrossBrowdy || {};
-CB_OPTIONS.CrossBrowdy.CB_console_ALLOW_ALERTS = false; //It will not show alerts in the browsers that doesn't have console.
+CB_OPTIONS.CrossBrowdy.CB_console_ALLOW_ALERTS = false; //It will not show alerts in the browsers that don't have console.
 
 //If desired, sets the needed options to force emulation:
 if (CB_GEM.options.CANVAS_FORCED_EMULATION_METHOD) //Forces an emulation mode which can be 'SILVERLIGHT', 'FLASH', 'DHTML' or 'VML' (testing purposes). Use null or undefined to disable it.
@@ -49,7 +49,7 @@ if (CB_GEM.options.CANVAS_FORCED_EMULATION_METHOD) //Forces an emulation mode wh
 //Main initialization function (internal usage only, it will be called automatically when the module loads and gets ready):
 CB_GEM._init = function()
 {
-	//If we want to, tries to keeps the screen awake and prevents it from turning off (must be executed through a user-driven event as onClick, etc.):
+	//If we want to, tries to keep the screen awake and prevents it from turning off (must be executed through a user-driven event as onClick, etc.):
 	if (!CB_GEM.options.allowScreenSleep)
 	{
 		var keepAwakeEventExecuted = false;
@@ -92,7 +92,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 	//If desired, overwrites the view port ('viewport' meta-tag):
 	if (CB_GEM.options.overwriteViewPort)
 	{
-		CB_console("[CB_GEM] Overwring/creating 'viewport' meta-tag...");
+		CB_console("[CB_GEM] Overwriting/creating 'viewport' meta-tag...");
 		//Changes the viewport:
 		CB_Screen.setViewport
 		(
@@ -130,7 +130,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 		//Stores the canvas in the 'canvases' object:
 		canvases[this.getId()] = this;
 
-		//If both canvas (normal and buffer) have been created, proceeds with the rendering:
+		//If both canvases (normal and buffer) have been created, proceeds with the rendering:
 		if (canvasLoaded >= 2)
 		{
 			//If desired, disables the context menu for both canvases:
@@ -167,7 +167,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 			//Resizes the canvases (Firefox Android fix):
 			onResizeOrChangeOrientation();
 
-			//Clears both canvas:
+			//Clears both canvases:
 			canvases[CB_GEM.options.canvasId].clear();
 			canvases[CB_GEM.options.canvasBufferId].clear();
 			
@@ -196,7 +196,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 					//Calls the 'onStart' callback (if any):
 					if (typeof(onStart) === "function") { onStart.call(CB_GEM, CB_GEM.graphicSpritesSceneObject, canvases[CB_GEM.options.canvasId], canvases[CB_GEM.options.canvasBufferId], FPSSprites); }
 					
-					//Show the FPS (Frames Per Second) every time there is a new value:
+					//Shows the FPS (Frames Per Second) every time there is a new value:
 					CB_GEM.REM.onUpdatedFPS(function(FPS) { FPSSprites.src = "FPS: " + FPS; });
 					
 					//Creates the empty callbacks if they do not exist:
@@ -269,7 +269,7 @@ CB_GEM._createSpritesGroups = function()
 	
 	//Adds the sprites group to show the FPS (Frames Per Second):
 	CB_GEM.spritesGroupsData.spritesGroups[CB_GEM.spritesGroupsData.spritesGroups.length] =
-		//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+		//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 		{
 			id: "fps_group",
 			srcType: CB_GraphicSprites.SRC_TYPES.TEXT,

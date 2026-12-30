@@ -3,7 +3,7 @@
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = true;
 
 //Adds the game engine module to CrossBrowdy:
@@ -32,14 +32,14 @@ function main()
 
 	//Defines needed data:
 	var balloonsAppearingMsInitial = 1300;
-	var ballonsPerLoopInitial = 1;
+	var balloonsPerLoopInitial = 1;
 	CB_GEM.data = //Data stored in the game engine module (can be exported to save the game status):
 	{
 		soundEnabled: true,
 		musicEnabled: true,
 		gameStarted: false,
-		ballonsPerLoopInitial: ballonsPerLoopInitial, //Initial number of ballons appearing per loop.
-		balloonsPerLoop: ballonsPerLoopInitial, //Number of ballons appearing per loop.
+		balloonsPerLoopInitial: balloonsPerLoopInitial, //Initial number of balloons appearing per loop.
+		balloonsPerLoop: balloonsPerLoopInitial, //Number of balloons appearing per loop.
 		loopsToIncreaseBalloonsPerLoopCounter: 0, //Internal counter of the number of loops before the 'loopsToIncreaseBalloonsPerLoop' gets increased.
 		balloonsAppearingMsInitial: balloonsAppearingMsInitial, //Initial milliseconds to wait before creating a new balloon.
 		balloonsAppearingMs: balloonsAppearingMsInitial, //Milliseconds to wait before creating a new balloon.
@@ -145,7 +145,7 @@ function main()
 								[
 									{
 										//'CB_GraphicSprites.SUBSPRITE_OBJECT' object for the text with the identifier of the balloon (one single sub-sprite):
-										id: "ballon_" + CB_GEM.data.balloonsIdCounter + "_identifier",
+										id: "balloon_" + CB_GEM.data.balloonsIdCounter + "_identifier",
 										srcType: CB_GraphicSprites.SRC_TYPES.TEXT,
 										src: CB_GEM.data.balloonsIdCounter + 1,
 										left: -parseFloat(CB_REM_dataObject.CB_CanvasObjectContext.measureText(CB_GEM.data.balloonsIdCounter + "").width) || 0,
@@ -196,7 +196,7 @@ function main()
 			{
 				if (graphicSpritesObject.spritesGroup.data.isBalloon)
 				{
-					if (balloonPopped) { return; } //Only allows to pop once balloon per touch.
+					if (balloonPopped) { return; } //Only allows to pop one balloon per touch.
 					
 					//Checks whether a balloon has been pressed:
 					if (CB_Collisions.isPointOverEllipse(pointerX, pointerY, graphicSpritesObject.spritesGroup.left, graphicSpritesObject.spritesGroup.top, graphicSpritesObject.spritesGroup.data.radiusX, graphicSpritesObject.spritesGroup.data.radiusY))
@@ -277,7 +277,7 @@ function gameStart()
 	CB_GEM.data.balloonsCounter = 0;
 	CB_GEM.data.balloonsPopped = 0;
 	CB_GEM.data.score = 0;
-	CB_GEM.data.balloonsPerLoop = CB_GEM.data.ballonsPerLoopInitial;
+	CB_GEM.data.balloonsPerLoop = CB_GEM.data.balloonsPerLoopInitial;
 	CB_GEM.data.balloonsAppearingMs = CB_GEM.data.balloonsAppearingMsInitial;
 	CB_GEM.data.loopsToIncreaseBalloonsPerLoopCounter = 0;
 	

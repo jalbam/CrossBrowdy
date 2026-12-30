@@ -60,7 +60,7 @@ var CB_Keyboard = function() { return CB_Keyboard; };
 	CB_Keyboard._typedStringExpirationTimeout = null; //It will store the timeout that clears the typed string.
 	
 	
-	CB_Keyboard.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Keyboard.initialized = false; //It will tell whether the object has been initialized or not.
 
 	
 	/**

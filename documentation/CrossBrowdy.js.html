@@ -179,7 +179,7 @@ CB_Configuration[CB_NAME] =
 	
 	/**
 	 * Defines whether to register statistics or not. If it is enabled, the URL defined in {@link CB_Configuration.CrossBrowdy.STATS_URL} will be called (by including it as a JavaScript file) as soon as CrossBrowdy gets called (might not be ready yet).
-	 * This parameter do not do anything else, just includes your desired URL (defined in {@link CB_Configuration.CrossBrowdy.STATS_URL}) as a JavaScript file when CrossBrowdy is called.
+	 * This parameter does not do anything else, just includes your desired URL (defined in {@link CB_Configuration.CrossBrowdy.STATS_URL}) as a JavaScript file when CrossBrowdy is called.
 	 *  @memberof CB_Configuration.CrossBrowdy
 	 *	@constant
 	 *  @type {boolean}
@@ -253,13 +253,13 @@ CB_Modules.STATUSES =
 {
 	/** The module has failed to load. */
 	FAILED: -1,
-	/** The module has an unkwnown status. */
+	/** The module has an unknown status. */
 	UNKNOWN : 0,
 	/** The module is not loaded yet. Default status. */
 	UNLOADED : 1,
-	/** The module is being loading. */
+	/** The module is loading. */
 	LOADING : 2,
-	/** The module has loaded successfully (coudl be not ready yet). */
+	/** The module has loaded successfully (could be not ready yet). */
 	LOADED : 3,
 	/** The module has loaded successfully and it is ready to be used. */
 	READY : 4
@@ -290,7 +290,7 @@ CB_Modules.STATUSES =
  * Object that contains the needed files for a module. Each property will represent a needed file.
  *  @memberof CB_Modules
  *  @typedef {Object} CB_Modules.NEEDED_FILES
- *  @property {CB_Modules.NEEDED_FILE} path_to_the_file - Object that contains a needed file for a module. The property name must be either the path to the file or a variable containing it. Tto use a variable, the name of the property must start with "VALUEOF_" and continue with the name of the variable. In the case that the variable is an object, each property must be separated by a dot (".").
+ *  @property {CB_Modules.NEEDED_FILE} path_to_the_file - Object that contains a needed file for a module. The property name must be either the path to the file or a variable containing it. To use a variable, the name of the property must start with "VALUEOF_" and continue with the name of the variable. In the case that the variable is an object, each property must be separated by a dot (".").
  */
 
  
@@ -355,7 +355,7 @@ CB_Modules.modules[CB_NAME] =
 		function(scriptPathGiven)
 		{
 			CB_scriptPath = scriptPathGiven; //The path given was correct so we set it.
-			CB_ready = true; //Set as it's ready.
+			CB_ready = true; //Sets it as ready.
 		},
 	//Callback function to call when module has not been loaded successfully:
 	//"onFail" => null,
@@ -393,7 +393,7 @@ if (!Date.now) { Date.now = function() { return new Date().getTime(); }; }
 /**
  * Attaches the given credits to the default ones (to {@link CB_CREDITS_DEFAULT}).
  *  @function
- *  @param {string} credits - Path to the JS file.
+ *  @param {string} credits - Credits string to attach.
  *  @returns {string} Returns the default credits after attaching the given ones.
  */
  function CB_addCredits(credits)
@@ -403,7 +403,7 @@ if (!Date.now) { Date.now = function() { return new Date().getTime(); }; }
  
 
 /**
- * Alias for the "console" function which fallbacks to a DOM element with "CB_console" id (its CSS "style" attribute will be modified if needed, which means that its "display" property will be set to "block" if it is "none" and its "visibility" property to "visible" regardless its previous value) or even to an alert when it is not available ("alert" will only be used as a fallback in the case that the {@link CB_console_ALLOW_ALERTS} parameter is set to true).
+ * Alias for the "console" function which falls back to a DOM element with "CB_console" id (its CSS "style" attribute will be modified if needed, which means that its "display" property will be set to "block" if it is "none" and its "visibility" property to "visible" regardless of its previous value) or even to an alert when it is not available ("alert" will only be used as a fallback in the case that the {@link CB_console_ALLOW_ALERTS} parameter is set to true).
  *  @function
  *  @param {string} message - Message to display
  *  @todo When "console" is not available and it gets polyfilled, allow more parameters (use "arguments").
@@ -468,7 +468,7 @@ var CB_filesLoadedIds = {};
  */
 function CB_includeJSFile(filepath, callbackOk, callbackError, timeoutMs, asynchronously, fileId, fileRequires, notMandatory)
 {
-	//If the file requires another one and it has still not loaded, calls the function again after a while:
+	//If the file requires another one and it has still not been loaded, calls the function again after a while:
 	if (fileRequires &amp;&amp; typeof(fileRequires.length) !== "undefined" &amp;&amp; fileRequires.length > 0)
 	{
 		for (var x = 0; x &lt; fileRequires.length; x++)
@@ -521,7 +521,7 @@ function CB_includeJSFile(filepath, callbackOk, callbackError, timeoutMs, asynch
 			(
 				function()
 				{
-					if (onErrorExecuted || onLoadExecuted) { return; } //Exists if the timeout has already been executed.
+					if (onErrorExecuted || onLoadExecuted) { return; } //Exits if the timeout has already been executed.
 					onLoadExecuted = true;
 					
 					//Stores the file as already loaded in the array:
@@ -550,7 +550,7 @@ function CB_includeJSFile(filepath, callbackOk, callbackError, timeoutMs, asynch
 	var onError =
 		function()
 		{
-			if (onErrorExecuted || onLoadExecuted) { return; } //Exists if the onLoad has been already executed.
+			if (onErrorExecuted || onLoadExecuted) { return; } //Exits if the onLoad has been already executed.
 			onErrorExecuted = true;
 			
 			//Stores the file as failed to load in the array:
@@ -612,7 +612,7 @@ CB_Modules._includeAllRequiredFiles = function(CB_scriptPathGiven, neededFiles, 
 			
 			if (currentValue !== "") { neededFiles[currentValue] = { load: neededFiles[currentFile].load, loadChecker: neededFiles[currentFile].loadChecker, mandatory: neededFiles[currentFile].mandatory, id: neededFiles[currentFile].id, requires: neededFiles[currentFile].requires }; }
 
-			neededFiles[currentFile].load = false; //It contains the key without parsing, so we set as we don't need it to load it to ignore it.
+			neededFiles[currentFile].load = false; //It contains the key without parsing, so we set it as not needing to be loaded to ignore it.
 			neededFiles[currentFile].disabled = true; //Disables it.
 		}
 	}
@@ -641,7 +641,7 @@ CB_Modules._includeAllRequiredFiles = function(CB_scriptPathGiven, neededFiles, 
 							neededFilesPending--;
 							if (typeof(neededFiles) !== "undefined" &amp;&amp; neededFiles !== null &amp;&amp; typeof(neededFiles[currentFile]) !== "undefined" &amp;&amp; neededFiles[currentFile] !== null)
 							{
-								neededFiles[currentFile].load = false; //We have loaded it and don't need to load it more. 
+								neededFiles[currentFile].load = false; //We have loaded it and don't need to load it again. 
 							}
 						};
 				}
@@ -652,7 +652,7 @@ CB_Modules._includeAllRequiredFiles = function(CB_scriptPathGiven, neededFiles, 
 		}
 	}
 	
-	//Interval that will check when all the modules has been loaded:
+	//Interval that will check when all the modules have been loaded:
 	var allRequiredFilesLoaded =
 		function()
 		{
@@ -705,7 +705,7 @@ CB_Modules._includeAllRequiredModules = function(CB_scriptPathGiven, modules, ca
 		}
 	}
 
-	//Interval that will check when all the modules has been loaded:
+	//Interval that will check when all the modules have been loaded:
 	var allRequiredModulesLoaded =
 		function()
 		{
@@ -750,7 +750,7 @@ CB_Modules._allFilesLoaded = function(neededFiles, onlyMandatory)
 	var allFilesNeededIncluded = true;
 	for (var currentFile in neededFiles)
 	{
-		//If the file has not been included yet, exits the bucle:
+		//If the file has not been loaded yet, exits the loop:
 		if (neededFiles[currentFile].load)
 		{
 			if (!onlyMandatory || neededFiles[currentFile].mandatory)
@@ -836,7 +836,7 @@ CB_Modules.setStatus = function(moduleName, status)
 //var CB_allFilesLoadedInterval; //Interval that checks if CrossBrowdy is ready or not.
 CB_Modules._initializeModule = function(CB_scriptPathGiven, moduleName)
 {
-	//It the module still does not exist (status is unknown), tries to load it again after some time:
+	//If the module still does not exist (status is unknown), tries to load it again after some time:
 	if (CB_Modules._getModuleStatus(moduleName) === CB_Modules.STATUSES.UNKNOWN) { setTimeout(function() { CB_Modules._initializeModule(CB_scriptPathGiven, moduleName); }, 1); return; }
 	
 	CB_Modules.setStatus(moduleName, CB_Modules.STATUSES.LOADING);
@@ -952,7 +952,7 @@ CB_Modules.getProperty = function(moduleName, property)
 		If it is "array", the given "value" will be attached at the end of the array (all in a new single index if the "iterateArray" parameter is set to false, or each value in a new index otherwise).
 		If it is "object", the given "value" and the given "property" to modify will be treated as objects and the members of the "value" will be copied one by one (overwriting previous members in the case they existed).
 		If it is "scalar" or any other, the given "property" value will be replaced with the given "value".
- *  @param {boolean} [iterateArray=false] - If is set to true and the given "type" is "array", the given "value" will be considered an array and will be iterated to copy each of its values to a new index in the destiny. Otherwise, if it is set to false and the given "type" is "array", the given "value" will be attached at the end of the array in a new single index.
+ *  @param {boolean} [iterateArray=false] - If it is set to true and the given "type" is "array", the given "value" will be considered an array and will be iterated to copy each of its values to a new index in the destination. Otherwise, if it is set to false and the given "type" is "array", the given "value" will be attached at the end of the array in a new single index.
  *  @returns {boolean} It will return true if succeeded or false otherwise.
  */
 CB_Modules.editProperty = function(moduleName, property, value, type, iterateArray)
@@ -1085,7 +1085,7 @@ var CB_scriptPathCalculateLastReturn = CB_this.CB_scriptPathCalculateLastReturn 
 /**
  * Tries to calculate and returns the path where the script is located.
  *  @function
- *  @returns {string} If it cannot be calculated, it will returns the value of {@link CB_Configuration[CB_NAME].SCRIPT_PATH_DEFAULT}.
+ *  @returns {string} If it cannot be calculated, it will return the value of {@link CB_Configuration[CB_NAME].SCRIPT_PATH_DEFAULT}.
  */
 function CB_scriptPathCalculate()
 {
@@ -1112,7 +1112,7 @@ function CB_scriptPathCalculate()
 }
 
 
-var CB_ready = false; //Defines weather CrossBrowdy is ready or not.
+var CB_ready = false; //Defines whether CrossBrowdy is ready or not.
 var CB_initWait = true;
 var CB_initWaitMs = 50;
 var CB_readyInterval; //Interval that will execute the main function when CrossBrowdy is ready.
@@ -1221,7 +1221,7 @@ function CB_credits(credits, html, showPrefix)
 }
 
 
-//Show a splash screen:
+//Shows a splash screen:
 var CB_showSplashScreenInterval; //Checks when the body is ready to show the splash screen.
 var CB_hideSplashScreen = false;
 var CB_showSplashScreenExecuted = false;
@@ -1272,7 +1272,7 @@ function CB_showSplashScreen()
 												&lt;table style="padding:0px; border:#ffffff solid 10px; width:100%; height:100%;">\
 													&lt;tr>\
 														&lt;td align="center" style="text-align:center; font-size:13px; font-family:terminal; color:#ffffff;">\
-															&lt;table style="width:100%; height:30px; background:#aa0000; margin:0px; padding:0px; width:100%; height:30px; line-height:30px; border:0px;">\
+															&lt;table style="width:100%; height:30px; background:#aa0000; margin:0px; padding:0px; line-height:30px; border:0px;">\
 																&lt;tr>\
 																	&lt;td align="center" valign="middle" style="text-align:center; font-size:25px; font-family:terminal; color:#ffffff;">\
 																		CrossBrowdy&lt;span style="font-size:10px;">' + CB_VERSION + '&lt;/span>\
@@ -1406,7 +1406,7 @@ function CB_sendStats()
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

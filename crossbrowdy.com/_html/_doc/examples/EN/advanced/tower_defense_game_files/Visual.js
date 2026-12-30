@@ -156,7 +156,7 @@ Visual.getSpritesGroupsData = function()
 							]
 						},
 
-						//Destiny (enemies will want to reach this target) sprites:
+						//Destination (enemies will want to reach this target) sprites:
 						{
 							id: "destiny",
 							subSprites:
@@ -394,7 +394,7 @@ Visual.getSpritesGroupsData = function()
 								parentId: "path"
 							},
 							
-							//Destiny (there can only be one per map). Enemies will want to reach this target:
+							//Destination (there can only be one per map). Enemies will want to reach this target:
 							"{{DESTINY}}{{SOIL_WALKABLE}}0":
 							{
 								id: "destiny_0",

@@ -1,6 +1,6 @@
 # CrossBrowdy - Examples
 
-> List of examples using CrossBrowdy. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file. Includes all the examples with full source code inline.
+> List of examples using CrossBrowdy. Part of the [CrossBrowdy 0.99.96.38 main LLMS index](https://crossbrowdy.com/llms.txt) file. Includes all the examples with full source code inline.
 
 
 ## General
@@ -2461,7 +2461,7 @@ function main()
 var websocket = null;
 function start()
 {
-	//Tries to starts a connection to the WebSockets (SockJS) server:
+	//Tries to start a connection to the WebSockets (SockJS) server:
 	showEventsInformation("Trying to open the connection...");
 	websocket = CB_Net.Sockets.SockJS.listen
 	(
@@ -2892,7 +2892,7 @@ function main()
 	outputReal = myString + myString_2 + myString_3 + myString_4 + myString_5;
 	checkOutput(outputExpected, outputReal);
 
-	//Another easy way to replaces all the given occurrence from a given string or array of strings ("myString" could be an array of strings, with as many levels as we wish):
+	//Another easy way to replace all the given occurrences from a given string or array of strings ("myString" could be an array of strings, with as many levels as we wish):
 	var myString_6 = CB_replaceAll(myString, "e", "A"); //Replaces all occurrences of "e" by "A". Returns: "LinA1\nLinA2\nLINE3".
 	var myString_7 = CB_replaceAll(myString, "e", "A", true); //Replaces all occurrences of "e" by "A", case insensitive. Returns: "LinA1\nLinA2\nLINA3".
 	var myString_8 = CB_replaceAll(myString, ["e", "o", "i"], "A"); //Replaces all occurrences of "e", "o" and "h" by "A". Returns: "LAnA1\nLAnA2\nLINE3".
@@ -2944,9 +2944,9 @@ function main()
 	var locations = CB_getValuePath(JSONObject, "locations"); //Returns an empty string (as a string could not be found in the given path).
 	var locationsFirst = CB_getValuePath(JSONObject, "locations.first"); //Default separator is dot ("."). Returns "Wonderland".
 	var locationsFirst_2 = CB_getValuePath(JSONObject, "locations@first", "@"); //Using "@" as separator. Returns "Wonderland".
-	var unexisting = CB_getValuePath(JSONObject, "this.path.does.not.exist"); //Returns an empty string (as a string could not be found in the given path).	
+	var nonexistent = CB_getValuePath(JSONObject, "this.path.does.not.exist"); //Returns an empty string (as a string could not be found in the given path).	
 	outputExpected = "CrossBrowdyWonderlandWonderland";
-	outputReal = name + locations + locationsFirst + locationsFirst_2 + unexisting;
+	outputReal = name + locations + locationsFirst + locationsFirst_2 + nonexistent;
 	checkOutput(outputExpected, outputReal);
 }
 
@@ -3134,7 +3134,7 @@ function main()
 	outputReal = arrayTrimmed.toString() + arrayTrimmed_2.toString() + arrayTrimmed_3.toString() + arrayTrimmed_4.toString() + arrayTrimmed_5.toString() + arrayTrimmed_6.toString() + arrayTrimmed_7.toString() + arrayTrimmed_8.toString();
 	checkOutput(outputExpected, outputReal);
 
-	//Inserts an element in the desired position of a given an array:
+	//Inserts an element in the desired position of a given array:
 	var arrayNew = CB_Arrays.insertElement(["a", "b", "c"], 1, "Z"); //Returns: [ "a", "Z", "b", "c" ].
 	var arrayNew_2 = CB_Arrays.insertElement(["a", "b", "c"], 2, "Z"); //Returns: [ "a", "b", "Z", "c" ].
 	var arrayNew_3 = CB_Arrays.insertElement(["a", "b", "c"], 3, "Z"); //Returns: [ "a", "b", "c", "Z" ].
@@ -3507,7 +3507,7 @@ CB_init(main); //It will call the "main" function when ready.
 //This function will be called when CrossBrowdy is ready:
 function main()
 {
-	//Sets data in local storage (uses Web Storage API or fallbacks automatically to localStorage or cookies otherwise):
+	//Sets data in local storage (uses Web Storage API or falls back automatically to localStorage or cookies otherwise):
 	CB_setDatum("my_index", "my_value"); //Stores data using the best storage method automatically.
 	CB_setDatum("my_index_2", "my_value_2", undefined, undefined, true); //Stores data forcing it to use cookies (without 'days' nor 'path set).
 	CB_setDatum("my_index_3", "my_value_3", 20, "/subfolder"); //Stores data using the best storage method automatically. If it finally uses cookies, they will last 20 days and use "/subfolder" path (otherwise, these parameter will be ignored).
@@ -3834,8 +3834,8 @@ function showInformation()
 	storeMessageBuffer("* Previous screen resolution: " + screenWidthPrevious + "x" + screenHeightPrevious);
 
 	//Gets the current and previous window resolution (in pixels):
-	var windowWidth = CB_Screen.getWindowWidth(); //Uses 'window.innerWidth' (or fallbacks to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
-	var windowHeight = CB_Screen.getWindowHeight(); //Uses 'window.innerWidth' (or fallbacks to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
+	var windowWidth = CB_Screen.getWindowWidth(); //Uses 'window.innerWidth' (or falls back to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
+	var windowHeight = CB_Screen.getWindowHeight(); //Uses 'window.innerWidth' (or falls back to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
 	storeMessageBuffer("Window size: " + windowWidth + "x" + windowHeight);
 	var windowWidthPrevious = CB_Screen.getWindowWidthPrevious(); //Gets the previous width before resizing the window.
 	var windowHeightPrevious = CB_Screen.getWindowHeightPrevious(); //Gets the previous height before resizing the window.
@@ -3939,7 +3939,7 @@ function unlockOrientation()
 function setFullScreen(allowsReload)
 {
 	//Tries to set full screen mode (recommended to be called through an event fired by the user as 'onClick' or 'onTouchStart', etc.):
-	//Note: uses the Fullscreen API and fallbacks to other methods internally, including NW.js, Electron ones, when not available.
+	//Note: uses the Fullscreen API and falls back to other methods internally, including NW.js, Electron ones, when not available.
 	if (!allowsReload)
 	{
 		CB_Screen.setFullScreen(); 
@@ -3955,7 +3955,7 @@ function setFullScreen(allowsReload)
 function exitFullScreen()
 {
 	//Tries to disable full screen mode:
-	CB_Screen.setFullScreen(false); //Uses the Fullscreen API and fallbacks to other methods internally, including NW.js, Electron ones, when not available.
+	CB_Screen.setFullScreen(false); //Uses the Fullscreen API and falls back to other methods internally, including NW.js, Electron ones, when not available.
 }
 
 
@@ -3964,7 +3964,7 @@ function keepAwake(enable)
 {
 	if (enable)
 	{
-		//Tries to keeps the screen awake and prevents it from turning off:
+		//Tries to keep the screen awake and prevents it from turning off:
 		//NOTE: it uses different methods internally as Apache Cordova's Insomnia plugin, Standby API, Mozilla's Wake Lock API, new W3C's Wake Lock API, old W3C's Wake Lock API, NoSleep.js library (it should be activated by an event fired by the user as 'onClick' or 'onTouchStart', etc.)...
 		CB_Screen.keepAwake
 		(
@@ -4106,7 +4106,7 @@ CB_init(main); //It will call the "main" function when ready.
 //This function will be called when CrossBrowdy is ready:
 function main()
 {
-	//Checks whether canvas would be need to be emulated or not:
+	//Checks whether canvas would need to be emulated or not:
 	if (CB_Canvas.needsEmulation()) { CB_Elements.insertContentById("canvas_needs_emulation", "Yes"); }
 	else { CB_Elements.insertContentById("canvas_needs_emulation", "No (natively supported)"); }
 
@@ -4117,7 +4117,7 @@ function main()
 	if (CB_Canvas.supportsEmulationMethod("DHTML")) { CB_Elements.appendContentById("canvas_supported_emulation_methods", "<br />DHTML (DOM)"); }
 	if (CB_trim(CB_Elements.id("canvas_supported_emulation_methods").innerHTML) === "") { CB_Elements.insertContentById("canvas_supported_emulation_methods", "NONE"); }
 
-	//Calculate and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
+	//Calculates and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
 	var bestEmulationMethod = CB_Canvas.bestEmulation(); //Calculates the best among all possible ones.
 	CB_Elements.insertContentById("canvas_best_emulation_method", bestEmulationMethod);
 	
@@ -4170,7 +4170,7 @@ function main()
 }
 
 
-//Prinst a message:
+//Prints a message:
 function printMessage(message)
 {
 	CB_Elements.appendContentById("messages", message + "<br />");
@@ -4374,15 +4374,15 @@ function createSpritesGroups()
 		//Numeric array containing 'CB_GraphicSprites.SPRITES_OBJECT' objects with all the sprites groups that will be used (their "parent" property will be set to point the current 'CB_GraphicSpritesScene' object which contains them):
 		spritesGroups:
 		[
-			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bird_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				src: "img/bird_sprites.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: this.parent.src || "".
 				srcWidth: 38, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 				srcHeight: 36, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-				left: 300, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				width: 180, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 160, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				left: 300, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				width: 180, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 160, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 600, clearRect: true }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -4403,10 +4403,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 320, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 180, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 320, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 180, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 300 },
 								zIndex: 2
 							},
@@ -4418,9 +4418,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -4440,10 +4440,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 320, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 180, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 320, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 180, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 300 },
 								zIndex: 2
 							},
@@ -4455,9 +4455,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -4477,10 +4477,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 320, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 180, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 320, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 180, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 300 },
 								zIndex: 2
 							},
@@ -4492,9 +4492,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -4514,10 +4514,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 320, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 180, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 320, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 180, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 300 },
 								zIndex: 2
 							},
@@ -4529,21 +4529,21 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
 					}
 				]
 			},
-			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "panda_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
-				width: 80, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 80, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: 3, //The z-index for the destiny. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				width: 80, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 80, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: 3, //The z-index for the destination. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 500 }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -4562,15 +4562,15 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'ranisima_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'ranisima_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "ranisima_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				src: "img/ranisima.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: this.parent.src || "".
-				left: 100, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				top: 80, //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-				width: 160, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 160, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: 2, //The z-index for the destiny. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				left: 100, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				top: 80, //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+				width: 160, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 160, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: 2, //The z-index for the destination. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				data: { duration: 5000 },
 				//Numeric array containing 'CB_GraphicSprites.SPRITE_OBJECT' objects with all the sprites that will be used:
 				sprites:
@@ -4679,7 +4679,7 @@ var _IMAGES_CACHE = {};
 var _IMAGES_CACHE_ENABLED = true;
 function drawElement(element, canvasContext)
 {
-	if (!element.src) { return; } //Exists if there is no source.
+	if (!element.src) { return; } //Exits if there is no source.
 	var image = _IMAGES_CACHE[element.src];
 	if (_IMAGES_CACHE_ENABLED && image)
 	{
@@ -4903,7 +4903,7 @@ function main()
 		'audio/aac; codecs="aac"',			//audio.aac with AAC codec (?).
 		'audio/aac; codecs="mp4a.40.5"',	//audio/aac with mp4a.40.5 codec (?).
 		'audio/aac; codecs="vorbis"',		//audio.aac with Vorbis codec (?).
-		'audio/aac',						//audio/acc is for .aac.
+		'audio/aac',						//audio/aac is for .aac.
 		'audio/x-aac; codecs="aac"',
 		'audio/x-aac',
 		'audio/x-m4b; codecs="aac"',
@@ -5908,7 +5908,7 @@ function showSpriteInfo(spritesGroupId, spriteId)
 			CB_Elements.showById(spritesGroupId + "_" + spriteId + "_mute", "inline");
 			CB_Elements.showById(spritesGroupId + "_" + spriteId + "_unmute", "inline");
 		}
-		//...otherwise, if the sprite is nor playing nor paused:
+		//...otherwise, if the sprite is neither playing nor paused:
 		else
 		{
 			output += "Stopped";
@@ -5973,7 +5973,7 @@ function playSprite(spritesGroupId, spriteId)
 		//Defines the maximum amount of time (in milliseconds) to allow delayed play by skipping a part of the audio:
 		/*	NOTE:
 			If provided and the time expired trying to start playing the sound without success is still inside this amount of time provided, it will try to play the sound but skipping the part of the audio which should have already been played already.
-			In other words, it will try to start playing the sound as if the previous non-played part (which should have been playing during the time which already expired) was already being playing silently.
+			In other words, it will try to start playing the sound as if the previous non-played part (which should have been playing during the time which already expired) was already being played silently.
 			Only used when the time set in the "allowedRecursiveDelay" parameter has been reached and the audio did not start playing yet.
 		*/
 		undefined, //allowedRecursiveDelaySkipping. Optional. Default: stopAt-startAt. Set to undefined or null to use the default one.
@@ -6954,7 +6954,7 @@ function drawElements(elementsData, CB_CanvasObject)
 	//NOTE: using the slope-of-a-rect formula: y = mx + n (m = "slope", n = "value of 'y' when 'x' = 0").
 	var yDifference = (elementsData.line_y2 - elementsData.line_y1);
 	var xDifference = (elementsData.line_x2 - elementsData.line_x1);
-	var m = 0; //Slope. By default, it will be default as no slope (horizontal line).
+	var m = 0; //Slope. By default, it will be set as no slope (horizontal line).
 	var n = elementsData.line_y1; //value of 'y' when 'x' = 0.
 	//If there is no horizontal difference between the points, the line is vertical:
 	if (xDifference === 0) { m = null; n = undefined; } //Infinite slope (vertical line). The 'null' will be considered infinite.
@@ -7050,17 +7050,17 @@ function checkElementsCollisions(elementsData)
 	//A point and an ellipse:
 	if (CB_Collisions.isPointOverEllipse(elementsData.point_a_x, elementsData.point_a_y, elementsData.ellipse_a_x, elementsData.ellipse_a_y, elementsData.ellipse_a_radius_x, elementsData.ellipse_a_radius_y))
 	{
-		printMessage("COLLISION: The point is over a ellipse whose center is in (" + elementsData.ellipse_a_x + ", " + elementsData.ellipse_a_y + ") pixel coordinates and its horizontal and vertical radii are " + elementsData.ellipse_a_radius_x + " and " + elementsData.ellipse_a_radius_y + " pixels respectively.");
+		printMessage("COLLISION: The point is over an ellipse whose center is in (" + elementsData.ellipse_a_x + ", " + elementsData.ellipse_a_y + ") pixel coordinates and its horizontal and vertical radii are " + elementsData.ellipse_a_radius_x + " and " + elementsData.ellipse_a_radius_y + " pixels respectively.");
 	}
 	if (CB_Collisions.isPointTouchingEllipse(elementsData.point_a_x, elementsData.point_a_y, elementsData.ellipse_a_x, elementsData.ellipse_a_y, elementsData.ellipse_a_radius_x, elementsData.ellipse_a_radius_y)) //Also if they are adjacent (next to each other).
 	{
-		printMessage("COLLISION: The point is touching (maybe over) a ellipse whose center is in (" + elementsData.ellipse_a_x + ", " + elementsData.ellipse_a_y + ") pixel coordinates and its horizontal and vertical radii are " + elementsData.ellipse_a_radius_x + " and " + elementsData.ellipse_a_radius_y + " pixels respectively.");
+		printMessage("COLLISION: The point is touching (maybe over) an ellipse whose center is in (" + elementsData.ellipse_a_x + ", " + elementsData.ellipse_a_y + ") pixel coordinates and its horizontal and vertical radii are " + elementsData.ellipse_a_radius_x + " and " + elementsData.ellipse_a_radius_y + " pixels respectively.");
 	}
 	
 	//A point and a line (infinite):
 	if (CB_Collisions.isPointOverLine(elementsData.point_a_x, elementsData.point_a_y, elementsData.line_x1, elementsData.line_y1, elementsData.line_x2, elementsData.line_y2))
 	{
-		printMessage("COLLISION: The point is over an infinite line which cross both the (" + elementsData.line_x1 + ", " + elementsData.line_y1 + ") and (" + elementsData.line_x2 + ", " + elementsData.line_y2 + ") coordinates.");
+		printMessage("COLLISION: The point is over an infinite line which crosses both the (" + elementsData.line_x1 + ", " + elementsData.line_y1 + ") and (" + elementsData.line_x2 + ", " + elementsData.line_y2 + ") coordinates.");
 	}
 	
 	//A point and a line segment (limited):
@@ -7233,7 +7233,7 @@ function start()
 		else
 		{
 			clearTimeout(times[id].timer);
-			CB_symmetricCallClear(id); //Clears the stored last time used by 'CB_symmetricCall' for a given symmetric interval identifiers.
+			CB_symmetricCallClear(id); //Clears the stored last time used by 'CB_symmetricCall' for a given symmetric interval identifiers. Note that we could also add a second parameter set to "true" to perform a clearTimeout automatically to the internal timeout ID stored.
 		}
 		times[id].min = null;
 		times[id].max = null;
@@ -7264,7 +7264,7 @@ function calculateTime(id, timeCalled)
 	if (typeof(timeCalled) === "undefined" || timeCalled === null) { return; }
 	else if (times[id].lastTimeCalled === null) { times[id].lastTimeCalled = timeCalled; return; }
 	
-	//Calculate and stores maximum and minimum times:
+	//Calculates and stores maximum and minimum times:
 	var timeDifference = timeCalled - times[id].lastTimeCalled;
 	if (timeDifference < times[id].min || times[id].min === null) { times[id].min = timeDifference; printMessage("Minimum set for '" + id + "': " + timeDifference); }
 	if (timeDifference > times[id].max || times[id].max === null) { times[id].max = timeDifference; printMessage("Maximum set for '" + id + "': " + timeDifference); }
@@ -7381,7 +7381,7 @@ span { color:#aa0000; }
 ```javascript
 /* This file belongs to a CrossBrowdy.com example, made by Joan Alba Maldonado. Creative Commons Attribution 4.0 International License. */
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_REM_DEBUG_MESSAGES = true;
 
 //Adds the rendering engine module to CrossBrowdy:
@@ -7426,7 +7426,7 @@ function main()
 		//Stores the canvas in the 'canvases' object:
 		canvases[this.getId()] = this;
 
-		//If both canvas (normal and buffer) have been created, proceeds with the rendering:
+		//If both canvases (normal and buffer) have been created, proceeds with the rendering:
 		if (canvasLoaded >= 2)
 		{
 			//Stores both canvases and their contexts:
@@ -7445,7 +7445,7 @@ function main()
 			//Resizes the canvases (Firefox Android fix):
 			onResizeOrChangeOrientation();
 
-			//Clears both canvas:
+			//Clears both canvases:
 			canvases["my_canvas"].clear();
 			canvases["my_canvas_buffer"].clear();
 			
@@ -7466,7 +7466,7 @@ function main()
 					//Sets the current time as the start time to start counting the FPS (erased each second automatically):
 					myREM._startTimeFPS = CB_Device.getTiming();
 
-					//Show the FPS (Frames Per Second) every time there is a new value:
+					//Shows the FPS (Frames Per Second) every time there is a new value:
 					myREM.onUpdatedFPS(function(FPS) { graphicSpritesSceneObject.getById("fps_group").getById("fps").src = "FPS: " + FPS; });
 					
 					//Processes the sprites groups:
@@ -7538,11 +7538,11 @@ function createSpritesGroups()
 			7) We can set 'loop' to true in the 'data' object to loop sprites infinitely instead of stopping at the last one.
 			8) We can set a number (which belongs to the index of a sprite) or a function returning a number in the 'pointerNext' property of the 'data' object to indicate the desired next sprite.
 			9) We can set a desired canvas filter (similar to CSS filters) in the 'filter' property of the 'data' object.
-			10) We can set 'positionAbsolute' to true in the 'data' object to do not have in mind the element's parent position to calculate the position of the element.
+			10) We can set 'positionAbsolute' to true in the 'data' object to not have in mind the element's parent position to calculate the position of the element.
 			11) We can set 'hidden' to true in the 'data' object to skip that element so it will not be drawn.
 			12) To rotate an element, we can set the 'rotation' property in the 'data' object to rotate that element:
 				* If the 'rotationUseDegrees' property is set to true, the value set in 'rotation' will be considered degrees, otherwise it will be considered radians.
-				* To set the coordinates of the rotation axis (for rotation the canvas, internally), use the 'rotationX' and 'rotationY' properties. If any of them is not set, the rotation coordinate will be considered the center (horizontal or vertical) of the element.
+				* To set the coordinates of the rotation axis (for rotating the canvas, internally), use the 'rotationX' and 'rotationY' properties. If any of them is not set, the rotation coordinate will be considered the center (horizontal or vertical) of the element.
 			13) Some properties in the 'data' object can be either a static value or a callback function (as for example the 'style' property).
 			14) The 'clearPreviousFirst' property in the 'data' object can be set to true to accomplish the following:
 				* If it is a sprite, it will clean the space used by the previous sprite before drawing this sprite.
@@ -7561,15 +7561,15 @@ function createSpritesGroups()
 		//Numeric array containing 'CB_GraphicSprites.SPRITES_OBJECT' objects with all the sprites groups that will be used (their "parent" property will be set to point the current 'CB_GraphicSpritesScene' object which contains them):
 		spritesGroups:
 		[
-			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bird_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				src: "img/bird_sprites.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: this.parent.src || "".
 				srcWidth: 38, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 				srcHeight: 36, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-				left: 300, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				width: 190, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 160, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				left: 300, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				width: 190, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 160, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 600, clearPreviousFirst: true, onlyUseInMap: false /* Set to true to only display in maps */ }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -7590,10 +7590,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -7605,9 +7605,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data:
 								{
 									duration: null,
@@ -7647,10 +7647,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -7662,9 +7662,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -7684,10 +7684,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -7699,9 +7699,9 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -7721,10 +7721,10 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -7736,21 +7736,21 @@ function createSpritesGroups()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
 					}
 				]
 			},
-			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "panda_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
-				width: 80, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 80, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: 3, //The z-index for the destiny. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				width: 80, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 80, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: 3, //The z-index for the destination. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 500 }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -7769,15 +7769,15 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'ranisima_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'ranisima_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "ranisima_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				src: "img/ranisima.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: this.parent.src || "".
-				left: 110, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				top: 80, //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-				width: 160, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 160, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: 2, //The z-index for the destiny. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				left: 110, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				top: 80, //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+				width: 160, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 160, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: 2, //The z-index for the destination. Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				data:
 				{
 					rotation: 0,
@@ -7804,7 +7804,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'text_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'text_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "text_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.TEXT,
@@ -7859,7 +7859,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "fps_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.TEXT,
@@ -7890,7 +7890,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'pixel_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'pixel_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "pixel_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.PIXEL,
@@ -7927,7 +7927,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'rectangle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'rectangle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "rectangle_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.RECTANGLE,
@@ -8001,7 +8001,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'circle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'circle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "circle_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.CIRCLE,
@@ -8039,7 +8039,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'arc_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'arc_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "arc_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.ARC,
@@ -8066,7 +8066,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'ellipse_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'ellipse_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "ellipse_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.ELLIPSE,
@@ -8093,7 +8093,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'triangle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'triangle_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "triangle_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.TRIANGLE,
@@ -8120,7 +8120,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'segment_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'segment_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "segment_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.SEGMENT,
@@ -8148,7 +8148,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'bezier_curve_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bezier_curve_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bezier_curve_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.BEZIER_CURVE,
@@ -8176,7 +8176,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'quadratic_bezier_curve_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'quadratic_bezier_curve_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "quadratic_bezier_curve_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.QUADRATIC_BEZIER_CURVE,
@@ -8204,7 +8204,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bitmap_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.BITMAP,
@@ -8237,7 +8237,7 @@ function createSpritesGroups()
 					}
 				]
 			},
-			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "map_group",
 				src: //Map with string aliases:
@@ -8299,7 +8299,7 @@ function createSpritesGroups()
 					/*
 						Note:
 							The "elementsLeft" and "elementsTop" properties can also be defined and can be either a number or a function returning a number. The function will be called before drawing the element (sprite or sub-sprite) in each loop.
-							Uncomment them try:
+							Uncomment them to try:
 					*/
 					//elementsLeft: function(alias, element, elementData, elementMapParent, elementLoopLeftNext, x, y) { return 200; },
 					//elementsTop: 20,
@@ -8602,7 +8602,7 @@ CB_REM.prototype.getCurrentSprite = function(CB_GraphicSpritesObject, returnValu
 {
 	if (!CB_GraphicSpritesObject) { return returnValueOnFail; }
 	
-	var sprite = sprite = CB_GraphicSpritesObject.getCurrent(); //Gets the current sprite (the one indicated by the pointer).
+	var sprite = CB_GraphicSpritesObject.getCurrent(); //Gets the current sprite (the one indicated by the pointer).
 	
 	if (!sprite) { return returnValueOnFail; }
 	
@@ -8906,13 +8906,13 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 		rotated = true;
 	}
 
-	//Proceeds according the element type:
+	//Proceeds according to the element type:
 	var drawn = true; //Defines whether the element was finally drawn or not.
 	switch (element.srcType)
 	{
 		//Image:
 		case CB_GraphicSprites.SRC_TYPES.IMAGE:
-			if (!element.src) { return false; } //Exists if there is no source.
+			if (!element.src) { return false; } //Exits if there is no source.
 
 			var image = CB_REM._IMAGES_CACHE[element.src];
 			if (CB_REM.IMAGES_CACHE_ENABLED && image)
@@ -8947,7 +8947,7 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 			break;
 		//Text:
 		case CB_GraphicSprites.SRC_TYPES.TEXT:
-			if (!CB_isString(element.src) && isNaN(element.src) || element.src === null) { return; } //Exists if there is no source (but allows 0 value).
+			if (!CB_isString(element.src) && isNaN(element.src) || element.src === null) { return; } //Exits if there is no source (but allows 0 value).
 			canvasContext.font = 
 							(element.data.fontStyle ? element.data.fontStyle + " " : "") + (element.data.fontVariant ? element.data.fontVariant + " " : "") + (element.data.fontWeight ? element.data.fontWeight + " " : "") +
 							(element.data.fontSize ? element.data.fontSize + " " : "") +  (element.data.fontFamily ? element.data.fontFamily + " " : "") + (element.data.caption ? element.data.caption + " " : "") +
@@ -9180,7 +9180,7 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 		case CB_GraphicSprites.SRC_TYPES.MAP:
 			if (element.src.length && element.data.elementsData && CB_GraphicSpritesSceneObject)
 			{
-				//If there is still not cache for this map, creates it:
+				//If there is still no cache for this map, creates it:
 				if (typeof(CB_REM._MAP_ELEMENTS_CACHE[element.id]) === "undefined" || CB_REM._MAP_ELEMENTS_CACHE[element.id] === null)
 				{
 					CB_REM._createCacheMapElement(element.id, CB_GraphicSpritesSceneObject);
@@ -9567,7 +9567,7 @@ CB_REM.prototype.setData = function(getDataObject, graphicSpritesSceneObject, av
 	this.data = getDataObject.data;
 	if (!avoidGraphicSpritesSceneData && getDataObject.GraphicSpritesScene_data instanceof CB_GraphicSpritesScene)
 	{
-		//Here we would restore the the graphic sprites object...
+		//Here we would restore the graphic sprites object...
 	}
 	//Here we could also restore other additional data from the rendering engine...
 	
@@ -9773,7 +9773,7 @@ CB_GEM.options.overwriteViewPort = CB_GEM.options.overwriteViewPort === true || 
 //Sets some options:
 var CB_OPTIONS = CB_OPTIONS || { CrossBrowdy: {} };
 CB_OPTIONS.CrossBrowdy = CB_OPTIONS.CrossBrowdy || {};
-CB_OPTIONS.CrossBrowdy.CB_console_ALLOW_ALERTS = false; //It will not show alerts in the browsers that doesn't have console.
+CB_OPTIONS.CrossBrowdy.CB_console_ALLOW_ALERTS = false; //It will not show alerts in the browsers that don't have console.
 
 //If desired, sets the needed options to force emulation:
 if (CB_GEM.options.CANVAS_FORCED_EMULATION_METHOD) //Forces an emulation mode which can be 'SILVERLIGHT', 'FLASH', 'DHTML' or 'VML' (testing purposes). Use null or undefined to disable it.
@@ -9790,7 +9790,7 @@ if (CB_GEM.options.CANVAS_FORCED_EMULATION_METHOD) //Forces an emulation mode wh
 //Main initialization function (internal usage only, it will be called automatically when the module loads and gets ready):
 CB_GEM._init = function()
 {
-	//If we want to, tries to keeps the screen awake and prevents it from turning off (must be executed through a user-driven event as onClick, etc.):
+	//If we want to, tries to keep the screen awake and prevents it from turning off (must be executed through a user-driven event as onClick, etc.):
 	if (!CB_GEM.options.allowScreenSleep)
 	{
 		var keepAwakeEventExecuted = false;
@@ -9833,7 +9833,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 	//If desired, overwrites the view port ('viewport' meta-tag):
 	if (CB_GEM.options.overwriteViewPort)
 	{
-		CB_console("[CB_GEM] Overwring/creating 'viewport' meta-tag...");
+		CB_console("[CB_GEM] Overwriting/creating 'viewport' meta-tag...");
 		//Changes the viewport:
 		CB_Screen.setViewport
 		(
@@ -9871,7 +9871,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 		//Stores the canvas in the 'canvases' object:
 		canvases[this.getId()] = this;
 
-		//If both canvas (normal and buffer) have been created, proceeds with the rendering:
+		//If both canvases (normal and buffer) have been created, proceeds with the rendering:
 		if (canvasLoaded >= 2)
 		{
 			//If desired, disables the context menu for both canvases:
@@ -9908,7 +9908,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 			//Resizes the canvases (Firefox Android fix):
 			onResizeOrChangeOrientation();
 
-			//Clears both canvas:
+			//Clears both canvases:
 			canvases[CB_GEM.options.canvasId].clear();
 			canvases[CB_GEM.options.canvasBufferId].clear();
 			
@@ -9937,7 +9937,7 @@ CB_GEM.begin = function(onStart, onError, avoidLoopStart)
 					//Calls the 'onStart' callback (if any):
 					if (typeof(onStart) === "function") { onStart.call(CB_GEM, CB_GEM.graphicSpritesSceneObject, canvases[CB_GEM.options.canvasId], canvases[CB_GEM.options.canvasBufferId], FPSSprites); }
 					
-					//Show the FPS (Frames Per Second) every time there is a new value:
+					//Shows the FPS (Frames Per Second) every time there is a new value:
 					CB_GEM.REM.onUpdatedFPS(function(FPS) { FPSSprites.src = "FPS: " + FPS; });
 					
 					//Creates the empty callbacks if they do not exist:
@@ -10010,7 +10010,7 @@ CB_GEM._createSpritesGroups = function()
 	
 	//Adds the sprites group to show the FPS (Frames Per Second):
 	CB_GEM.spritesGroupsData.spritesGroups[CB_GEM.spritesGroupsData.spritesGroups.length] =
-		//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+		//'fps_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 		{
 			id: "fps_group",
 			srcType: CB_GraphicSprites.SRC_TYPES.TEXT,
@@ -10247,7 +10247,7 @@ if (CB_GEM.DEBUG_MESSAGES) { CB_console("[CB_GEM] game_engine_module.js (GAME_EN
 ```javascript
 /* This file belongs to a CrossBrowdy.com example, made by Joan Alba Maldonado. Creative Commons Attribution 4.0 International License. */
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = true;
 
 //Adds the game engine module to CrossBrowdy:
@@ -10277,14 +10277,14 @@ function main()
 		//Numeric array containing 'CB_GraphicSprites.SPRITES_OBJECT' objects with all the sprites groups that will be used (their "parent" property will be set to point the current 'CB_GraphicSpritesScene' object which contains them):
 		spritesGroups:
 		[
-			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'panda_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				
 				id: "panda_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
-				left: pandaTopDefault, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				top: pandaTopDefault, //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-				width: pandaWidthDefault, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: pandaHeightDefault, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				left: pandaTopDefault, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				top: pandaTopDefault, //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+				width: pandaWidthDefault, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: pandaHeightDefault, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 500, positionAbsolute: true }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -10303,15 +10303,15 @@ function main()
 					}
 				]
 			},
-			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bird_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bird_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				src: "img/bird_sprites.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: this.parent.src || "".
 				srcWidth: 38, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 				srcHeight: 36, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-				left: 300, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				width: 190, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: 160, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				left: 300, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				width: 190, //Width of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: 160, //Height of the destination. Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 				data: { skipAfter: 600, clearPreviousFirst: true, onlyUseInMap: false /* Set to true to only display in maps */ }, //Object with any additional data desired which can be any kind. Default: CB_combineJSON(this.parent.data, this.data) || this.parent.data || { 'that' : CB_GraphicSprites.SPRITES_OBJECT, 'getThis' = function() { return this.that; } }.
@@ -10332,10 +10332,10 @@ function main()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -10347,9 +10347,9 @@ function main()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data:
 								{
 									duration: null
@@ -10372,10 +10372,10 @@ function main()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 80, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 80, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								left: 20, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-								top: 170, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 40, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 40, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								left: 20, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+								top: 170, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 40, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 40, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: 200, timeResetAndEnableAfter: 200 },
 								zIndex: 2
 							},
@@ -10387,9 +10387,9 @@ function main()
 								srcTop: 0, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 								srcWidth: 40, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 								srcHeight: 40, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-								top: 200, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-								width: 12, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-								height: 12, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+								top: 200, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+								width: 12, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+								height: 12, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
 								data: { duration: null }
 							}
 						]
@@ -10631,7 +10631,7 @@ span { color:#aa0000; }
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = true;
 
 //Adds the game engine module to CrossBrowdy:
@@ -10660,14 +10660,14 @@ function main()
 
 	//Defines needed data:
 	var balloonsAppearingMsInitial = 1300;
-	var ballonsPerLoopInitial = 1;
+	var balloonsPerLoopInitial = 1;
 	CB_GEM.data = //Data stored in the game engine module (can be exported to save the game status):
 	{
 		soundEnabled: true,
 		musicEnabled: true,
 		gameStarted: false,
-		ballonsPerLoopInitial: ballonsPerLoopInitial, //Initial number of ballons appearing per loop.
-		balloonsPerLoop: ballonsPerLoopInitial, //Number of ballons appearing per loop.
+		balloonsPerLoopInitial: balloonsPerLoopInitial, //Initial number of balloons appearing per loop.
+		balloonsPerLoop: balloonsPerLoopInitial, //Number of balloons appearing per loop.
 		loopsToIncreaseBalloonsPerLoopCounter: 0, //Internal counter of the number of loops before the 'loopsToIncreaseBalloonsPerLoop' gets increased.
 		balloonsAppearingMsInitial: balloonsAppearingMsInitial, //Initial milliseconds to wait before creating a new balloon.
 		balloonsAppearingMs: balloonsAppearingMsInitial, //Milliseconds to wait before creating a new balloon.
@@ -10773,7 +10773,7 @@ function main()
 								[
 									{
 										//'CB_GraphicSprites.SUBSPRITE_OBJECT' object for the text with the identifier of the balloon (one single sub-sprite):
-										id: "ballon_" + CB_GEM.data.balloonsIdCounter + "_identifier",
+										id: "balloon_" + CB_GEM.data.balloonsIdCounter + "_identifier",
 										srcType: CB_GraphicSprites.SRC_TYPES.TEXT,
 										src: CB_GEM.data.balloonsIdCounter + 1,
 										left: -parseFloat(CB_REM_dataObject.CB_CanvasObjectContext.measureText(CB_GEM.data.balloonsIdCounter + "").width) || 0,
@@ -10824,7 +10824,7 @@ function main()
 			{
 				if (graphicSpritesObject.spritesGroup.data.isBalloon)
 				{
-					if (balloonPopped) { return; } //Only allows to pop once balloon per touch.
+					if (balloonPopped) { return; } //Only allows to pop one balloon per touch.
 					
 					//Checks whether a balloon has been pressed:
 					if (CB_Collisions.isPointOverEllipse(pointerX, pointerY, graphicSpritesObject.spritesGroup.left, graphicSpritesObject.spritesGroup.top, graphicSpritesObject.spritesGroup.data.radiusX, graphicSpritesObject.spritesGroup.data.radiusY))
@@ -10905,7 +10905,7 @@ function gameStart()
 	CB_GEM.data.balloonsCounter = 0;
 	CB_GEM.data.balloonsPopped = 0;
 	CB_GEM.data.score = 0;
-	CB_GEM.data.balloonsPerLoop = CB_GEM.data.ballonsPerLoopInitial;
+	CB_GEM.data.balloonsPerLoop = CB_GEM.data.balloonsPerLoopInitial;
 	CB_GEM.data.balloonsAppearingMs = CB_GEM.data.balloonsAppearingMsInitial;
 	CB_GEM.data.loopsToIncreaseBalloonsPerLoopCounter = 0;
 	
@@ -11222,7 +11222,7 @@ span { color:#aa0000; }
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = true;
 
 //Adds the game engine module to CrossBrowdy:
@@ -11466,13 +11466,13 @@ function main()
 						
 						//Inclination of the ball depends on the part of the paddle hit:
 						var verticalDistance = CB_Collisions.getDistancePoints(0, CB_GEM.data.ball.y, 0, CB_GEM.data.player2.y + CB_GEM.data.player2.height / 2);
-						var verticalIncination = 5;
-						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalIncination = 1; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalIncination = 2; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalIncination = 3; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalIncination = 4; }
-						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalIncination *= -1; }
-						CB_GEM.data.ball.movePercentageVertical = verticalIncination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
+						var verticalInclination = 5;
+						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalInclination = 1; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalInclination = 2; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalInclination = 3; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalInclination = 4; }
+						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalInclination *= -1; }
+						CB_GEM.data.ball.movePercentageVertical = verticalInclination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
 						
 						playSoundFx("hit_paddle"); //Plays the paddle hit sound.
 					}
@@ -11534,13 +11534,13 @@ function main()
 
 						//Inclination of the ball depends on the part of the paddle hit:
 						var verticalDistance = CB_Collisions.getDistancePoints(0, CB_GEM.data.ball.y, 0, CB_GEM.data.player1.y + CB_GEM.data.player1.height / 2);
-						var verticalIncination = 5;
-						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalIncination = 1; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalIncination = 2; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalIncination = 3; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalIncination = 4; }
-						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalIncination *= -1; }
-						CB_GEM.data.ball.movePercentageVertical = verticalIncination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
+						var verticalInclination = 5;
+						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalInclination = 1; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalInclination = 2; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalInclination = 3; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalInclination = 4; }
+						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalInclination *= -1; }
+						CB_GEM.data.ball.movePercentageVertical = verticalInclination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
 						
 						playSoundFx("hit_paddle"); //Plays the paddle hit sound.
 					}
@@ -11735,7 +11735,7 @@ function resizeElements(graphicSpritesSceneObject, firstTime)
 {
 	if (graphicSpritesSceneObject instanceof CB_GraphicSpritesScene)
 	{
-		//Calculates the sized and position of the visual elements according to the screen size:
+		//Calculates the size and position of the visual elements according to the screen size:
 		var fieldWidth = CB_Screen.getWindowWidth() - 150;
 		var fieldHeight = fieldWidth / 3;
 		var decrementPixelsHeight = 150;
@@ -11905,7 +11905,7 @@ function setPointerEvents()
 		pointerCoordinates.processed = false;
 		if (pointerCoordinates.type !== "pointermove") //Only modifies (enables or disables it) the pressing flag ("down" property) when the pointer is not moving:
 		{
-			pointerCoordinates.down = (pointerCoordinates.type === "pointerdown" || pointerCoordinates.type === "pointerenter"); //Defines whether the pointer is being pressing or not (note that this way it will never be true when emulating Pointer events).
+			pointerCoordinates.down = (pointerCoordinates.type === "pointerdown" || pointerCoordinates.type === "pointerenter"); //Defines whether the pointer is being pressed or not (note that this way it will never be true when emulating Pointer events).
 		}
 		e.preventDefault(); //Prevents default behaviour (it will be polyfilled internally if needed).
 	}; 
@@ -11931,7 +11931,7 @@ function manageInput()
 	if (CB_Keyboard.isKeyDown(CB_Keyboard.keys.ESC) || CB_Controllers.isButtonDown([5, 6, 7, 8])) { gameEnd("Game aborted"); } //After pressing the ESC key, ends the game.
 	else
 	{
-		//If return, space or a button (button 1, 2 or 3) or axis from any gamepad is pressed, starts the game (if it has not stared already):
+		//If return, space or a button (button 1, 2 or 3) or axis from any gamepad is pressed, starts the game (if it has not started already):
 		if (!CB_GEM.data.gameStarted && (CB_Keyboard.isKeyDown(CB_Keyboard.keys.ENTER) || CB_Keyboard.isKeyDown(CB_Keyboard.keys.SPACEBAR) || CB_Controllers.isButtonDown([1, 2, 3]) || CB_Controllers.getAxesDown().length > 0 || CB_Controllers.getAxesDown("", -1).length > 0))
 		{
 			gameStart(CB_GEM.graphicSpritesSceneObject);
@@ -12170,302 +12170,302 @@ function playMusic()
 	//Creates an instrument and adds notes:
 	var tempo = 126;
 	bandJSObject.setTimeSignature(4, 4);
-    bandJSObject.setTempo(tempo);
+	bandJSObject.setTempo(tempo);
 
-    var right = bandJSObject.createInstrument('square', 'oscillators');
+	var right = bandJSObject.createInstrument('square', 'oscillators');
 	var left = bandJSObject.createInstrument('square', 'oscillators');
 	
 	right.setVolume(0.50);
 	left.setVolume(0.50);
 
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('half', 'G4')
-    .note('quarter', 'D4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('dottedHalf', 'B4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('half', 'G4')
-    .note('quarter', 'D4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'B4')
-    .note('quarter', 'C5')
-    .note('quarter', 'B4');
-    
-    left.note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'A4')
-    .rest('quarter');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .rest('quarter');
-    
-    right.note('tripletQuarter', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('quarter', 'E5')
-    .note('quarter', 'A5');
-    
-    left.note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3');
-    
-    right.note('half', 'G5')
-    .note('dottedQuarter', 'E5')
-    .note('eighth', 'C5');
-    
-    left.note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3');
-    
-    right.note('dottedHalf', 'A4')
-    .rest('quarter');
-    
-    left.note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'G5');
-    
-    left.note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .rest('tripletEighth')
-    .note('tripletEighth', 'D4, B3, G3')
-    .rest('tripletEighth')
-    .note('quarter', 'D4, B3, G3');
-    
-    right.note('tripletQuarter', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('quarter', 'E5')
-    .note('quarter', 'A5');
-    
-    left.note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3');
-    
-    right.note('quarter', 'B5', true)
-    .note('tripletEighth', 'B5')
-    .note('tripletEighth', 'C6')
-    .note('tripletEighth', 'B5')
-    .note('quarter', 'A5')
-    .note('quarter', 'G5');
-    
-    left.note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3');
-    
-    right.note('whole', 'A5');
-    
-    left.note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3');
-    
-    right.note('half', 'A5')
-    .note('half', 'B5');
-    
-    left.note('quarter', 'B3, A3, E3')
-    .note('quarter', 'B3, A3, E3')
-    .rest('tripletEighth')
-    .note('tripletEighth', 'B3, G#3, E3')
-    .rest('tripletEighth')
-    .note('quarter', 'B3, G#3, E3');
-    
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('tripletQuarter', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'G5')
-      .note('tripletEighth', 'F5')
-      .note('half', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'A3')
-      .note('quarter', 'E4, B3, A3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('half', 'A5')
-      .note('half', 'B5');
-      
-    left.note('quarter', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('quarter', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('tripletQuarter', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'G5')
-      .note('tripletEighth', 'F5')
-      .note('half', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'A3')
-      .note('quarter', 'E4, B3, A3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'C6')
-      .note('quarter', 'D6')
-      .note('quarter', 'B5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('half', 'B5')
-      .note('quarter', 'A5')
-      .rest('quarter');
-      
-    left.note('quarter', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('quarter', 'E4, C4, A3')
-      .rest('quarter');
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('half', 'G4')
+	.note('quarter', 'D4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('dottedHalf', 'B4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('half', 'G4')
+	.note('quarter', 'D4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'B4')
+	.note('quarter', 'C5')
+	.note('quarter', 'B4');
+	
+	left.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'A4')
+	.rest('quarter');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.rest('quarter');
+	
+	right.note('tripletQuarter', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('quarter', 'E5')
+	.note('quarter', 'A5');
+	
+	left.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3');
+	
+	right.note('half', 'G5')
+	.note('dottedQuarter', 'E5')
+	.note('eighth', 'C5');
+	
+	left.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3');
+	
+	right.note('dottedHalf', 'A4')
+	.rest('quarter');
+	
+	left.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'G5');
+	
+	left.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.rest('tripletEighth')
+	.note('tripletEighth', 'D4, B3, G3')
+	.rest('tripletEighth')
+	.note('quarter', 'D4, B3, G3');
+	
+	right.note('tripletQuarter', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('quarter', 'E5')
+	.note('quarter', 'A5');
+	
+	left.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3');
+	
+	right.note('quarter', 'B5', true)
+	.note('tripletEighth', 'B5')
+	.note('tripletEighth', 'C6')
+	.note('tripletEighth', 'B5')
+	.note('quarter', 'A5')
+	.note('quarter', 'G5');
+	
+	left.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3');
+	
+	right.note('whole', 'A5');
+	
+	left.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3');
+	
+	right.note('half', 'A5')
+	.note('half', 'B5');
+	
+	left.note('quarter', 'B3, A3, E3')
+	.note('quarter', 'B3, A3, E3')
+	.rest('tripletEighth')
+	.note('tripletEighth', 'B3, G#3, E3')
+	.rest('tripletEighth')
+	.note('quarter', 'B3, G#3, E3');
+	
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('tripletQuarter', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'G5')
+	  .note('tripletEighth', 'F5')
+	  .note('half', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'A3')
+	  .note('quarter', 'E4, B3, A3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('half', 'A5')
+	  .note('half', 'B5');
+	  
+	left.note('quarter', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('quarter', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('tripletQuarter', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'G5')
+	  .note('tripletEighth', 'F5')
+	  .note('half', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'A3')
+	  .note('quarter', 'E4, B3, A3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'C6')
+	  .note('quarter', 'D6')
+	  .note('quarter', 'B5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('half', 'B5')
+	  .note('quarter', 'A5')
+	  .rest('quarter');
+	  
+	left.note('quarter', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('quarter', 'E4, C4, A3')
+	  .rest('quarter');
 	
 	bandJSObject.setMasterVolume(0.25);
 	
@@ -13033,7 +13033,7 @@ var LEVELS =
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = false;
 
 //Adds the game engine module to CrossBrowdy:
@@ -13117,7 +13117,7 @@ function main()
 				},
 				sprites: [ { id: "info_sprite" } ]
 			},
-			//'bottle_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bottle_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bottle_sprites",
 				data:
@@ -13137,7 +13137,7 @@ function main()
 					}
 				]
 			},
-			//'cup_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'cup_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "cup_sprites",
 				data: { onlyUseInMap: true },
@@ -13156,7 +13156,7 @@ function main()
 					}
 				]
 			},
-			//'stone_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'stone_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "stone_sprites",
 				src: "img/stone.gif",
@@ -13176,7 +13176,7 @@ function main()
 					}
 				]
 			},
-			//'player_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'player_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "player_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				//Object with any additional data desired which can be any kind:
@@ -13240,7 +13240,7 @@ function main()
 					}
 				]
 			},
-			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "map_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.MAP,
@@ -13328,7 +13328,7 @@ function main()
 			{
 				for (var x = mapCurrent[y].length - 1; x >= 0; x--)
 				{
-					if (mapCurrent[y][x] === "-" || mapCurrent[y][x] === "*") { allHolesFilled = false; break; } //An unfilled hole has been found (note that some variants could consider the level done when all bottles has been put in place).
+					if (mapCurrent[y][x] === "-" || mapCurrent[y][x] === "*") { allHolesFilled = false; break; } //An unfilled hole has been found (note that some variants could consider the level done when all bottles have been put in place).
 				}
 				if (!allHolesFilled) { break; }
 			}
@@ -13700,7 +13700,7 @@ var _inputProcessedLastTime = 0;
 var _playerIgnoreInputMs = 180; //Number of milliseconds that the input will be ignored after the player has been moved (to avoid moving or processing the input too fast).
 function manageInput(action)
 {
-	//If not enough time has been elapsed since the last movement, exits (to avoid moving or processing the input too fast):
+	//If not enough time has elapsed since the last movement, exits (to avoid moving or processing the input too fast):
 	if (CB_Device.getTiming() < _inputProcessedLastTime + _playerIgnoreInputMs) { return; }
 
 	//If the game has not started:
@@ -13785,7 +13785,7 @@ function manageInput(action)
 			}
 		}
 		
-		//If an action has performed already, just exits:
+		//If an action has been performed already, just exits:
 		if (actionPerformed)
 		{
 			_inputProcessedLastTime = CB_Device.getTiming(); //As we have processed the input, updates the time with the new one (to avoid moving or processing the input too fast).
@@ -13874,9 +13874,9 @@ function manageInput(action)
 				//If there is a piece to move, also moves it:
 				if (destinyHasPieceToMove)
 				{
-					mapCurrent[yDestinyPiece][xDestinyPiece] = mapCurrent[yDestinyPiece][xDestinyPiece] === "-" ? "+" : "$"; //Has in mind whether there was an empty hole or a blank space in the destiny of the piece to move.
+					mapCurrent[yDestinyPiece][xDestinyPiece] = mapCurrent[yDestinyPiece][xDestinyPiece] === "-" ? "+" : "$"; //Has in mind whether there was an empty hole or a blank space in the destination of the piece to move.
 					
-					//Reproduces the corresponding sound, depending on whether a hole was filled or not:
+					//Plays the corresponding sound, depending on whether a hole was filled or not:
 					if (mapCurrent[yDestinyPiece][xDestinyPiece] === "+") { playSoundFx("hole_filled"); }
 					else { playSoundFx("piece_moving"); }
 				}
@@ -13900,7 +13900,7 @@ function manageInput(action)
 			else
 			{
 				if (CB_GEM.data.vibrationEnabled) { CB_Device.Vibration.start(100); } //Makes the device vibrate, if desired.
-				playSoundFx("cannot_move"); //Reproduces the corresponding sound.
+				playSoundFx("cannot_move"); //Plays the corresponding sound.
 			}
 		}
 	}
@@ -13953,7 +13953,7 @@ function stepUndo()
 		
 		CB_console("Movement (step) data pointer set to " + CB_GEM.data.steps.pointer);
 	}
-	else { CB_console("It was not be possible to load the data for #" + (CB_GEM.data.steps.pointer - 2) + "."); }
+	else { CB_console("It was not possible to load the data for #" + (CB_GEM.data.steps.pointer - 2) + "."); }
 }
 
 
@@ -13979,7 +13979,7 @@ function stepRedo()
 		
 		CB_console("Movement (step) data pointer set to " + CB_GEM.data.steps.pointer);
 	}
-	else { CB_console("It was not be possible to load the data for #" + CB_GEM.data.steps.pointer + "."); }
+	else { CB_console("It was not possible to load the data for #" + CB_GEM.data.steps.pointer + "."); }
 }
 
 
@@ -14101,7 +14101,7 @@ function playSoundFx(id)
 	if (!CB_GEM.data.soundEnabled) { return; }
 	else if (!_sfx || typeof(_sfx[id]) !== "function")
 	{
-		CB_console("Sound FX '" + id + "' cannot be played! An user-driven event might be needed to be fired before being able to play sounds.");
+		CB_console("Sound FX '" + id + "' cannot be played! A user-driven event might be needed to be fired before being able to play sounds.");
 		prepareSoundFx(true); //Forces reloading sounds.
 		if (!_sfx || typeof(_sfx[id]) !== "function") { return; }
 	}
@@ -14260,7 +14260,7 @@ function prepareMusic()
 	{
 		CB_console("[CB_AudioFileSpritesPool] Audio file sprites pool object failed: " + error);
 		
-		//Lets continue anyway:
+		//Let's continue anyway:
 		skipLoadingMusic();
 	};
 
@@ -14451,7 +14451,7 @@ function checkMusic()
 			CB_console("[CB_AudioFileSpritesPool] Total performed actions (number of CB_AudioFile objects that can be played): " + performedActions);
 			CB_console("[CB_AudioFileSpritesPool] Total unchecked CB_AudioFile objects before calling this method: " + uncheckedObjects);
 			
-			//Lets continue anyway:
+			//Let's continue anyway:
 			skipLoadingMusic();
 		}
 	);	
@@ -14882,7 +14882,7 @@ var stack = new Array(16); //Stack content.
 var sp = null; //Stack pointer.
 
 var timerDelay = null; //Countdown 60Hz timer for delays.
-var timerDelayMsToDecrease = 1; //Milliseconds to decrease the timer delay (1 by default). It will updated internally automatically depending on the ROM loaded.
+var timerDelayMsToDecrease = 1; //Milliseconds to decrease the timer delay (1 by default). It will be updated internally automatically depending on the ROM loaded.
 var timerSound = null; //Countdown 60Hz timer for sounds.
 
 var drawFlag = false; //Flag to define whether to draw the screen or not.
@@ -14937,7 +14937,7 @@ function resetStatus(ROMContent)
 	mem = mem || new Uint8Array(4096);
 	v = v || new Uint8Array(16)
 	
-	for (var x = 0; x < 16; x++) { v[x] = stack[x] = 0; mem[x] = fontSet[x]; } //Clears the V registers and the stack and loads the first part of the the font set into the memory.
+	for (var x = 0; x < 16; x++) { v[x] = stack[x] = 0; mem[x] = fontSet[x]; } //Clears the V registers and the stack and loads the first part of the font set into the memory.
 	for (; x < 80; x++) { mem[x] = fontSet[x]; } //Loads the font set into the memory.
 	
 	//If there is ROM content to load, loads it:
@@ -14960,7 +14960,7 @@ function resetStatus(ROMContent)
 	timerDelay = 0;
 	timerSound = 0;
 	
-	//Initialize/clears the screen (its bitmap):
+	//Initializes/clears the screen (its bitmap):
 	clearScreen();
 	
 	//Defines the keys mapping by default:
@@ -15228,7 +15228,7 @@ function performCycle()
 	//Decodes and performs the current opcode:
 	opcode = mem[pc] << 8 | mem[pc + 1];
 	a = (opcode & 0x0F00) >> 8;
-    b = (opcode & 0x00F0) >> 4;
+	b = (opcode & 0x00F0) >> 4;
 	
 	if (!emulatorPaused)
 	{
@@ -15251,7 +15251,7 @@ function performCycle()
 		drawFlag = false;
 	}
 
-	//Update timers:
+	//Updates timers:
 	if (!emulatorPaused)
 	{
 		if (timerDelay > 0 && CB_Device.getTiming() - lastTiming > timerDelayMsToDecrease) { timerDelay--; lastTiming = CB_Device.getTiming(); }
@@ -15523,9 +15523,9 @@ function performOpcode(opcode, a, b)
 
 					case 0x0033:
 						if (EMULATOR_DEBUG) { CB_console("Executing opcode & 0x00FF = " + opcode + " & 0x00FF = 0x0033"); }
-						mem[i]     = parseInt(v[a] / 100);
-						mem[i + 1] = parseInt(v[a] % 100 / 10);
-						mem[i + 2] = v[a] % 10;
+						mem[i]		= parseInt(v[a] / 100);
+						mem[i + 1]	= parseInt(v[a] % 100 / 10);
+						mem[i + 2]	= v[a] % 10;
 						break;
 
 					case 0x0055:
@@ -15588,7 +15588,7 @@ function isKeyPressed(keyCode)
 }
 
 
-//Initialize/clears the screen (its bitmap):
+//Initializes/clears the screen (its bitmap):
 function clearScreen()
 {
 	CB_console("Clearing screen...");
@@ -15661,7 +15661,7 @@ function emulatingROM()
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = false;
 
 //Adds the game engine module to CrossBrowdy:
@@ -15715,7 +15715,7 @@ function main()
 				},
 				sprites: [ { id: "info_sprite" } ]
 			},
-			//'border_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'border_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "border_sprites",
 				srcType: CB_GraphicSprites.SRC_TYPES.RECTANGLE,
@@ -15729,7 +15729,7 @@ function main()
 					}
 				]
 			},
-			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bitmap_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.BITMAP,
@@ -15825,7 +15825,7 @@ function main()
 		
 		if (!CB_GEM.data.emulatorStarted) { return; }
 		else if (emulatorPaused) { return; }
-		else if (screenRendered) { CB_GEM.REM.FPS++; return false; } //Returns false to avoid rendering the screen (the FPS counter needs to be increased manually in we want to count this loop as a frame).
+		else if (screenRendered) { CB_GEM.REM.FPS++; return false; } //Returns false to avoid rendering the screen (the FPS counter needs to be increased manually if we want to count this loop as a frame).
 	};
 	
 	CB_GEM.onLoopEnd = function(graphicSpritesSceneObject, CB_REM_dataObject, expectedCallingTime) //When the loop ends (after rendering the graphics):
@@ -15833,7 +15833,7 @@ function main()
 		screenRendered = true; //When the loop ends, the screen must have been rendered.
 	};
 	
-	//Modifies the default refresh rate for the loop and the number cycles per loop (it will affect the FPS but not the emulation cycle as it will be processed separately):
+	//Modifies the default refresh rate for the loop and the number of cycles per loop (it will affect the FPS but not the emulation cycle as it will be processed separately):
 	CB_GEM.options.LOOP_REFRESH_RATE = 1;
 	CB_GEM.options.RENDERING_CYCLES_PER_LOOP = 2;
 	
@@ -16016,8 +16016,7 @@ function emulatorEnd(message)
 
 	//Clears the emulation loop timeout and the CPS (Cycles Per Second) counter:
 	CPS = 0;
-	clearTimeout(emulationLoopTimeout);
-	CB_symmetricCallClear("emulationLoopTimeout"); //Clears the stored last time used by 'CB_symmetricCall' for the given "emulationLoopTimeout" symmetric interval identifier.
+	CB_symmetricCallClear("emulationLoopTimeout", true); //Clears the stored last time used by 'CB_symmetricCall' for the given "emulationLoopTimeout" symmetric interval identifier. Note that the second parameter set to "true" will perform a clearTimeout automatically to the internal timeout ID stored.
 
 	//Disables toolbar icons:
 	enableElements([ "button_pause", "button_reset", "button_fullscreen", "button_file_selector", "file_selector", "rom_selector", "cpl_input" ], false);
@@ -16162,7 +16161,7 @@ function resizeElements(graphicSpritesSceneObject)
 		waitingForAnyKeyElement.style.top = (CB_Screen.getWindowHeight() / 2 - parseInt(waitingForAnyKeyElement.style.fontSize) / 2) + "px";
 	}
 
-	//Resizes the message when a error happened:
+	//Resizes the message when an error happened:
 	var errorElement = CB_Elements.id("error");
 	if (errorElement !== null)
 	{
@@ -16199,7 +16198,7 @@ var _inputProcessedLastTime = 0;
 var _ignoreInputMs = 150; //Number of milliseconds that the input will be ignored after an input has been processed (to avoid processing the input too fast).
 function manageInput(action)
 {
-	//If not enough time has been elapsed since the last movement, exits (to avoid moving or processing the input too fast):
+	//If not enough time has elapsed since the last movement, exits (to avoid moving or processing the input too fast):
 	if (CB_Device.getTiming() < _inputProcessedLastTime + _ignoreInputMs) { return; }
 
 	var actionPerformed = false;
@@ -16250,7 +16249,7 @@ function screenButtonPress(buttonCode, pressed, screenButtonElement) //Button co
 //Returns whether a given screen button is being pressed or not:
 var screenButtonsPressed = new Array(15); //It will keep the screen buttons status.
 for (var x = 0; x < 16; x++) { screenButtonsPressed[x] = false; }
-function isScreenButtonDown(keyCode) //'keyCode' is an hexadecimal code used by CHIP-8.
+function isScreenButtonDown(keyCode) //'keyCode' is a hexadecimal code used by CHIP-8.
 {
 	return screenButtonsPressed[keyCode];
 }
@@ -16438,7 +16437,7 @@ function prepareROMSelector()
 //Loads a desired ROM through XHR (AJAX):
 var XHR = null;
 var XHRError = false;
-var XHRAllowedSuccessStatuses = null; //Array that will filled later with the status codes which will be used to consider an XHR request as successful.
+var XHRAllowedSuccessStatuses = null; //Array that will be filled later with the status codes which will be used to consider an XHR request as successful.
 function loadROMXHR(ROMId, cyclesPerLoop, keysMapping)
 {
 	if (!CB_GEM.data.emulatorStarted) { return; }
@@ -16544,7 +16543,7 @@ function loadROMLocally(e, filePath)
 
 	var file = e.target.files[0];
 
-    CB_console("Name: " + file.name);
+	CB_console("Name: " + file.name);
 	CB_console("Type: " + file.type);
 	CB_console("Size: " + file.size);
 
@@ -16566,7 +16565,7 @@ function loadROMLocally(e, filePath)
 		CB_Elements.showById("error");
 	};
 
-	fileReader.readAsArrayBuffer(file);    
+	fileReader.readAsArrayBuffer(file);
 }
 ```
 

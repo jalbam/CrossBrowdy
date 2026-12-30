@@ -97,7 +97,7 @@
  */
 var CB_AudioDetector = function() { return CB_AudioDetector; };
 {
-	CB_AudioDetector.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_AudioDetector.initialized = false; //It will tell whether the object has been initialized or not.
 
 
 	//Initializes all values:
@@ -125,7 +125,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 	 */
 	CB_AudioDetector.getSupportedAudioFormats = function(audioFormats, supportLevels, dataURI)
 	{
-		//If not given any APIs, uses the default ones with the default order:
+		//If no audio formats are given, uses the default ones with the default order:
 		if (typeof(audioFormats) === "undefined" || audioFormats === null || !CB_isArray(audioFormats)) { audioFormats = CB_Configuration[CB_BASE_NAME].CB_AudioFileCache_PREFERRED_AUDIO_FORMATS; }
 
 		//If not given, it will return "probably" and "maybe" ones and in that order ("probably" are more likely to be supported than "maybe" ones):
@@ -188,7 +188,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 	 *  @param {boolean} [dataURI=false] - Specifies whether we want to check the support for data URI audios or just for normal audio files.
 	 *  @returns {string} Returns the support level of the given audio format (it will return "probably", "maybe" or an empty string which means not supported). The "probably" audio formats are more likely to be supported than the "maybe" ones.
 	 *  @todo Think about using MediaSource.isTypeSupported().
-	 *  @todo Some web clients does not support data URIs for Audio element so we should take this into account.
+	 *  @todo Some web clients do not support data URIs for Audio element so we should take this into account.
 	 *  @todo Take into account that data URIs may not be supported when WAAPI is being emulated.
 	 */
 	CB_AudioDetector.isAudioFormatSupported = function(audioFormat, dataURI)
@@ -215,7 +215,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 				CB_AudioDetector._audioObject = new Audio();
 			}
 			
-			//TODO: some web clients does not support data URIs for Audio element so we should take this into account.
+			//TODO: some web clients do not support data URIs for Audio element so we should take this into account.
 			
 			if (CB_AudioDetector._audioObject !== null &amp;&amp; typeof(CB_AudioDetector._audioObject.canPlayType) === "function")
 			{
@@ -241,11 +241,11 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 	
 	
 	/**
-	 * Returns whether a given audio API exists or not (without keeping into account whether it is supported or not). All existing ones are defined in {@link CB_Configuration.CrossBase.CB_AudioFileCache_PREFERRED_AUDIO_APIS}.
+	 * Returns whether a given audio API exists or not (without taking into account whether it is supported or not). All existing ones are defined in {@link CB_Configuration.CrossBase.CB_AudioFileCache_PREFERRED_AUDIO_APIS}.
 	 *  @function
 	 *  @param {string} audioAPI - The audio API that we want to check. All existing ones are defined in {@link CB_Configuration.CrossBase.CB_AudioFileCache_PREFERRED_AUDIO_APIS}. For example: "WAAPI" ([HTML5 Web Audio API]{@link https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API}), "SM2" ([SoundManager 2]{@link http://schillmania.com/projects/soundmanager2/}), "ACMP" ([Apache Cordova Media Plugin]{@link https://github.com/apache/cordova-plugin-media}) or "AAPI" ([HTML5 Audio API]{@link https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio}).
 	 *  @param {boolean} [sanitize=true] - If set to true, the "audioAPI" given will be trimmed and converted to upper case.
-	 *  @returns {boolean} Returns whether the given audio API exists or not (without keeping into account whether it is supported or not).
+	 *  @returns {boolean} Returns whether the given audio API exists or not (without taking into account whether it is supported or not).
 	 */
 	CB_AudioDetector.APIExists = function(audioAPI, sanitize)
 	{
@@ -357,7 +357,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 	 *  @param {string} audioAPI - The audio API that we want to check. All existing ones are defined in {@link CB_Configuration.CrossBase.CB_AudioFileCache_PREFERRED_AUDIO_APIS}. For example: "WAAPI" ([HTML5 Web Audio API]{@link https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API}), "SM2" ([SoundManager 2]{@link http://schillmania.com/projects/soundmanager2/}), "ACMP" ([Apache Cordova Media Plugin]{@link https://github.com/apache/cordova-plugin-media}) or "AAPI" ([HTML5 Audio API]{@link https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio}).
 	 *  @param {boolean} [allowEmulation=!!CB_Configuration[CB_BASE_NAME].CB_AudioDetector_allowEmulation_DEFAULT] - If set to true, it will detect as supported also emulated audio APIs (as "WAAPI" using [waapisim.js]{@link https://github.com/g200kg/WAAPISim} instead of supported natively).
 	 *  @returns {boolean} Returns whether the given audio API is supported or not.
-	 *  @todo Have into account allowEmulation and detect whether emulation is being used if so (for example, detect whether [waapisim.js]{@link https://github.com/g200kg/WAAPISim} is being used).
+	 *  @todo Take into account allowEmulation and detect whether emulation is being used if so (for example, detect whether [waapisim.js]{@link https://github.com/g200kg/WAAPISim} is being used).
 	 */
 	CB_AudioDetector.isAPISupported = function(audioAPI, allowEmulation)
 	{
@@ -380,7 +380,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 
 		var isSupported = false;
 
-		//TODO: Have into account allowEmulation and detect whether emulation is being used if so (for example, detect whether waapisim.js is being used).
+		//TODO: Take into account allowEmulation and detect whether emulation is being used if so (for example, detect whether waapisim.js is being used).
 		
 		//Detects whether it is supported or not:
 		if (audioAPI === "WAAPI") //Web Audio API.
@@ -475,7 +475,7 @@ var CB_AudioDetector = function() { return CB_AudioDetector; };
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

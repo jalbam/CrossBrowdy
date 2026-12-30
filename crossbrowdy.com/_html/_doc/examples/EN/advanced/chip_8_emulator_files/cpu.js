@@ -27,7 +27,7 @@ var stack = new Array(16); //Stack content.
 var sp = null; //Stack pointer.
 
 var timerDelay = null; //Countdown 60Hz timer for delays.
-var timerDelayMsToDecrease = 1; //Milliseconds to decrease the timer delay (1 by default). It will updated internally automatically depending on the ROM loaded.
+var timerDelayMsToDecrease = 1; //Milliseconds to decrease the timer delay (1 by default). It will be updated internally automatically depending on the ROM loaded.
 var timerSound = null; //Countdown 60Hz timer for sounds.
 
 var drawFlag = false; //Flag to define whether to draw the screen or not.
@@ -82,7 +82,7 @@ function resetStatus(ROMContent)
 	mem = mem || new Uint8Array(4096);
 	v = v || new Uint8Array(16)
 	
-	for (var x = 0; x < 16; x++) { v[x] = stack[x] = 0; mem[x] = fontSet[x]; } //Clears the V registers and the stack and loads the first part of the the font set into the memory.
+	for (var x = 0; x < 16; x++) { v[x] = stack[x] = 0; mem[x] = fontSet[x]; } //Clears the V registers and the stack and loads the first part of the font set into the memory.
 	for (; x < 80; x++) { mem[x] = fontSet[x]; } //Loads the font set into the memory.
 	
 	//If there is ROM content to load, loads it:
@@ -105,7 +105,7 @@ function resetStatus(ROMContent)
 	timerDelay = 0;
 	timerSound = 0;
 	
-	//Initialize/clears the screen (its bitmap):
+	//Initializes/clears the screen (its bitmap):
 	clearScreen();
 	
 	//Defines the keys mapping by default:
@@ -373,7 +373,7 @@ function performCycle()
 	//Decodes and performs the current opcode:
 	opcode = mem[pc] << 8 | mem[pc + 1];
 	a = (opcode & 0x0F00) >> 8;
-    b = (opcode & 0x00F0) >> 4;
+	b = (opcode & 0x00F0) >> 4;
 	
 	if (!emulatorPaused)
 	{
@@ -396,7 +396,7 @@ function performCycle()
 		drawFlag = false;
 	}
 
-	//Update timers:
+	//Updates timers:
 	if (!emulatorPaused)
 	{
 		if (timerDelay > 0 && CB_Device.getTiming() - lastTiming > timerDelayMsToDecrease) { timerDelay--; lastTiming = CB_Device.getTiming(); }
@@ -668,9 +668,9 @@ function performOpcode(opcode, a, b)
 
 					case 0x0033:
 						if (EMULATOR_DEBUG) { CB_console("Executing opcode & 0x00FF = " + opcode + " & 0x00FF = 0x0033"); }
-						mem[i]     = parseInt(v[a] / 100);
-						mem[i + 1] = parseInt(v[a] % 100 / 10);
-						mem[i + 2] = v[a] % 10;
+						mem[i]		= parseInt(v[a] / 100);
+						mem[i + 1]	= parseInt(v[a] % 100 / 10);
+						mem[i + 2]	= v[a] % 10;
 						break;
 
 					case 0x0055:
@@ -733,7 +733,7 @@ function isKeyPressed(keyCode)
 }
 
 
-//Initialize/clears the screen (its bitmap):
+//Initializes/clears the screen (its bitmap):
 function clearScreen()
 {
 	CB_console("Clearing screen...");

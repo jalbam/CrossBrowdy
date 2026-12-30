@@ -28,7 +28,7 @@
 					"answer" =>
 					'
 						<p>
-							The CrossBrowdy project was started being developed around March 2013 with the &quot;<i>CrossBase</i>&quot; name. Now, this is the name used by its main module.
+							The CrossBrowdy project started being developed around March 2013 with the &quot;<i>CrossBase</i>&quot; name. Now, this is the name used by its main module.
 						</p>
 						<p>
 							The original idea was to create a library to make cross-platform games easier, but it later became a much more powerful multipurpose multimedia framework. Of course, you can still make games and game engines as well as many other things with CrossBrowdy.
@@ -43,13 +43,13 @@
 					"answer" =>
 					'
 						<p>
-							CrossBrowdy is an open-source JavaScript framework which provides multimedia features. As it deals internally with the differences between platforms (via fallabacks, polyfills and workarounds), the developers will find their life much easier (&quot;<i>Code once, deploy everywhere</i>&quot;).
+							CrossBrowdy is an open-source JavaScript framework which provides multimedia features. As it deals internally with the differences between platforms (via fallbacks, polyfills and workarounds), the developers will find their life much easier (&quot;<i>Code once, deploy everywhere</i>&quot;).
 						</p>
 						<p>
 							A big part of its API is separated in different objects which represent real hardware or abstract devices (such as Screen, Speaker, Keyboard, Mouse, Pointer, Gamepad...), providing a device-oriented and object-oriented point of view.
 						</p>
 						<p>
-							The main point of CrossBrowdy is the fact that it is a low-level framework which will allow to create and run software virtually everywhere, not only on new and future platforms but also on legacy ones (yes, even Internet Explorer 6).
+							The main point of CrossBrowdy is the fact that it is a low-level framework which will allow creating and running software virtually everywhere, not only on new and future platforms but also on legacy ones (yes, even Internet Explorer 6).
 						</p>
 						<p>
 							Developers can also enhance CrossBrowdy features easily by creating modules for it.
@@ -94,7 +94,7 @@
 							Finally, CrossBrowdy can also be used to develop web browser extensions although it is important to pay attention to possible safety restrictions that some web browsers may have. To comply with them, some code modifications may be needed.
 						</p>
 						<p>
-							Nevertheless, it is important to point that not all CrossBrowdy features will always be compatible with all clients. Some may have restrictions. It is up to the developer to provide support for clients which do not support those features.
+							Nevertheless, it is important to point out that not all CrossBrowdy features will always be compatible with all clients. Some may have restrictions. It is up to the developer to provide support for clients which do not support those features.
 						</p>
 					'
 				),
@@ -102,24 +102,24 @@
 			"what_is_the_crossbrowdy_copyright_and_license" =>
 				Array
 				(
-					"question" => "What is the CrossBrowdy's copyright and license?",
+					"question" => "What is CrossBrowdy's copyright and license?",
 					"answer" =>
 					'
 						<p>
 							CrossBrowdy is a free and open-source project which can be used and modified by anyone for any legal purpose.
 						</p>
 						<p>
-							The unique restriction is that any modified CrossBrowdy version or the software made with CrossBrowdy or with any version of it must always keep the name of its original authors (official credits) as well as the name of &quot;<i>CrossBrowdy</i>&quot;.
+							The only restriction is that any modified CrossBrowdy version or the software made with CrossBrowdy or with any version of it must always keep the name of its original authors (official credits) as well as the name of &quot;<i>CrossBrowdy</i>&quot;.
 							These credits and the &quot;<i>CrossBrowdy</i>&quot; name must be easily accessible somewhere in the software by any kind of user, not only in the code but also through the user interface.
 						</p>
 						<p>
-							In the case that the name of the authors are not shown through the user interface, they must remain in the source code and in the user interface the &quot;<i>CrossBrowdy</i>&quot; must still appear and always showing the address of the official web site (<i>https://CrossBrowdy.com/</i>).
+							In the case that the names of the authors are not shown through the user interface, they must remain in the source code and in the user interface the &quot;<i>CrossBrowdy</i>&quot; string must still appear and always showing the address of the official web site (<i>https://CrossBrowdy.com/</i>).
 						</p>
 						<p>
 							A good example could be a game made with CrossBrowdy where it shows &quot;<i>Created with CrossBrowdy (https://CrossBrowdy.com/)</i>&quot; somewhere in the screen after pressing on a &quot;<i>Credits</i>&quot; option.
 						</p>
 						<p>
-							CrossBrowdy also provides a splash screen that can be disabled by the developers. When it is enabled, this splash screen is shown when CrossBrowdy is loading. Keeping it enable can be a good idea because it will be enough to show the credits and respect these rules.
+							CrossBrowdy also provides a splash screen that can be disabled by the developers. When it is enabled, this splash screen is shown when CrossBrowdy is loading. Keeping it enabled can be a good idea because it will be enough to show the credits and respect these rules.
 						</p>
 						<p>
 							<span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">CrossBrowdy web site content (<a href="https://crossbrowdy.com/" target="_blank">crossbrowdy.com</a>, including tutorials and examples)</span> by
@@ -132,10 +132,10 @@
 							<a rel="license" href="http://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International License</a> (SPDX short identifier: &quot;<i>CC BY 4.0</i>&quot;).<br />
 						</p>
 						<p>
-							The code written by <a href="https://joanalbamaldonado.com/" target="_blank">Joan Alba Maldonado (aka Juan Alba Maldonado)</a>, which genuinely belongs to the CrossBrowdy project, is licensed under the <a href="https://choosealicense.com/licenses/bsd-2-clause/" target="_blank">2-Clause BSD License license</a> (aka &quot;<i>Simplified BSD License</i>&quot; or &quot;<i>FreeBSD License</i>&quot;, SPDX short identifier: &quot;<i>BSD-2-Clause</i>&quot;).
+							The code written by <a href="https://joanalbamaldonado.com/" target="_blank">Joan Alba Maldonado (aka Juan Alba Maldonado)</a>, which genuinely belongs to the CrossBrowdy project, is licensed under the <a href="https://choosealicense.com/licenses/bsd-2-clause/" target="_blank">2-Clause BSD License</a> (aka &quot;<i>Simplified BSD License</i>&quot; or &quot;<i>FreeBSD License</i>&quot;, SPDX short identifier: &quot;<i>BSD-2-Clause</i>&quot;).
 						</p>
 						<p>
-							Apart from all of this, it is important to have into account that CrossBrowdy uses some external libraries and some code which may have their own license each. It is important to respect each license properly as the responsibility will always lie with you.
+							Apart from all of this, it is important to take into account that CrossBrowdy uses some external libraries and some code which may each have their own license. It is important to respect each license properly as the responsibility will always lie with you.
 						</p>
 					'
 				),
@@ -147,10 +147,10 @@
 					"answer" =>
 					'
 						<p>
-							Personally, although it has cost me a lot of money and time myself, I have enjoyed and still enjoy creating and struggling to keep this project alive. I have also learnt and still learn a lot through this process.
+							Personally, although it has cost me a lot of money and time, I have enjoyed and still enjoy creating and struggling to keep this project alive. I have also learnt and still learn a lot through this process.
 						</p>
 						<p>
-							My unique purpose doing this is the satisfaction to create and keep such a project as well as the pleasure to see that this effort could help others which might find CrossBrowdy useful for their own projects.
+							My only purpose in doing this is the satisfaction of creating and maintaining such a project as well as the pleasure of seeing that this effort could help others who might find CrossBrowdy useful for their own projects.
 						</p>
 					'
 				),
@@ -178,7 +178,7 @@
 					'
 						<p>
 							Using CrossBrowdy should not be difficult. To start learning how to use it, you can visit the <a href="guides' . $PHPExtension . '" target="_blank">' . $menuOptions[$language]["guides"] . '</a> section where you can find
-							a <a href="guides' . $PHPExtension . '#basic_tutorial" target="_blank">a complete tutorial with many topics</a>, as well as <a href="guides' . $PHPExtension . '#examples" target="_blank">many live examples with their source code</a>
+							a <a href="guides' . $PHPExtension . '#basic_tutorial" target="_blank">complete tutorial with many topics</a>, as well as <a href="guides' . $PHPExtension . '#examples" target="_blank">many live examples with their source code</a>
 							and <a href="guides' . $PHPExtension . '#more" target="_blank">more things</a>.
 						</p>
 						<p>
@@ -194,7 +194,7 @@
 					"answer" =>
 					'
 						<p>
-							CrossBrowdy is using <a href="https://github.com/jalbam/CrossBrowdy" target="_blank">GitHub</a> and there you can not only find the source code of the whole project but also help informing about any bugs you might find, suggest code modifications, etc.
+							CrossBrowdy is using <a href="https://github.com/jalbam/CrossBrowdy" target="_blank">GitHub</a> and there you can not only find the source code of the whole project but also help by reporting any bugs you might find, suggesting code modifications, etc.
 						</p>
 						<p>
 							For more information, you can take a look at the <a href="community' . $PHPExtension . '" target="_blank">' . $menuOptions[$language]["community"] . '</a> section.
@@ -209,7 +209,7 @@
 					"answer" =>
 					'
 						<p>
-							If you have created an app, game or any other thing with CrossBrowdy we might consider adding it to the official web site (<i>https://CrossBrowdy.com/</i>).
+							If you have created an app, game or anything else with CrossBrowdy, we might consider adding it to the official web site (<i>https://CrossBrowdy.com/</i>).
 						</p>
 						<p>
 							You can contact the author to inform about your creation. Take a look at <a href="about' . $PHPExtension . '#where_can_i_find_the_credits_and_contact_the_authors" class="faq_link">Where can I find the credits and contact the authors?</a>.
@@ -227,13 +227,13 @@
 							To support legacy platforms without HTML5 compatibility or without some other features, CrossBrowdy uses some fallbacks, polyfills and workarounds.
 						</p>
 						<p>
-							The main purpose of this is to emulate the native behaviour as exact as possible but, obviously, some restrictions can be present and should be taken into account.
+							The main purpose of this is to emulate the native behaviour as accurately as possible but, obviously, some restrictions can be present and should be taken into account.
 						</p>
 						<p>
-							For present and future platforms, no restrictions should be present. If there were any, it should be fixed in future CrossBrowdy releases.
+							For present and future platforms, no restrictions should be present. If there were any, they should be fixed in future CrossBrowdy releases.
 						</p>
 						<p>
-							Here you can find a list of some known issues: <a href="https://github.com/jalbam/CrossBrowdy/blob/master/ISSUES.txt" target="_blank">ISSUES.txt</a>. Please, have in mind that you can contribute by adding new ones that you have discovered.
+							Here you can find a list of some known issues: <a href="https://github.com/jalbam/CrossBrowdy/blob/master/ISSUES.txt" target="_blank">ISSUES.txt</a>. Please, keep in mind that you can contribute by adding new ones that you have discovered.
 						</p>
 					'
 				),
@@ -241,7 +241,7 @@
 			"why_do_certain_features_do_not_work_on_certain_clients" =>
 				Array
 				(
-					"question" => "Why do certain features do not work on certain clients?",
+					"question" => "Why do certain features not work on certain clients?",
 					"answer" =>
 					'
 						<p>
@@ -269,14 +269,14 @@
 					"answer" =>
 					'
 						<p>
-							CrossBrowdy can use different modules to satisfy different needs each. You can even create your own modules if you desire it.
+							CrossBrowdy can use different modules to satisfy different needs. You can even create your own modules if you desire it.
 						</p>
 						<p>
 							The main CrossBrowdy module is called &quot;CrossBase&quot; and, at least for the time being, you should not disable any of the files that it uses as that could lead to some unexpected problems (since some files need each other).
 							But if you feel brave enough, you can try to do it at your own risk and test it carefully to check whether it still keeps your desired behaviour.
 						</p>
 						<p>
-							Finally, you can also just copy the code you need for your project and adapt it. If you do this, remember to keep the credits and refer to <a href="about' . $PHPExtension . '#what_is_the_crossbrowdy_copyright_and_license" class="faq_link">What is the CrossBrowdy\'s copyright and license?</a> prior to anything.
+							Finally, you can also just copy the code you need for your project and adapt it. If you do this, remember to keep the credits and refer to <a href="about' . $PHPExtension . '#what_is_the_crossbrowdy_copyright_and_license" class="faq_link">What is CrossBrowdy\'s copyright and license?</a> prior to anything.
 						</p>
 					'
 				),
@@ -294,7 +294,7 @@
 							If you have any doubt or problem which could not be solved so far, visit the <a href="community' . $PHPExtension . '" target="_blank">' . $menuOptions[$language]["community"] . '</a> section and try to ask your question publicly in some of the available channels.
 						</p>
 						<p>
-							The two main reasons to expose publicly your doubts are because you will have more chances to get an answer (even probably different ones, as there are often more than one solution for a same problem) and, mainly,
+							The two main reasons to publicly share your questions are that you will have more chances to get an answer (even probably different ones, as there is often more than one solution for the same problem) and, mainly,
 							because that answer could be useful for others with the same or a similar doubt.
 						</p>
 						<p>
@@ -310,7 +310,7 @@
 					"answer" =>
 					'
 						<p>
-							CrossBrowdy project was created by <a href="https://joanalbamaldonado.com/" target="_blank">Joan Alba Maldonado (aka Juan Alba Maldonado)</a>. It also uses some external libraries and &quot;third-party&quot; code. The name of these libraries and the name of the authors of these libraries and that other code can be found in the source code as well as in the splash screen (if it was no disabled) and in the <i>console</i> when CrossBrowdy is loading. As this information may vary with each version, it is not included here.
+							The CrossBrowdy project was created by <a href="https://joanalbamaldonado.com/" target="_blank">Joan Alba Maldonado (aka Juan Alba Maldonado)</a>. It also uses some external libraries and &quot;third-party&quot; code. The name of these libraries and the name of the authors of these libraries and that other code can be found in the source code as well as in the splash screen (if it was not disabled) and in the <i>console</i> when CrossBrowdy is loading. As this information may vary with each version, it is not included here.
 						</p>
 					'
 				)

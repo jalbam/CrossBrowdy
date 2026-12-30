@@ -31,7 +31,7 @@ var CB_Pointer = function() { return CB_Pointer; };
 	CB_Pointer._POINTER_TYPE_MOUSE = "mouse";
 	CB_Pointer._POINTER_TYPE_PEN = "pen";
 	
-	CB_Pointer.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Pointer.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	
 	//Initializes all values:
@@ -290,7 +290,7 @@ var CB_Pointer = function() { return CB_Pointer; };
 					increaseUnits = increaseUnits || 0;
 					try
 					{
-						if (CB_trim(CB_Elements.getStyleProperty(target, "pointerEvents", true)).toLowerCase().indexOf("none") !== -1) { return; } //Exists if the pointerEvents is "none".
+						if (CB_trim(CB_Elements.getStyleProperty(target, "pointerEvents", true)).toLowerCase().indexOf("none") !== -1) { return; } //Exits if the pointerEvents is "none".
 					} catch(E) {}
 					e.usingEmulation = e.usingEmulation || false;
 					

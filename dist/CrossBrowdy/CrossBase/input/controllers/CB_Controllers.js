@@ -15,7 +15,7 @@
 //* Source: https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API
 CB_Controllers = function() { return CB_Controllers; };
 {
-	CB_Controllers.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Controllers.initialized = false; //It will tell whether the object has been initialized or not.
 	CB_Controllers._gamePadHaveEvents = "ongamepadconnected" in window;
 	CB_Controllers._gamepads = {}; //Object that keeps the indexes of the current gamepads and the gamepad objects as their values.
 	CB_Controllers._eventsHolder = {}; //Keeps the functions to fire for every special event (if any).	
@@ -324,7 +324,7 @@ CB_Controllers = function() { return CB_Controllers; };
 	}
 
 	
-	//Returns an object with the the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
+	//Returns an object with the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
 	CB_Controllers._findAxesDown = function(gamepadId, gamepadIdNumeric, caseSensitive, devicesObject, extraData)
 	{
 		var axes = [];
@@ -431,7 +431,7 @@ CB_Controllers = function() { return CB_Controllers; };
 	}
 
 
-	//Returns an object with the the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
+	//Returns an object with the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
 	CB_Controllers._findButtons = function(gamepadId, gamepadIdNumeric, caseSensitive, devicesObject, extraData)
 	{
 		var buttons = {};
@@ -480,7 +480,7 @@ CB_Controllers = function() { return CB_Controllers; };
 
 	
 	
-	//Returns an object with the the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
+	//Returns an object with the buttons down from a given devices object (sub-objects returned by the CB_Controllers.getGamePads function):
 	CB_Controllers._findButtonsDown = function(gamepadId, gamepadIdNumeric, caseSensitive, devicesObject, extraData)
 	{
 		var buttonsDown = {};

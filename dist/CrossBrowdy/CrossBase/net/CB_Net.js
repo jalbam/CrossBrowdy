@@ -11,7 +11,7 @@
  */
 if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }; }
 {
-	CB_Net.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Net.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	
 	//Initializes all values:
@@ -34,7 +34,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
 	 *  @see {@link CB_Net.URIValueEncode}
 	 */
 	/**
-	 * Encodes a given URI value. Uses the native [encodeURIComponent]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent} function internally if available or fallbacks to the native [escape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/escape} function otherwise.
+	 * Encodes a given URI value. Uses the native [encodeURIComponent]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent} function internally if available or falls back to the native [escape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/escape} function otherwise.
 	 *  @function
 	 *  @param {string|number} value - The value that we want to encode. Normally, it should be either a string or a number.
 	 *  @returns {string}
@@ -53,7 +53,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
 	 *  @see {@link CB_Net.URIValueDecode}
 	 */
 	/**
-	 * Decodes a given URI value. Uses the native [decodeURIComponent]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent} function internally if available or fallbacks to the native [unescape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/unescape} function otherwise.
+	 * Decodes a given URI value. Uses the native [decodeURIComponent]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent} function internally if available or falls back to the native [unescape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/unescape} function otherwise.
 	 *  @function
 	 *  @param {string|number} value - The value that we want to decode. Normally, it should be either a string or a number.
 	 *  @returns {string}
@@ -72,7 +72,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
 	 *  @see {@link CB_Net.URIEncode}
 	 */
 	/**
-	 * Encodes a given URI. Uses the native [encodeURI]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURI} function internally if available or fallbacks to the native [escape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/escape} function otherwise.
+	 * Encodes a given URI. Uses the native [encodeURI]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURI} function internally if available or falls back to the native [escape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/escape} function otherwise.
 	 *  @function
 	 *  @param {string|number} URI - The URI that we want to encode. Normally, it should be either a string or a number.
 	 *  @returns {string}
@@ -91,7 +91,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
 	 *  @see {@link CB_Net.URIDecode}
 	 */
 	/**
-	 * Encodes a given URI. Uses the native [decodeURI]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURI} function internally if available or fallbacks to the native [unescape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/unescape} function otherwise.
+	 * Encodes a given URI. Uses the native [decodeURI]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURI} function internally if available or falls back to the native [unescape]{@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/unescape} function otherwise.
 	 *  @function
 	 *  @param {string|number} URI - The URI that we want to decode. Normally, it should be either a string or a number.
 	 *  @returns {string}

@@ -72,7 +72,7 @@ function main()
 	outputReal = myString + myString_2 + myString_3 + myString_4 + myString_5;
 	checkOutput(outputExpected, outputReal);
 
-	//Another easy way to replaces all the given occurrence from a given string or array of strings ("myString" could be an array of strings, with as many levels as we wish):
+	//Another easy way to replace all the given occurrences from a given string or array of strings ("myString" could be an array of strings, with as many levels as we wish):
 	var myString_6 = CB_replaceAll(myString, "e", "A"); //Replaces all occurrences of "e" by "A". Returns: "LinA1\nLinA2\nLINE3".
 	var myString_7 = CB_replaceAll(myString, "e", "A", true); //Replaces all occurrences of "e" by "A", case insensitive. Returns: "LinA1\nLinA2\nLINA3".
 	var myString_8 = CB_replaceAll(myString, ["e", "o", "i"], "A"); //Replaces all occurrences of "e", "o" and "h" by "A". Returns: "LAnA1\nLAnA2\nLINE3".
@@ -124,9 +124,9 @@ function main()
 	var locations = CB_getValuePath(JSONObject, "locations"); //Returns an empty string (as a string could not be found in the given path).
 	var locationsFirst = CB_getValuePath(JSONObject, "locations.first"); //Default separator is dot ("."). Returns "Wonderland".
 	var locationsFirst_2 = CB_getValuePath(JSONObject, "locations@first", "@"); //Using "@" as separator. Returns "Wonderland".
-	var unexisting = CB_getValuePath(JSONObject, "this.path.does.not.exist"); //Returns an empty string (as a string could not be found in the given path).	
+	var nonexistent = CB_getValuePath(JSONObject, "this.path.does.not.exist"); //Returns an empty string (as a string could not be found in the given path).	
 	outputExpected = "CrossBrowdyWonderlandWonderland";
-	outputReal = name + locations + locationsFirst + locationsFirst_2 + unexisting;
+	outputReal = name + locations + locationsFirst + locationsFirst_2 + nonexistent;
 	checkOutput(outputExpected, outputReal);
 }
 

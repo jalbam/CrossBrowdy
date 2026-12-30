@@ -94,8 +94,8 @@
 //We need a limit to prevent Firefox error ("Media resource [URI] could not be decoded") since many calls to play() method would fail:
 if (typeof(CB_AudioFile_API_AAPI_SM2_beingLoading) === "undefined") { var CB_AudioFile_API_AAPI_SM2_beingLoading = 0; } //Counts how many objects are loading.
 if (typeof(CB_AudioFile_API_AAPI_SM2_maximumLoading) === "undefined") { var CB_AudioFile_API_AAPI_SM2_maximumLoading = 5; } //Maximum of objects that can be loading at the same time.
-if (typeof(CB_AudioFile_API_AAPI_SM2_beingChecking) === "undefined") { var CB_AudioFile_API_AAPI_SM2_beingChecking = 0; } //Counts how many objects are loading.
-if (typeof(CB_AudioFile_API_AAPI_SM2_maximumChecking) === "undefined") { var CB_AudioFile_API_AAPI_SM2_maximumChecking = CB_AudioFile_API_AAPI_SM2_maximumLoading; } //Maximum of objects that can be loading at the same time.
+if (typeof(CB_AudioFile_API_AAPI_SM2_beingChecking) === "undefined") { var CB_AudioFile_API_AAPI_SM2_beingChecking = 0; } //Counts how many objects are being checked.
+if (typeof(CB_AudioFile_API_AAPI_SM2_maximumChecking) === "undefined") { var CB_AudioFile_API_AAPI_SM2_maximumChecking = CB_AudioFile_API_AAPI_SM2_maximumLoading; } //Maximum of objects that can be being checked at the same time.
 
 
 //Class to manage an audio file with SM2 (SoundManager 2):
@@ -302,7 +302,7 @@ CB_AudioFile_API["SM2"]._idUnique = 0; //Counter to make the id unique (otherwis
 CB_AudioFile_API["SM2"].prototype._init = function(filePath, audioId, options, callbackOk, callbackError)
 {	
 	//If not given, defines the default parameters:
-	if (typeof(audioId) === "undefined" || audioId === null) { audioId = "CB_AUDIOFILE_SM2_" + CB_AudioFile_API["SM2"]._idUnique++; } //Uses the file path as default id.
+	if (typeof(audioId) === "undefined" || audioId === null) { audioId = "CB_AUDIOFILE_SM2_" + CB_AudioFile_API["SM2"]._idUnique++; } //Generates a default unique ID.
 	if (typeof(options) === "undefined" || options === null) { options = this.DEFAULT_OPTIONS; }
 	else
 	{
@@ -385,7 +385,7 @@ CB_AudioFile_API["SM2"].prototype.destructor = function(stopSound, keepStoppedUn
 
 /**
  * Loads the desired audio file with the desired options. Recommended to be called through a user-driven event (as onClick, onTouch, etc.), as some web clients may need this at least the first time in order to be able to play the audio. This method will be called automatically by the constructor if the "autoLoad" option was set to true in its given "options" parameter.
- * When this method is called, if the {@link CB_AudioFile_API.SM2#status} property already has the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) and the "forceReload" parameter is not set to true, it will exit calling the given "callbackOk" function (if any) immediately. Otherwise, regardless the status, the status will be set to "LOADING" (defined in the {@link CB_AudioFile.LOADING} constant). After it, it will reach the "UNCHECKED" (defined in the {@link CB_AudioFile.UNCHECKED} constant). If the "autoPlay" parameter is not set to true, this will be the final status (and it will be necessary to call the {@link CB_AudioFile_API.SM2#checkPlaying} method after it). After it and only if the "autoPlay" is set to true, as the {@link CB_AudioFile_API.SM2#checkPlaying} method will be called internally, it will have the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant) and finally the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) if all goes well.
+ * When this method is called, if the {@link CB_AudioFile_API.SM2#status} property already has the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) and the "forceReload" parameter is not set to true, it will exit calling the given "callbackOk" function (if any) immediately. Otherwise, regardless of the status, the status will be set to "LOADING" (defined in the {@link CB_AudioFile.LOADING} constant). After it, it will reach the "UNCHECKED" (defined in the {@link CB_AudioFile.UNCHECKED} constant). If the "autoPlay" parameter is not set to true, this will be the final status (and it will be necessary to call the {@link CB_AudioFile_API.SM2#checkPlaying} method after it). After it and only if the "autoPlay" is set to true, as the {@link CB_AudioFile_API.SM2#checkPlaying} method will be called internally, it will have the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant) and finally the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) if all goes well.
  *  @function CB_AudioFile_API.SM2#load
  *  @param {string} [filePath={@link CB_AudioFile_API.SM2#filePath}] - The path of the audio file or a data URI. NOTE: Only some clients with some audio APIs will support data URIs.
  *  @param {string} [autoPlay=false] - If set to true, it will start playing the audio automatically (by calling the {@link CB_AudioFile_API.SM2#play} method internally). If set to true and the {@link CB_AudioFile_API.SM2#status} property reaches to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant), it will also call internally the {@link CB_AudioFile_API.SM2#checkPlaying} method.
@@ -406,7 +406,7 @@ CB_AudioFile_API["SM2"].prototype.load = function(filePath, autoPlay, callbackOk
 	
 	filePath = filePath || this.filePath;
 	
-	//If the status is LOADED and the file path give is the same as the current one, just exits:
+	//If the status is LOADED and the file path given is the same as the current one, just exits:
 	if (!forceReload &amp;&amp; this.status === CB_AudioFile.LOADED &amp;&amp; this.filePath === filePath)
 	{
 		if (typeof(callbackOk) === "function") { callbackOk.call(this); }
@@ -450,7 +450,7 @@ CB_AudioFile_API["SM2"].prototype.load = function(filePath, autoPlay, callbackOk
 			//Prevents the execution of the function if the object has been declared as LOADED:
 			if (that.status === CB_AudioFile.LOADED || that.status === CB_AudioFile.UNCHECKED || that.status === CB_AudioFile.CHECKING) { return; }
 		
-			if (that.status === CB_AudioFile.ABORTED) { return; } //If it is has been aborted, we exit.
+			if (that.status === CB_AudioFile.ABORTED) { return; } //If it has been aborted, we exit.
 
 			//If it has already failed before, exits:
 			if (!ignoreFailed &amp;&amp; that.status === CB_AudioFile.FAILED) { return; }
@@ -554,14 +554,14 @@ CB_AudioFile_API["SM2"].prototype.load = function(filePath, autoPlay, callbackOk
 				if (onReadyFunctionExecuted) { return; }
 				onReadyFunctionExecuted = true;
 
-				//Prevents to be executed after the onerror event has fired:
+				//Prevents execution after the onerror event has fired:
 				if (that.status === CB_AudioFile.FAILED) { return; }
 				
 				//Function to execute when all is OK:
 				var allIsFine =
 					function()
 					{
-						if (that.status === CB_AudioFile.ABORTED) { return; } //If it is has been aborted, we exit.
+						if (that.status === CB_AudioFile.ABORTED) { return; } //If it has been aborted, we exit.
 						
 						if (that._loadingCounterIncreased)
 						{
@@ -603,7 +603,7 @@ CB_AudioFile_API["SM2"].prototype.load = function(filePath, autoPlay, callbackOk
  *  @function CB_AudioFile_API.SM2#checkPlaying
  *  @param {function} [callbackOk] - Function with no parameters to be called when the audio has been checked successfully, being "this" the {@link CB_AudioFile_API.SM2} object itself.
  *  @param {function} [callbackError] - Function to be called if the audio has not been checked successfully. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.SM2} object itself.
- *  @param {boolean} [ignoreStatus=false] - If set to false and the {@link CB_AudioFile_API.SM2#status} property does not belong neither to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant) nor to the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant), it will fail calling the "callbackError" function (if any). If set to true, it will try to perform the checking action regardless the status of the audio.
+ *  @param {boolean} [ignoreStatus=false] - If set to false and the {@link CB_AudioFile_API.SM2#status} property belongs neither to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant) nor to the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant), it will fail calling the "callbackError" function (if any). If set to true, it will try to perform the checking action regardless of the status of the audio.
  *  @param {boolean} [ignoreQueue=false] - If set to false and there is already the maximum number of audio files being checked (defined internally), the function will exit and it will call itself automatically again and again until the checking process can be performed (when its queue turn has been reached). This is done for performance purposes.
  *  @param {boolean} [useCache=false] - This parameter will be ignored in this audio API.
  *  @returns {boolean} Returns false if the checking could not be performed and failed. If it returns true, it can mean either the checking has been processed successfully or it will fail in the future, so it is recommended to ignore the returning value and use the callback functions instead.
@@ -696,7 +696,7 @@ CB_AudioFile_API["SM2"].prototype.checkPlaying = function(callbackOk, callbackEr
 			{
 				clearTimeout(that._checkPlayingTimeout);
 			
-				//If it is has been aborted, we exit:
+				//If it has been aborted, we exit:
 				if (that.status === CB_AudioFile.ABORTED || that.status === CB_AudioFile.FAILED)
 				{
 					finishedChecking(false, "Audio file object is " + (that.status === CB_AudioFile.ABORTED ? "ABORTED" : "FAILED") + ".", true);
@@ -719,14 +719,14 @@ CB_AudioFile_API["SM2"].prototype.checkPlaying = function(callbackOk, callbackEr
 					//If the current time is still 0:
 					if (that.soundObject.position == 0)
 					{
-						//We give it some opportunities more to change current time:
+						//We give it a few more opportunities to change current time:
 						if (timesCurrentTimeChecked &lt; 1000)
 						{
 							timesCurrentTimeChecked++;
 							if (timesCurrentTimeChecked % 20 === 0)
 							{
 								that.soundObject.pause();
-								try { that.soundObject.setPosition(0); } catch(E) {} //Avoid Firefox complain about using an object which is no longer available.
+								try { that.soundObject.setPosition(0); } catch(E) {} //Avoid Firefox complaining about using an object which is no longer available.
 								that.soundObject.play({ loops: 1 });
 								/*
 								try
@@ -859,12 +859,12 @@ CB_AudioFile_API["SM2"].prototype._whenStopFunction = function(startAtNextLoop, 
 /**
  * Plays the audio.
  *  @function CB_AudioFile_API.SM2#play
- *  @param {number} [startAt=0 | {@link CB_AudioFile_API.SM2#lastStartAt} | stopAt] - Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the "stopAt" provided, it will use the value set in the {@link CB_AudioFile_API.SM2#lastStartAt} property (which belongs to the "startAt" value the last time that this method was called). If, even using the {@link CB_AudioFile_API.SM2#lastStartAt} value is still greather than the "stopAt" provided, it will use the same value as the "stopAt" which means it will not play and will stop immediately.
+ *  @param {number} [startAt=0 | {@link CB_AudioFile_API.SM2#lastStartAt} | stopAt] - Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the "stopAt" provided, it will use the value set in the {@link CB_AudioFile_API.SM2#lastStartAt} property (which belongs to the "startAt" value the last time that this method was called). If, even using the {@link CB_AudioFile_API.SM2#lastStartAt} value is still greater than the "stopAt" provided, it will use the same value as the "stopAt" which means it will not play and will stop immediately.
  *  @param {number} [stopAt={@link CB_AudioFile_API.SM2#getDuration}()] - Time in milliseconds where we want the audio to stop at. If not provided or it is not a valid number, it will use the returning value of the {@link CB_AudioFile_API.SM2#getDuration} method (which should belong to the total duration of the audio, if it was calculated correctly).
  *  @param {boolean} [loop={@link CB_AudioFile_API.SM2#loop}] - Sets whether we want to play the audio looping (starting again and again) or just play it once. Note that at the end of each loop the "onStop" function defined (through the {@link CB_AudioFile_API.SM2#onStop} method) will not be called.
  *  @param {boolean} [avoidDelayedPlay=false] - If set to false (recommended) and the audio failed previously or was aborted (destroyed), it will try to load it correctly again automatically and play it after that if possible (this can take some time so the audio could start playing after a delay). Otherwise, if set to true and the audio failed or was aborted (destroyed), the audio will not play at all and the "stop" method will be called immediately.
  *  @param {boolean} [allowedRecursiveDelay={@link CB_Configuration.CrossBase.CB_AudioFile_AudioFileCache_ALLOWED_RECURSIVE_DELAY_DEFAULT}] - The maximum amount of time (in milliseconds) of delay that we accept before start playing the audio. If the amount of time is overcome, the audio will not play at all and the {@link CB_AudioFile_API.SM2#stop} method will be called immediately. Used only when the "avoidDelayedPlay" parameter is set to false and the audio needs to be loaded because it failed previously or was aborted (destroyed).
- *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.SM2} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.
+ *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.SM2} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.
  *  @param {function} [onLoadError] - Function to be called if the audio cannot be played successfully. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.SM2} object.
  *  @param {boolean} [isResume=false] - If set to true (not recommended) and it is a looping audio, the next loop will use the value of the {@link CB_AudioFile_API.SM2#lastStartAt} property as the "startAt" parameter when it calls this method again automatically (internally). Recommended for internal usage only.
  *  @param {boolean} [isLooping=false] - Used to determine whether this method was called automatically again by itself because it is looping the audio. Recommended for internal usage only.
@@ -973,7 +973,7 @@ CB_AudioFile_API["SM2"].prototype.play = function(startAt, stopAt, loop, avoidDe
 	stopAt = parseFloat(stopAt);
 	if (startAt &lt; 0) { startAt = 0; }
 	if (stopAt &lt;= 0 || stopAt > duration) { stopAt = duration; } //If the stopAt is not correct, plays until the end of the file.
-	if (startAt > stopAt) { startAt = this.lastStartAt; } //In the case start time is than stop time, starts as the previous time.
+	if (startAt > stopAt) { startAt = this.lastStartAt; } //In the case start time is greater than stop time, starts at the previous time.
 	
 	if (startAt > stopAt || isNaN(startAt)) { startAt = stopAt; }
 	
@@ -1035,7 +1035,7 @@ CB_AudioFile_API["SM2"].prototype.play = function(startAt, stopAt, loop, avoidDe
 	this._startPlayingTimeReal = CB_Device.getTiming(); //Useful to calculate approximate currentTime when position returns 0 (SM2 bug).
 	this.paused = this.stopped = false;
 	
-	//If it is has failed, calls the onPlayingError function:
+	//If it has failed, calls the onPlayingError function:
 	if (!this._onPlayingErrorFunctionExecuting)
 	{
 		clearTimeout(this._onPlayingErrorFunctionTimeout);
@@ -1056,13 +1056,13 @@ CB_AudioFile_API["SM2"].prototype.play = function(startAt, stopAt, loop, avoidDe
  *  @param {boolean} [loop={@link CB_AudioFile_API.SM2#loop}] - Sets whether we want to play the audio looping (starting again and again) or just play it once. Note that at the end of each loop the "onStop" function defined (through the {@link CB_AudioFile_API.SM2#onStop} method) will not be called.
  *  @param {boolean} [avoidDelayedPlay=false] - If set to false (recommended) and the audio failed previously or was aborted (destroyed), it will try to load it correctly again automatically and play it after that if possible (this can take some time so the audio could start playing after a delay). Otherwise, if set to true and the audio failed or was aborted (destroyed), the audio will not play at all and the {@link CB_AudioFile_API.SM2#stop} method will be called immediately.
  *  @param {boolean} [allowedRecursiveDelay={@link CB_Configuration.CrossBase.CB_AudioFile_AudioFileCache_ALLOWED_RECURSIVE_DELAY_DEFAULT}] - The maximum amount of time (in milliseconds) of delay that we accept before start playing the audio. If the amount of time is overcome, the audio will not play at all and the {@link CB_AudioFile_API.SM2#stop} method will be called immediately. Used only when the "avoidDelayedPlay" parameter is set to false and the audio needs to be loaded because it failed previously or was aborted (destroyed).
- *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.SM2} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.
+ *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.SM2} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.
  *  @param {function} [onLoadError] - Function to be called if the audio cannot be played successfully. It will not be called if the audio is not paused or is stopped. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.SM2} object.
  *  @returns {boolean|integer} Returns the returning value of the {@link CB_AudioFile_API.SM2#play} method which is called internally. It returns false if the audio is not paused or it is stopped, returns "-1" if the audio cannot be played and an error is detected or returns true otherwise. Note that even when it returns true there can be a non-detectable error and maybe the audio is not played.
  */
 CB_AudioFile_API["SM2"].prototype.resume = function(loop, avoidDelayedPlay, allowedRecursiveDelay, onPlayStart, onLoadError)
 {
-	//If it not paused or it is stopped, exits the function:
+	//If it is not paused or it is stopped, exits the function:
 	if (!this.paused || this.stopped) { return false; }
 
 	//this._resuming = true;
@@ -1088,7 +1088,7 @@ CB_AudioFile_API["SM2"].prototype.resume = function(loop, avoidDelayedPlay, allo
  */
 CB_AudioFile_API["SM2"].prototype.pause = function(onPause, keepPausedUnaltered)
 {
-	//If it already paused or stopped, exits the function:
+	//If it is already paused or stopped, exits the function:
 	if (this.paused || this.stopped) { return false; }
 
 	//this._resuming = false;
@@ -1398,7 +1398,7 @@ CB_AudioFile_API["SM2"].prototype.getProgress = function()
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

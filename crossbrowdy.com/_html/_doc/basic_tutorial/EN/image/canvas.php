@@ -169,7 +169,7 @@
 	Finally, the <a href="api/CB_Canvas.html" target="_blank">CB_Canvas</a> class provides some interesting static methods (most times they will be not needed as they are already called internally when creating a new object):
 </p>
 <pre><code class="language-javascript line-numbers match-braces rainbow-braces">
-	//Checks whether canvas would be need to be emulated or not:
+	//Checks whether canvas would need to be emulated or not:
 	if (CB_Canvas.needsEmulation()) { CB_console("Canvas should be emulated!"); }
 	else { CB_console("Canvas is supported natively! There is no need for any emulation method."); }
 	
@@ -179,7 +179,7 @@
 	if (CB_Canvas.supportsEmulationMethod("SILVERLIGHT")) { CB_console("Canvas can be emulated through SILVERLIGHT"); }
 	if (CB_Canvas.supportsEmulationMethod("DHTML")) { CB_console("Canvas can be emulated through DHTML (DOM)"); }
 	
-	//Calculate and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
+	//Calculates and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
 	var bestEmulationMethod = CB_Canvas.bestEmulation(); //Calculates the best among all possible ones.
 	var bestEmulationMethod_2 = CB_Canvas.bestEmulation(["FLASH", "SILVERLIGHT"]); //Calculates the best between "FLASH" and "SILVERLIGHT".
 </code></pre>

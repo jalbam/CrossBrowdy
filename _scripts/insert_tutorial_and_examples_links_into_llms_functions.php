@@ -1,16 +1,18 @@
 <?php
 	define('CROSSBROWDY_WEB', 'YES');
+	define("AVOID_OUTPUT", TRUE);
 	
 	include_once "crossbrowdy.com/_config_examples.php";
 	include_once "crossbrowdy.com/_config_basic_tutorial.php";
 	include_once "crossbrowdy.com/_config.php";
+	include "detect_version.php";
 
 	$language = "EN";
 	$pathToFilesAfterDomain = "_html/_doc/" . $category . "/" . $language . "/";
 	$linkToFiles = $projectURLDefault . $category . "/";
 	$pathToFiles = "crossbrowdy.com/" . $pathToFilesAfterDomain;
 	
-	$description .= " Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.";
+	$description .= " Part of the [CrossBrowdy " . $version . " main LLMS index](https://crossbrowdy.com/llms.txt) file.";
 	
 	$includeCode = $argc > 1 && strtolower($argv[1]) === "include_code" && strtolower($category) === "examples" ? TRUE : FALSE;
 	

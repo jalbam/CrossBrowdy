@@ -172,7 +172,7 @@ CB_AudioFile_API["ACMP"] = function(filePath, audioId, options, callbackOk, call
 
 	
 	//Internal properties:
-	this._mediaObjectSwap = null; //Media object for swapping (used for ACMP). Necessary due ACMP issues when looping a sprite near the end of the audio file.
+	this._mediaObjectSwap = null; //Media object for swapping (used for ACMP). Necessary due to ACMP issues when looping a sprite near the end of the audio file.
 	this._positionSwap = 0; //Keeps the current position (in seconds) for the swap object.
 	this._timeoutWhenStop = null; //Keeps the timeout that is executed when the audio has finished playing (to either stop or loop).
 	this._id_internal = null; //Internal id.
@@ -211,7 +211,7 @@ CB_AudioFile_API["ACMP"]._idUnique = 0; //Counter to make the id unique.
 CB_AudioFile_API["ACMP"].prototype._init = function(filePath, audioId, options, callbackOk, callbackError)
 {	
 	//If not given, defines the default parameters:
-	if (typeof(audioId) === "undefined" || audioId === null) { audioId = "CB_AUDIOFILE_ACMP_" + CB_AudioFile_API["ACMP"]._idUnique++; } //Uses the file path as default id.
+	if (typeof(audioId) === "undefined" || audioId === null) { audioId = "CB_AUDIOFILE_ACMP_" + CB_AudioFile_API["ACMP"]._idUnique++; } //Generates a default unique ID.
 	if (typeof(options) === "undefined" || options === null) { options = this.DEFAULT_OPTIONS; }
 	else
 	{
@@ -267,7 +267,7 @@ CB_AudioFile_API["ACMP"].prototype.destructor = function(stopSound, keepStoppedU
 		if (typeof(this._mediaObjectSwap) !== "undefined" && this._mediaObjectSwap !== null)
 		{
 			this._mediaObjectSwap.release();
-			CB_Elements.remove(this.mediaObject);
+			CB_Elements.remove(this._mediaObjectSwap);
 		}
 	} catch(E)	{}
 
@@ -287,7 +287,7 @@ CB_AudioFile_API["ACMP"].prototype.destructor = function(stopSound, keepStoppedU
 
 /**
  * Loads the desired audio file with the desired options. Recommended to be called through a user-driven event (as onClick, onTouch, etc.), as some web clients may need this at least the first time in order to be able to play the audio. This method will be called automatically by the constructor if the "autoLoad" option was set to true in its given "options" parameter.
- * When this method is called, if the {@link CB_AudioFile_API.ACMP#status} property already has the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) and the "forceReload" parameter is not set to true, it will exit calling the given "callbackOk" function (if any) immediately. Otherwise, regardless the status, the status will be set to "LOADING" (defined in the {@link CB_AudioFile.LOADING} constant). After it, it will reach the "UNCHECKED" (defined in the {@link CB_AudioFile.UNCHECKED} constant). If the "autoPlay" parameter is not set to true, this will be the final status (and it will be necessary to call the {@link CB_AudioFile_API.ACMP#checkPlaying} method after it). After it and only if the "autoPlay" is set to true, as the {@link CB_AudioFile_API.ACMP#checkPlaying} method will be called internally, it will have the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant) and finally the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) if all goes well.
+ * When this method is called, if the {@link CB_AudioFile_API.ACMP#status} property already has the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) and the "forceReload" parameter is not set to true, it will exit calling the given "callbackOk" function (if any) immediately. Otherwise, regardless of the status, the status will be set to "LOADING" (defined in the {@link CB_AudioFile.LOADING} constant). After it, it will reach the "UNCHECKED" (defined in the {@link CB_AudioFile.UNCHECKED} constant). If the "autoPlay" parameter is not set to true, this will be the final status (and it will be necessary to call the {@link CB_AudioFile_API.ACMP#checkPlaying} method after it). After it and only if the "autoPlay" is set to true, as the {@link CB_AudioFile_API.ACMP#checkPlaying} method will be called internally, it will have the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant) and finally the "LOADED" status (defined in the {@link CB_AudioFile.LOADED} constant) if all goes well.
  *  @function CB_AudioFile_API.ACMP#load
  *  @param {string} [filePath={@link CB_AudioFile_API.ACMP#filePath}] - The path of the audio file or a data URI. NOTE: Only some clients with some audio APIs will support data URIs.
  *  @param {string} [autoPlay=false] - If set to true, it will start playing the audio automatically (by calling the {@link CB_AudioFile_API.ACMP#play} method internally). If set to true and the {@link CB_AudioFile_API.ACMP#status} property reaches to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant), it will also call internally the {@link CB_AudioFile_API.ACMP#checkPlaying} method.
@@ -304,7 +304,7 @@ CB_AudioFile_API["ACMP"].prototype.load = function(filePath, autoPlay, callbackO
 	
 	filePath = filePath || this.filePath;
 	
-	//If the status is LOADED and the file path give is the same as the current one, just exits:
+	//If the status is LOADED and the file path given is the same as the current one, just exits:
 	if (!forceReload && this.status === CB_AudioFile.LOADED && this.filePath === filePath)
 	{
 		if (typeof(callbackOk) === "function") { callbackOk.call(this); }
@@ -327,7 +327,7 @@ CB_AudioFile_API["ACMP"].prototype.load = function(filePath, autoPlay, callbackO
 	var callbackFunctionError =
 		function(error)
 		{
-			if (that.status === CB_AudioFile.ABORTED) { return; } //If it is has been aborted, we exit.
+			if (that.status === CB_AudioFile.ABORTED) { return; } //If it has been aborted, we exit.
 		
 			//If the success function has been called already (sound is loaded), ignores the fail:
 			if (anyCallbackFunctionCalled) { return; }
@@ -360,7 +360,7 @@ CB_AudioFile_API["ACMP"].prototype.load = function(filePath, autoPlay, callbackO
 		var callbackFunctionSuccess =
 			function()
 			{
-				if (that.status === CB_AudioFile.ABORTED) { return; } //If it is has been aborted, we exit.
+				if (that.status === CB_AudioFile.ABORTED) { return; } //If it has been aborted, we exit.
 			
 				//If the success function has been called already (sound is loaded), exits:
 				if (anyCallbackFunctionCalled) { return; }
@@ -382,7 +382,7 @@ CB_AudioFile_API["ACMP"].prototype.load = function(filePath, autoPlay, callbackO
 					var allIsFine =
 						function()
 						{
-							if (that.status === CB_AudioFile.ABORTED) { return; } //If it is has been aborted, we exit.
+							if (that.status === CB_AudioFile.ABORTED) { return; } //If it has been aborted, we exit.
 							
 							//Restores the volume:
 							that.setVolume(previousVolume);
@@ -523,10 +523,10 @@ CB_AudioFile_API["ACMP"].prototype.load = function(filePath, autoPlay, callbackO
  *  @function CB_AudioFile_API.ACMP#checkPlaying
  *  @param {function} [callbackOk] - Function with no parameters to be called when the audio has been checked successfully, being "this" the {@link CB_AudioFile_API.ACMP} object itself.
  *  @param {function} [callbackError] - Function to be called if the audio has not been checked successfully. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.ACMP} object itself.
- *  @param {boolean} [ignoreStatus=false] - If set to false and the {@link CB_AudioFile_API.ACMP#status} property does not belong neither to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant) nor to the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant), it will fail calling the "callbackError" function (if any). If set to true, it will try to perform the checking action regardless the status of the audio.
+ *  @param {boolean} [ignoreStatus=false] - If set to false and the {@link CB_AudioFile_API.ACMP#status} property belongs neither to the "UNCHECKED" status (defined in the {@link CB_AudioFile.UNCHECKED} constant) nor to the "CHECKING" status (defined in the {@link CB_AudioFile.CHECKING} constant), it will fail calling the "callbackError" function (if any). If set to true, it will try to perform the checking action regardless of the status of the audio.
  *  @param {boolean} [ignoreQueue=false] - This parameter will be ignored in this audio API.
  *  @param {boolean} [useCache=false] - This parameter will be ignored in this audio API.
- *  @param {boolean} [isSwapObject=false] - Defines whether the [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object to check is a swap object or the normal one (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
+ *  @param {boolean} [isSwapObject=false] - Defines whether the [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object to check is a swap object or the normal one (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
  *  @returns {boolean} Returns false if the checking could not be performed and failed. If it returns true, it can mean either the checking has been processed successfully or it will fail in the future, so it is recommended to ignore the returning value and use the callback functions instead.
  */
 CB_AudioFile_API["ACMP"].prototype.checkPlaying = function(callbackOk, callbackError, ignoreStatus, ignoreQueue, useCache, isSwapObject)
@@ -605,7 +605,7 @@ CB_AudioFile_API["ACMP"].prototype.checkPlaying = function(callbackOk, callbackE
 			{
 				clearTimeout(that._checkPlayingTimeout);
 			
-				//If it is has been aborted, we exit:
+				//If it has been aborted, we exit:
 				if (that.status === CB_AudioFile.ABORTED || that.status === CB_AudioFile.FAILED)
 				{
 					finishedChecking(false, "Audio file object is " + (that.status === CB_AudioFile.ABORTED ? "ABORTED" : "FAILED") + ".", true);
@@ -628,7 +628,7 @@ CB_AudioFile_API["ACMP"].prototype.checkPlaying = function(callbackOk, callbackE
 					//If the current time is still 0:
 					if (!isSwapObject && that.position == 0 || isSwapObject && that._positionSwap == 0)
 					{
-						//We give it some opportunities more to change current time:
+						//We give it a few more opportunities to change current time:
 						if (timesCurrentTimeChecked < 100)
 						{
 							timesCurrentTimeChecked++;
@@ -680,7 +680,7 @@ CB_AudioFile_API["ACMP"].prototype.checkPlaying = function(callbackOk, callbackE
 /**
  * Tells the duration of the audio (in milliseconds). Note that some clients might not calculate the duration correctly and, in this case, a zero (0) value would be returned.
  *  @function CB_AudioFile_API.ACMP#getDuration
- *  @param {Object} [mediaObject={@link CB_AudioFile_API.ACMP#mediaObject}] - [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object whose audio duration we want to check. Used internally to check either normal or swap [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
+ *  @param {Object} [mediaObject={@link CB_AudioFile_API.ACMP#mediaObject}] - [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object whose audio duration we want to check. Used internally to check either normal or swap [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
  *  @returns {number} Returns the duration of the audio (in milliseconds). Note that some clients might not calculate the duration correctly and, in this case, a zero (0) value would be returned.
  */
 CB_AudioFile_API["ACMP"].prototype.getDuration = function(mediaObject)
@@ -703,12 +703,12 @@ CB_AudioFile_API["ACMP"].prototype.getDuration = function(mediaObject)
 /**
  * Plays the audio.
  *  @function CB_AudioFile_API.ACMP#play
- *  @param {number} [startAt=0 | {@link CB_AudioFile_API.ACMP#lastStartAt} | stopAt] - Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the "stopAt" provided, it will use the value set in the {@link CB_AudioFile_API.ACMP#lastStartAt} property (which belongs to the "startAt" value the last time that this method was called). If, even using the {@link CB_AudioFile_API.ACMP#lastStartAt} value is still greather than the "stopAt" provided, it will use the same value as the "stopAt" which means it will not play and will stop immediately.
+ *  @param {number} [startAt=0 | {@link CB_AudioFile_API.ACMP#lastStartAt} | stopAt] - Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the "stopAt" provided, it will use the value set in the {@link CB_AudioFile_API.ACMP#lastStartAt} property (which belongs to the "startAt" value the last time that this method was called). If, even using the {@link CB_AudioFile_API.ACMP#lastStartAt} value is still greater than the "stopAt" provided, it will use the same value as the "stopAt" which means it will not play and will stop immediately.
  *  @param {number} [stopAt={@link CB_AudioFile_API.ACMP#getDuration}()] - Time in milliseconds where we want the audio to stop at. If not provided or it is not a valid number, it will use the returning value of the {@link CB_AudioFile_API.ACMP#getDuration} method (which should belong to the total duration of the audio, if it was calculated correctly).
  *  @param {boolean} [loop={@link CB_AudioFile_API.ACMP#loop}] - Sets whether we want to play the audio looping (starting again and again) or just play it once. Note that at the end of each loop the "onStop" function defined (through the {@link CB_AudioFile_API.ACMP#onStop} method) will not be called.
  *  @param {boolean} [avoidDelayedPlay=false] - If set to false (recommended) and the audio failed previously or was aborted (destroyed), it will try to load it correctly again automatically and play it after that if possible (this can take some time so the audio could start playing after a delay). Otherwise, if set to true and the audio failed or was aborted (destroyed), the audio will not play at all and the "stop" method will be called immediately.
  *  @param {boolean} [allowedRecursiveDelay={@link CB_Configuration.CrossBase.CB_AudioFile_AudioFileCache_ALLOWED_RECURSIVE_DELAY_DEFAULT}] - The maximum amount of time (in milliseconds) of delay that we accept before start playing the audio. If the amount of time is overcome, the audio will not play at all and the {@link CB_AudioFile_API.ACMP#stop} method will be called immediately. Used only when the "avoidDelayedPlay" parameter is set to false and the audio needs to be loaded because it failed previously or was aborted (destroyed).
- *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.ACMP} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.
+ *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.ACMP} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.
  *  @param {function} [onLoadError] - Function to be called if the audio cannot be played successfully. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.ACMP} object.
  *  @param {boolean} [isResume=false] - If set to true (not recommended) and it is a looping audio, the next loop will use the value of the {@link CB_AudioFile_API.ACMP#lastStartAt} property as the "startAt" parameter when it calls this method again automatically (internally). Recommended for internal usage only.
  *  @param {boolean} [isLooping=false] - Used to determine whether this method was called automatically again by itself because it is looping the audio. Recommended for internal usage only.
@@ -816,7 +816,7 @@ CB_AudioFile_API["ACMP"].prototype.play = function(startAt, stopAt, loop, avoidD
 	stopAt = parseFloat(stopAt);
 	if (startAt < 0) { startAt = 0; }
 	if (stopAt <= 0 || stopAt > duration) { stopAt = duration; } //If the stopAt is not correct, plays until the end of the file.
-	if (startAt > stopAt) { startAt = this.lastStartAt; } //In the case start time is than stop time, starts as the previous time.
+	if (startAt > stopAt) { startAt = this.lastStartAt; } //In the case start time is greater than stop time, starts at the previous time.
 
 	if (startAt > stopAt || isNaN(startAt)) { startAt = stopAt; }
 	
@@ -905,13 +905,13 @@ CB_AudioFile_API["ACMP"].prototype.play = function(startAt, stopAt, loop, avoidD
  *  @param {boolean} [loop={@link CB_AudioFile_API.ACMP#loop}] - Sets whether we want to play the audio looping (starting again and again) or just play it once. Note that at the end of each loop the "onStop" function defined (through the {@link CB_AudioFile_API.ACMP#onStop} method) will not be called.
  *  @param {boolean} [avoidDelayedPlay=false] - If set to false (recommended) and the audio failed previously or was aborted (destroyed), it will try to load it correctly again automatically and play it after that if possible (this can take some time so the audio could start playing after a delay). Otherwise, if set to true and the audio failed or was aborted (destroyed), the audio will not play at all and the {@link CB_AudioFile_API.ACMP#stop} method will be called immediately.
  *  @param {boolean} [allowedRecursiveDelay={@link CB_Configuration.CrossBase.CB_AudioFile_AudioFileCache_ALLOWED_RECURSIVE_DELAY_DEFAULT}] - The maximum amount of time (in milliseconds) of delay that we accept before start playing the audio. If the amount of time is overcome, the audio will not play at all and the {@link CB_AudioFile_API.ACMP#stop} method will be called immediately. Used only when the "avoidDelayedPlay" parameter is set to false and the audio needs to be loaded because it failed previously or was aborted (destroyed).
- *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.ACMP} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.
+ *  @param {function} [onPlayStart] - Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): "startAt", "stopAt", "startAtNextLoop", "loop", "avoidDelayedPlay", "allowedRecursiveDelay" and "startPlayingTime", being "this" the {@link CB_AudioFile_API.ACMP} object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.
  *  @param {function} [onLoadError] - Function to be called if the audio cannot be played successfully. It will not be called if the audio is not paused or is stopped. The first and unique parameter will be a string describing the error found (if it could be determined), being "this" the {@link CB_AudioFile_API.ACMP} object.
  *  @returns {boolean|integer} Returns the returning value of the {@link CB_AudioFile_API.ACMP#play} method which is called internally. It returns false if the audio is not paused or it is stopped, returns "-1" if the audio cannot be played and an error is detected or returns true otherwise. Note that even when it returns true there can be a non-detectable error and maybe the audio is not played.
  */
 CB_AudioFile_API["ACMP"].prototype.resume = function(loop, avoidDelayedPlay, allowedRecursiveDelay, onPlayStart, onLoadError)
 {
-	//If it not paused or it is stopped, exits the function:
+	//If it is not paused or it is stopped, exits the function:
 	if (!this.paused || this.stopped) { return false; }
 
 	//this._resuming = true;
@@ -937,7 +937,7 @@ CB_AudioFile_API["ACMP"].prototype.resume = function(loop, avoidDelayedPlay, all
  */
 CB_AudioFile_API["ACMP"].prototype.pause = function(onPause, keepPausedUnaltered)
 {
-	//If it already paused or stopped, exits the function:
+	//If it is already paused or stopped, exits the function:
 	if (this.paused || this.stopped) { return false; }
 
 	//this._resuming = false;
@@ -989,7 +989,7 @@ CB_AudioFile_API["ACMP"].prototype.stop = function(keepStoppedUnaltered, avoidOn
  *  @param {boolean} [forceSetVolumeProperty=false] - If set to true (not recommended), it will change the {@link CB_AudioFile_API.ACMP#volume} property even when the volume failed to be changed.
  *  @param {function} [onSetVolume] - Callback function which will be called if it has been possible to set the volume (or at least it was possible to try it). It will not receive any parameters, being "this" the {@link CB_AudioFile_API.ACMP} object.
  *  @param {boolean} [saveForUnmute=false] - If set to true (not recommended), it will save internally the current volume before setting it so it will restore the same volume again after calling the {@link CB_AudioFile_API.ACMP#unmute} method. Internal usage only recommended.
- *  @param {Object} [mediaObject={@link CB_AudioFile_API.ACMP#mediaObject}] - [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object whose volume we want to set. Used internally to affect either normal or swap [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
+ *  @param {Object} [mediaObject={@link CB_AudioFile_API.ACMP#mediaObject}] - [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object whose volume we want to set. Used internally to affect either normal or swap [Media]{@link https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/} object (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.
  *  @returns {number} Returns the current volume (from 0 to the maximum value, where the maximum value will be the returning value of calling the {@link CB_Speaker.getVolume} function if the {@link CB_Configuration.CrossBase.CB_AudioFile_AudioFileCache_USE_SPEAKER_VOLUME_AS_MAXIMUM} property is set to true or it will be 100 otherwise).
  */
 CB_AudioFile_API["ACMP"].prototype.setVolume = function(volume, forceSetVolumeProperty, onSetVolume, saveForUnmute, mediaObject)

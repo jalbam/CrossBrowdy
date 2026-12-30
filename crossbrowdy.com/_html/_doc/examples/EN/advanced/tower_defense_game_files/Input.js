@@ -69,7 +69,7 @@ Input._inputProcessedLastTime = 0;
 Input._ignoreInputMs = 180; //Number of milliseconds that the input will be ignored after the player has been moved (to avoid moving or processing the input too fast).
 Input.manage = function(action)
 {
-	//If not enough time has been elapsed since the last movement, exits (to avoid moving or processing the input too fast):
+	//If not enough time has elapsed since the last movement, exits (to avoid moving or processing the input too fast):
 	if (CB_Device.getTiming() < Input._inputProcessedLastTime + Input._ignoreInputMs) { return; }
 
 	//If the game has not started:
@@ -125,7 +125,7 @@ Input.manage = function(action)
 			actionPerformed = true;
 		}
 		
-		//If an action has performed already, just exits:
+		//If an action has been performed already, just exits:
 		if (actionPerformed)
 		{
 			Input._inputProcessedLastTime = CB_Device.getTiming(); //As we have processed the input, updates the time with the new one (to avoid moving or processing the input too fast).

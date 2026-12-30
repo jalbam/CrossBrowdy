@@ -3,7 +3,7 @@
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = false;
 
 //Adds the game engine module to CrossBrowdy:
@@ -87,7 +87,7 @@ function main()
 				},
 				sprites: [ { id: "info_sprite" } ]
 			},
-			//'bottle_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bottle_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bottle_sprites",
 				data:
@@ -107,7 +107,7 @@ function main()
 					}
 				]
 			},
-			//'cup_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'cup_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "cup_sprites",
 				data: { onlyUseInMap: true },
@@ -126,7 +126,7 @@ function main()
 					}
 				]
 			},
-			//'stone_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'stone_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "stone_sprites",
 				src: "img/stone.gif",
@@ -146,7 +146,7 @@ function main()
 					}
 				]
 			},
-			//'player_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'player_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "player_sprites", //Identifier of the sprites group (also used for the 'CB_GraphicSprites' object). Optional but recommended. It should be unique. If not provided, it will be calculated automatically.
 				//Object with any additional data desired which can be any kind:
@@ -210,7 +210,7 @@ function main()
 					}
 				]
 			},
-			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'map_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "map_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.MAP,
@@ -298,7 +298,7 @@ function main()
 			{
 				for (var x = mapCurrent[y].length - 1; x >= 0; x--)
 				{
-					if (mapCurrent[y][x] === "-" || mapCurrent[y][x] === "*") { allHolesFilled = false; break; } //An unfilled hole has been found (note that some variants could consider the level done when all bottles has been put in place).
+					if (mapCurrent[y][x] === "-" || mapCurrent[y][x] === "*") { allHolesFilled = false; break; } //An unfilled hole has been found (note that some variants could consider the level done when all bottles have been put in place).
 				}
 				if (!allHolesFilled) { break; }
 			}
@@ -670,7 +670,7 @@ var _inputProcessedLastTime = 0;
 var _playerIgnoreInputMs = 180; //Number of milliseconds that the input will be ignored after the player has been moved (to avoid moving or processing the input too fast).
 function manageInput(action)
 {
-	//If not enough time has been elapsed since the last movement, exits (to avoid moving or processing the input too fast):
+	//If not enough time has elapsed since the last movement, exits (to avoid moving or processing the input too fast):
 	if (CB_Device.getTiming() < _inputProcessedLastTime + _playerIgnoreInputMs) { return; }
 
 	//If the game has not started:
@@ -755,7 +755,7 @@ function manageInput(action)
 			}
 		}
 		
-		//If an action has performed already, just exits:
+		//If an action has been performed already, just exits:
 		if (actionPerformed)
 		{
 			_inputProcessedLastTime = CB_Device.getTiming(); //As we have processed the input, updates the time with the new one (to avoid moving or processing the input too fast).
@@ -844,9 +844,9 @@ function manageInput(action)
 				//If there is a piece to move, also moves it:
 				if (destinyHasPieceToMove)
 				{
-					mapCurrent[yDestinyPiece][xDestinyPiece] = mapCurrent[yDestinyPiece][xDestinyPiece] === "-" ? "+" : "$"; //Has in mind whether there was an empty hole or a blank space in the destiny of the piece to move.
+					mapCurrent[yDestinyPiece][xDestinyPiece] = mapCurrent[yDestinyPiece][xDestinyPiece] === "-" ? "+" : "$"; //Has in mind whether there was an empty hole or a blank space in the destination of the piece to move.
 					
-					//Reproduces the corresponding sound, depending on whether a hole was filled or not:
+					//Plays the corresponding sound, depending on whether a hole was filled or not:
 					if (mapCurrent[yDestinyPiece][xDestinyPiece] === "+") { playSoundFx("hole_filled"); }
 					else { playSoundFx("piece_moving"); }
 				}
@@ -870,7 +870,7 @@ function manageInput(action)
 			else
 			{
 				if (CB_GEM.data.vibrationEnabled) { CB_Device.Vibration.start(100); } //Makes the device vibrate, if desired.
-				playSoundFx("cannot_move"); //Reproduces the corresponding sound.
+				playSoundFx("cannot_move"); //Plays the corresponding sound.
 			}
 		}
 	}
@@ -923,7 +923,7 @@ function stepUndo()
 		
 		CB_console("Movement (step) data pointer set to " + CB_GEM.data.steps.pointer);
 	}
-	else { CB_console("It was not be possible to load the data for #" + (CB_GEM.data.steps.pointer - 2) + "."); }
+	else { CB_console("It was not possible to load the data for #" + (CB_GEM.data.steps.pointer - 2) + "."); }
 }
 
 
@@ -949,7 +949,7 @@ function stepRedo()
 		
 		CB_console("Movement (step) data pointer set to " + CB_GEM.data.steps.pointer);
 	}
-	else { CB_console("It was not be possible to load the data for #" + CB_GEM.data.steps.pointer + "."); }
+	else { CB_console("It was not possible to load the data for #" + CB_GEM.data.steps.pointer + "."); }
 }
 
 
@@ -1071,7 +1071,7 @@ function playSoundFx(id)
 	if (!CB_GEM.data.soundEnabled) { return; }
 	else if (!_sfx || typeof(_sfx[id]) !== "function")
 	{
-		CB_console("Sound FX '" + id + "' cannot be played! An user-driven event might be needed to be fired before being able to play sounds.");
+		CB_console("Sound FX '" + id + "' cannot be played! A user-driven event might be needed to be fired before being able to play sounds.");
 		prepareSoundFx(true); //Forces reloading sounds.
 		if (!_sfx || typeof(_sfx[id]) !== "function") { return; }
 	}
@@ -1230,7 +1230,7 @@ function prepareMusic()
 	{
 		CB_console("[CB_AudioFileSpritesPool] Audio file sprites pool object failed: " + error);
 		
-		//Lets continue anyway:
+		//Let's continue anyway:
 		skipLoadingMusic();
 	};
 
@@ -1421,7 +1421,7 @@ function checkMusic()
 			CB_console("[CB_AudioFileSpritesPool] Total performed actions (number of CB_AudioFile objects that can be played): " + performedActions);
 			CB_console("[CB_AudioFileSpritesPool] Total unchecked CB_AudioFile objects before calling this method: " + uncheckedObjects);
 			
-			//Lets continue anyway:
+			//Let's continue anyway:
 			skipLoadingMusic();
 		}
 	);	

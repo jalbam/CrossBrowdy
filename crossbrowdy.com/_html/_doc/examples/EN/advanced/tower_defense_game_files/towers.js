@@ -276,7 +276,7 @@ Tower.prototype.isTargetReachable = function(targetX, targetY)
 {
 	var reachable = false;
 	
-	// TO DO: have into account the seen radius per current level.
+	// TO DO: take into account the seen radius per current level.
 	
 	return reachable;
 }

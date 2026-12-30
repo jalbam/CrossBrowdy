@@ -17,7 +17,7 @@
  */
 var CB_Collisions = function() { return CB_Collisions; };
 {
-	CB_Collisions.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Collisions.initialized = false; //It will tell whether the object has been initialized or not.
 
 
 	//Initializes all values:
@@ -286,7 +286,7 @@ var CB_Collisions = function() { return CB_Collisions; };
 
 
 	/**
-	 * Tells whether a point is touching (maybe over) a ellipse. This will also return true if they are adjacent (next to each other).
+	 * Tells whether a point is touching (maybe over) an ellipse. This will also return true if they are adjacent (next to each other).
 	 *  @function
 	 *  @param {number} x - The "X" coordinate of the point.
 	 *  @param {number} y - The "Y" coordinate of the point.

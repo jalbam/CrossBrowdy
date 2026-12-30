@@ -78,7 +78,7 @@
 </code></pre>
 
 <p>
-	It is important to have into account that the "autoPlay" option of the "options" parameter when calling the constructor might not work in some clients unless it has been called through a user-driven event (as "onClick", "onTouchStart", etc.).
+	It is important to take into account that the "autoPlay" option of the "options" parameter when calling the constructor might not work in some clients unless it has been called through a user-driven event (as "onClick", "onTouchStart", etc.).
 	This is a common restriction in some clients with some audio APIs. Some of those clients could even block any audio if it was not created through a user-driven event, preventing it from playing at all even in the future.
 	Apart from that, when creating a new audio file object, due to its asynchronous nature, it is highly recommended to define its "callbackOk" and "callbackError" parameters always. Here is a more advanced example:
 </p>

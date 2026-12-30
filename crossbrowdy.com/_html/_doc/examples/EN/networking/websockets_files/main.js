@@ -14,7 +14,7 @@ function main()
 var websocket = null;
 function start()
 {
-	//Tries to starts a connection to the WebSockets (SockJS) server:
+	//Tries to start a connection to the WebSockets (SockJS) server:
 	showEventsInformation("Trying to open the connection...");
 	websocket = CB_Net.Sockets.SockJS.listen
 	(

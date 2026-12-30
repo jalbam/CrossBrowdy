@@ -14,7 +14,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
  */
 CB_Net.XHR = function() { return CB_Net.XHR; };
 {
-	CB_Net.XHR.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Net.XHR.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	
 	//Initializes all values:
@@ -379,7 +379,7 @@ CB_Net.XHR = function() { return CB_Net.XHR; };
 	 * Performs an [AJAX]{@link https://en.wikipedia.org/wiki/Ajax_(programming)} ([XHR]{@link https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/XMLHttpRequest}) call through the proxy (made with [PHP]{@link https://en.wikipedia.org/wiki/PHP} language and using [cURL]{@link https://en.wikipedia.org/wiki/CURL}, so it will need a server which supports that) to avoid [cross-domain request]{@link https://en.wikipedia.org/wiki/Cross-origin_resource_sharing} limitations of [AJAX]{@link https://en.wikipedia.org/wiki/Ajax_(programming)}. Uses the {@link CB_Net.XHR.callForm} function (with "headers" and "charset" parameters not provided) internally to call the proxy.
 	 <br />
 	 NOTE: Edit the "CB_proxy.config.php" file to configure the default proxy (set by default in the value of the {@link CB_Configuration.CrossBase.CB_Net_XHR_PROXY_URL} property). Apart from configuring it, adding some security measures is highly recommended.
-	 Have in mind that, for safety reasons, the default proxy only allows to request the URLs defined in the "$allowedURLs" array in the "CB_proxy.config.php" file. Just edit it to allow other URLs.
+	 Have in mind that, for safety reasons, the default proxy only allows requesting the URLs defined in the "$allowedURLs" array in the "CB_proxy.config.php" file. Just edit it to allow other URLs.
 	 *  @function
 	 *  @param {string} URL - The URL that we want the proxy to call for us. It can also contain URL (GET) parameters.
 	 *  @param {string} [method='POST'] - The [HTTP method]{@link https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods} (GET, POST, PUT, DELETE, etc.) that we want the proxy to use for us when performing the call.

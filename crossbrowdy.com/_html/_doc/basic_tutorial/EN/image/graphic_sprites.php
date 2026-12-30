@@ -30,8 +30,8 @@
 		src: "path/to/image.gif", //Source of origin. Can be a path or identifier of an image, text, bitmap, 3D object, etc. Optional but recommended. Default: "".
 		srcWidth: 32, //Width of the original source. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 		srcHeight: 64, //Height of the original source. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-		width: 64, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_DEFAULT.
-		height: 128, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_DEFAULT.
+		width: 64, //Width of the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_DEFAULT.
+		height: 128, //Height of the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_DEFAULT.
 		//Numeric array containing 'CB_GraphicSprites.SPRITE_OBJECT' objects with all the sprites that will be used:
 		sprites:
 		[
@@ -47,7 +47,7 @@
 					//Sub-sprite #2 ('CB_GraphicSprites.SUBSPRITE_OBJECT' object). Some missing or non-valid properties will be inherited from the parent sprite:
 					{
 						srcTop: 40, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
-						zIndex: 2 //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						zIndex: 2 //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 					}
 				]
 			},
@@ -64,7 +64,7 @@
 					{
 						srcLeft: 40, //Left (horizontal) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcLeft || CB_GraphicSprites.LEFT_SOURCE_DEFAULT.
 						srcTop: 80, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
-						zIndex: 2 //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						zIndex: 2 //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 					}
 				]
 			}
@@ -97,11 +97,11 @@
 		srcTop: 20, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 		srcWidth: 64, //Width of the original source. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 		srcHeight: 32, //Height of the original source. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-		left: 10, //Left (horizontal) position in the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-		top: 20, //Top (vertical) position in the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-		width: 64, //Width of the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_DEFAULT.
-		height: 32, //Height of the destiny. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_DEFAULT.
-		zIndex: 1, //The z-index for the destiny. Only numeric values allowed. Default: CB_GraphicSprites.ZINDEX_DEFAULT.
+		left: 10, //Left (horizontal) position in the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+		top: 20, //Top (vertical) position in the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+		width: 64, //Width of the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.WIDTH_DEFAULT.
+		height: 32, //Height of the destination. Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.HEIGHT_DEFAULT.
+		zIndex: 1, //The z-index for the destination. Only numeric values allowed. Default: CB_GraphicSprites.ZINDEX_DEFAULT.
 		disabled: false, //Tells whether this sprites group (and the 'CB_GraphicSprites' object itself) is disabled or not. Default: false.
 		//Object with any additional data desired which can be any kind:
 		//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -127,11 +127,11 @@
 				srcTop: undefined, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 				srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 				srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-				left: undefined, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				top: undefined, //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-				width: undefined, //Width of the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: undefined, //Height of the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: undefined, //The z-index for the destiny (inside the sprites group). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				left: undefined, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				top: undefined, //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+				width: undefined, //Width of the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: undefined, //Height of the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: undefined, //The z-index for the destination (inside the sprites group). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				disabled: false, //Tells whether this sprite is disabled or not. Regardless its value, it will be considered disabled if its sprites group parent is also disabled. Default: this.parent.disabled || false.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -148,11 +148,11 @@
 						srcTop: 20, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 						srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 						srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-						left: undefined, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-						top: undefined, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-						width: undefined, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-						height: undefined, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-						zIndex: undefined, //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						left: undefined, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+						top: undefined, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+						width: undefined, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+						height: undefined, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+						zIndex: undefined, //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 						disabled: false, //Tells whether this sub-sprite is disabled or not. Regardless its value, it will be considered disabled if its sprite parent is also disabled. Default: this.parent.disabled || false.
 						//Object with any additional data desired which can be any kind:
 						//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -167,11 +167,11 @@
 						srcTop: 40, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 						srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 						srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-						left: undefined, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-						top: undefined, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-						width: undefined, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-						height: undefined, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-						zIndex: 2, //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						left: undefined, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+						top: undefined, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+						width: undefined, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+						height: undefined, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+						zIndex: 2, //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 						disabled: false, //Tells whether this sub-sprite is disabled or not. Regardless its value, it will be considered disabled if its sprite parent is also disabled. Default: this.parent.disabled || false.
 						//Object with any additional data desired which can be any kind:
 						//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -188,11 +188,11 @@
 				srcTop: undefined, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 				srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 				srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-				left: undefined, //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-				top: undefined, //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-				width: undefined, //Width of the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-				height: undefined, //Height of the destiny (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-				zIndex: undefined, //The z-index for the destiny (inside the sprites group). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+				left: undefined, //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+				top: undefined, //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+				width: undefined, //Width of the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+				height: undefined, //Height of the destination (inside the sprites group). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+				zIndex: undefined, //The z-index for the destination (inside the sprites group). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 				disabled: false, //Tells whether this sprite is disabled or not. Regardless its value, it will be considered disabled if its sprites group parent is also disabled. Default: this.parent.disabled || false.
 				//Object with any additional data desired which can be any kind:
 				//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -209,11 +209,11 @@
 						srcTop: 60, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 						srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 						srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-						left: undefined, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-						top: undefined, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-						width: undefined, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-						height: undefined, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-						zIndex: undefined, //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						left: undefined, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+						top: undefined, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+						width: undefined, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+						height: undefined, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+						zIndex: undefined, //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 						disabled: false, //Tells whether this sub-sprite is disabled or not. Regardless its value, it will be considered disabled if its sprite parent is also disabled. Default: this.parent.disabled || false.
 						//Object with any additional data desired which can be any kind:
 						//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -228,11 +228,11 @@
 						srcTop: 80, //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (only numeric values allowed). Default: this.parent.srcTop || CB_GraphicSprites.TOP_SOURCE_DEFAULT.
 						srcWidth: undefined, //Width of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcWidth || CB_GraphicSprites.WIDTH_SOURCE_DEFAULT.
 						srcHeight: undefined, //Height of the original source. Unit agnostic (only numeric values allowed). Default: this.parent.srcHeight || CB_GraphicSprites.HEIGHT_SOURCE_DEFAULT.
-						left: undefined, //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
-						top: undefined, //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
-						width: undefined, //Width of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
-						height: undefined, //Height of the destiny (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
-						zIndex: 2, //The z-index for the destiny (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
+						left: undefined, //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.LEFT_DEFAULT.
+						top: undefined, //Top (vertical) position in the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: CB_GraphicSprites.TOP_DEFAULT.
+						width: undefined, //Width of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.width || CB_GraphicSprites.WIDTH_DEFAULT.
+						height: undefined, //Height of the destination (inside the sprite). Unit agnostic (only numeric values allowed). Default: this.parent.height || CB_GraphicSprites.HEIGHT_DEFAULT.
+						zIndex: 2, //The z-index for the destination (inside the sprite). Only numeric values allowed. Default: this.parent.zIndex || CB_GraphicSprites.ZINDEX_DEFAULT.
 						disabled: false, //Tells whether this sub-sprite is disabled or not. Regardless its value, it will be considered disabled if its sprite parent is also disabled. Default: this.parent.disabled || false.
 						//Object with any additional data desired which can be any kind:
 						//NOTE: it will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
@@ -299,11 +299,11 @@
 		CB_console(spritesGroup.srcTop); //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (numeric)
 		CB_console(spritesGroup.srcWidth); //Width of the original source. Unit agnostic (numeric).
 		CB_console(spritesGroup.srcHeight); //Height of the original source. Unit agnostic (numeric)
-		CB_console(spritesGroup.left); //Left (horizontal) position in the destiny. Unit agnostic (numeric).
-		CB_console(spritesGroup.top); //Top (vertical) position in the destiny. Unit agnostic (numeric).
-		CB_console(spritesGroup.width); //Width of the destiny. Unit agnostic (numeric).
-		CB_console(spritesGroup.height); //Height of the destiny. Unit agnostic (numeric).
-		CB_console(spritesGroup.zIndex); //The z-index for the destiny (numeric). The same value will be in 'myGraphicSprites.zIndex'. To set this property (or 'myGraphicSprites.zIndex' one), use the 'myGraphicSprites.setZIndex' method which will update automatically the internal array with elements ordered by their "zIndex".
+		CB_console(spritesGroup.left); //Left (horizontal) position in the destination. Unit agnostic (numeric).
+		CB_console(spritesGroup.top); //Top (vertical) position in the destination. Unit agnostic (numeric).
+		CB_console(spritesGroup.width); //Width of the destination. Unit agnostic (numeric).
+		CB_console(spritesGroup.height); //Height of the destination. Unit agnostic (numeric).
+		CB_console(spritesGroup.zIndex); //The z-index for the destination (numeric). The same value will be in 'myGraphicSprites.zIndex'. To set this property (or 'myGraphicSprites.zIndex' one), use the 'myGraphicSprites.setZIndex' method which will update automatically the internal array with elements ordered by their "zIndex".
 		CB_console(spritesGroup.data); //Object with additional data. It will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 		CB_console(spritesGroup.data.that); //Returns the 'spritesGroup' object.
 		CB_console(spritesGroup.data.getThis()); //Returns the same as 'spritesGroup.data.that'.
@@ -344,11 +344,11 @@
 			CB_console(sprite.srcTop); //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (numeric).
 			CB_console(sprite.srcWidth); //Width of the original source. Unit agnostic (numeric).
 			CB_console(sprite.srcHeight); //Height of the original source. Unit agnostic (numeric).
-			CB_console(sprite.left); //Left (horizontal) position in the destiny (inside the sprites group). Unit agnostic (numeric).
-			CB_console(sprite.top); //Top (vertical) position in the destiny (inside the sprites group). Unit agnostic (numeric).
-			CB_console(sprite.width); //Width of the destiny (inside the sprites group). Unit agnostic (numeric).
-			CB_console(sprite.height); //Height of the destiny (inside the sprites group). Unit agnostic (numeric).
-			CB_console(sprite.zIndex); //The z-index for the destiny inside the sprites group (numeric). To set this property, use the 'setIndex' method of the sprite object (or the 'myGraphicSprites.setZIndexSprite' method) which will update automatically the internal array with elements ordered by their "zIndex".
+			CB_console(sprite.left); //Left (horizontal) position in the destination (inside the sprites group). Unit agnostic (numeric).
+			CB_console(sprite.top); //Top (vertical) position in the destination (inside the sprites group). Unit agnostic (numeric).
+			CB_console(sprite.width); //Width of the destination (inside the sprites group). Unit agnostic (numeric).
+			CB_console(sprite.height); //Height of the destination (inside the sprites group). Unit agnostic (numeric).
+			CB_console(sprite.zIndex); //The z-index for the destination inside the sprites group (numeric). To set this property, use the 'setIndex' method of the sprite object (or the 'myGraphicSprites.setZIndexSprite' method) which will update automatically the internal array with elements ordered by their "zIndex".
 			CB_console(sprite.data); //Object with additional data. It will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 			CB_console(sprite.data.that); //Returns the 'sprite' object.
 			CB_console(sprite.data.getThis()); //Returns the same as 'sprite.data.that'.
@@ -513,11 +513,11 @@
 			CB_console(subSprite.srcTop); //Top (vertical) position in the original source (having in mind its real width and height). Unit agnostic (numeric).
 			CB_console(subSprite.srcWidth); //Width of the original source. Unit agnostic (numeric).
 			CB_console(subSprite.srcHeight); //Height of the original source. Unit agnostic (numeric).
-			CB_console(subSprite.left); //Left (horizontal) position in the destiny (inside the sprite). Unit agnostic (numeric).
-			CB_console(subSprite.top); //Top (vertical) position in the destiny (inside the sprite). Unit agnostic (numeric).
-			CB_console(subSprite.width); //Width of the destiny (inside the sprite). Unit agnostic (numeric).
-			CB_console(subSprite.height); //Height of the destiny (inside the sprite). Unit agnostic (numeric).
-			CB_console(subSprite.zIndex); //The z-index for the destiny inside the sprite (numeric). To set this property, use the 'setIndex' method of the sub-sprite object (or the 'myGraphicSprites.setZIndexSubSprite' method) which will update automatically the internal array with elements ordered by their "zIndex".
+			CB_console(subSprite.left); //Left (horizontal) position in the destination (inside the sprite). Unit agnostic (numeric).
+			CB_console(subSprite.top); //Top (vertical) position in the destination (inside the sprite). Unit agnostic (numeric).
+			CB_console(subSprite.width); //Width of the destination (inside the sprite). Unit agnostic (numeric).
+			CB_console(subSprite.height); //Height of the destination (inside the sprite). Unit agnostic (numeric).
+			CB_console(subSprite.zIndex); //The z-index for the destination inside the sprite (numeric). To set this property, use the 'setIndex' method of the sub-sprite object (or the 'myGraphicSprites.setZIndexSubSprite' method) which will update automatically the internal array with elements ordered by their "zIndex".
 			CB_console(subSprite.data); //Object with additional data. It will always have a "that" property pointing to the 'CB_GraphicSprites.SPRITES_OBJECT' object where it belongs to and a function in its "getThis" property returning the same value (added automatically).
 			CB_console(subSprite.data.that); //Returns the 'subSprite' object.
 			CB_console(subSprite.data.getThis()); //Returns the same as 'subSprite.data.that'.
@@ -624,7 +624,7 @@
 	/* Note:
 		The first parameter ("subSprite") is the sub-sprite we want to affect.
 		Set the second parameter ("disabled") to true to disable it or to false to enable it. Default: false.
-		Set the third parameter ("affectParents") to true to also affect the sprite parent and of the the sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: affectParentsChildren || !disabled (the "disabled" parameter).
+		Set the third parameter ("affectParents") to true to also affect the sprite parent and of the sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: affectParentsChildren || !disabled (the "disabled" parameter).
 		Set the fourth parameter ("affectParentsChildren") to true also affect the sprites and sub-sprites of the sprite parent and its sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: !disabled (the "disabled" parameter).
 		If "affectParentsChildren" is set to true and the "affectParents" is also set to true, it will also modify the "disabled" property of all the existing sprites and sub-sprites in the 'CB_GraphicSprites' object.
 		The "affectParentsChildren" parameter is ignored if the "affectParents" parameter is set to false.
@@ -648,7 +648,7 @@
 	//Another way to sets a desired sub-sprite disabled or enabled (internally, it calls the 'myGraphicSprites.setDisabledSubSprite' method):
 	/* Note:
 		Set the first parameter ("disabled") to true to disable it or to false to enable it. Default: false.
-		Set the second parameter ("affectParents") to true to also affect the sprite parent and of the the sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: affectParentsChildren || !disabled (the "disabled" parameter).
+		Set the second parameter ("affectParents") to true to also affect the sprite parent and of the sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: affectParentsChildren || !disabled (the "disabled" parameter).
 		Set the third parameter ("affectParentsChildren") to true also affect the sprites and sub-sprites of the sprite parent and its sprites group object (which is considered the status of the whole 'CB_GraphicSprites' object). Default: !disabled (the "disabled" parameter).
 		If "affectParentsChildren" is set to true and the "affectParents" is also set to true, it will also modify the "disabled" property of all the existing sprites and sub-sprites in the 'CB_GraphicSprites' object.
 		The "affectParentsChildren" parameter is ignored if the "affectParents" parameter is set to false.

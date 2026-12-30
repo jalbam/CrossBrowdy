@@ -1982,7 +1982,7 @@
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>If set to false and the <a href="CB_AudioFile_API.ACMP.html#status"><code>CB_AudioFile_API.ACMP#status</code></a> property does not belong neither to the &quot;UNCHECKED&quot; status (defined in the <a href="CB_AudioFile.html#.UNCHECKED"><code>CB_AudioFile.UNCHECKED</code></a> constant) nor to the &quot;CHECKING&quot; status (defined in the <a href="CB_AudioFile.html#.CHECKING"><code>CB_AudioFile.CHECKING</code></a> constant), it will fail calling the &quot;callbackError&quot; function (if any). If set to true, it will try to perform the checking action regardless the status of the audio.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>If set to false and the <a href="CB_AudioFile_API.ACMP.html#status"><code>CB_AudioFile_API.ACMP#status</code></a> property belongs neither to the &quot;UNCHECKED&quot; status (defined in the <a href="CB_AudioFile.html#.UNCHECKED"><code>CB_AudioFile.UNCHECKED</code></a> constant) nor to the &quot;CHECKING&quot; status (defined in the <a href="CB_AudioFile.html#.CHECKING"><code>CB_AudioFile.CHECKING</code></a> constant), it will fail calling the &quot;callbackError&quot; function (if any). If set to true, it will try to perform the checking action regardless of the status of the audio.</p></td>
         </tr>
 
     
@@ -2102,7 +2102,7 @@
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Defines whether the <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object to check is a swap object or the normal one (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Defines whether the <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object to check is a swap object or the normal one (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
         </tr>
 
     
@@ -2674,7 +2674,7 @@
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p><a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object whose audio duration we want to check. Used internally to check either normal or swap <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p><a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object whose audio duration we want to check. Used internally to check either normal or swap <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
         </tr>
 
     
@@ -2897,7 +2897,7 @@
     
     <div class="description">
         <p>Loads the desired audio file with the desired options. Recommended to be called through a user-driven event (as onClick, onTouch, etc.), as some web clients may need this at least the first time in order to be able to play the audio. This method will be called automatically by the constructor if the &quot;autoLoad&quot; option was set to true in its given &quot;options&quot; parameter.<br>
-When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><code>CB_AudioFile_API.ACMP#status</code></a> property already has the &quot;LOADED&quot; status (defined in the <a href="CB_AudioFile.html#.LOADED"><code>CB_AudioFile.LOADED</code></a> constant) and the &quot;forceReload&quot; parameter is not set to true, it will exit calling the given &quot;callbackOk&quot; function (if any) immediately. Otherwise, regardless the status, the status will be set to &quot;LOADING&quot; (defined in the <a href="CB_AudioFile.html#.LOADING"><code>CB_AudioFile.LOADING</code></a> constant). After it, it will reach the &quot;UNCHECKED&quot; (defined in the <a href="CB_AudioFile.html#.UNCHECKED"><code>CB_AudioFile.UNCHECKED</code></a> constant). If the &quot;autoPlay&quot; parameter is not set to true, this will be the final status (and it will be necessary to call the <a href="CB_AudioFile_API.ACMP.html#checkPlaying"><code>CB_AudioFile_API.ACMP#checkPlaying</code></a> method after it). After it and only if the &quot;autoPlay&quot; is set to true, as the <a href="CB_AudioFile_API.ACMP.html#checkPlaying"><code>CB_AudioFile_API.ACMP#checkPlaying</code></a> method will be called internally, it will have the &quot;CHECKING&quot; status (defined in the <a href="CB_AudioFile.html#.CHECKING"><code>CB_AudioFile.CHECKING</code></a> constant) and finally the &quot;LOADED&quot; status (defined in the <a href="CB_AudioFile.html#.LOADED"><code>CB_AudioFile.LOADED</code></a> constant) if all goes well.</p>
+When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><code>CB_AudioFile_API.ACMP#status</code></a> property already has the &quot;LOADED&quot; status (defined in the <a href="CB_AudioFile.html#.LOADED"><code>CB_AudioFile.LOADED</code></a> constant) and the &quot;forceReload&quot; parameter is not set to true, it will exit calling the given &quot;callbackOk&quot; function (if any) immediately. Otherwise, regardless of the status, the status will be set to &quot;LOADING&quot; (defined in the <a href="CB_AudioFile.html#.LOADING"><code>CB_AudioFile.LOADING</code></a> constant). After it, it will reach the &quot;UNCHECKED&quot; (defined in the <a href="CB_AudioFile.html#.UNCHECKED"><code>CB_AudioFile.UNCHECKED</code></a> constant). If the &quot;autoPlay&quot; parameter is not set to true, this will be the final status (and it will be necessary to call the <a href="CB_AudioFile_API.ACMP.html#checkPlaying"><code>CB_AudioFile_API.ACMP#checkPlaying</code></a> method after it). After it and only if the &quot;autoPlay&quot; is set to true, as the <a href="CB_AudioFile_API.ACMP.html#checkPlaying"><code>CB_AudioFile_API.ACMP#checkPlaying</code></a> method will be called internally, it will have the &quot;CHECKING&quot; status (defined in the <a href="CB_AudioFile.html#.CHECKING"><code>CB_AudioFile.CHECKING</code></a> constant) and finally the &quot;LOADED&quot; status (defined in the <a href="CB_AudioFile.html#.LOADED"><code>CB_AudioFile.LOADED</code></a> constant) if all goes well.</p>
     </div>
     
 
@@ -3925,7 +3925,7 @@ When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the &quot;stopAt&quot; provided, it will use the value set in the <a href="CB_AudioFile_API.ACMP.html#lastStartAt"><code>CB_AudioFile_API.ACMP#lastStartAt</code></a> property (which belongs to the &quot;startAt&quot; value the last time that this method was called). If, even using the <a href="CB_AudioFile_API.ACMP.html#lastStartAt"><code>CB_AudioFile_API.ACMP#lastStartAt</code></a> value is still greather than the &quot;stopAt&quot; provided, it will use the same value as the &quot;stopAt&quot; which means it will not play and will stop immediately.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Time in milliseconds where we want the audio to start at. If not provided or it is not a valid number, it will use zero (0) as default which belongs to the beginning of the audio. If the value provided is greater than the &quot;stopAt&quot; provided, it will use the value set in the <a href="CB_AudioFile_API.ACMP.html#lastStartAt"><code>CB_AudioFile_API.ACMP#lastStartAt</code></a> property (which belongs to the &quot;startAt&quot; value the last time that this method was called). If, even using the <a href="CB_AudioFile_API.ACMP.html#lastStartAt"><code>CB_AudioFile_API.ACMP#lastStartAt</code></a> value is still greater than the &quot;stopAt&quot; provided, it will use the same value as the &quot;stopAt&quot; which means it will not play and will stop immediately.</p></td>
         </tr>
 
     
@@ -4123,7 +4123,7 @@ When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): &quot;startAt&quot;, &quot;stopAt&quot;, &quot;startAtNextLoop&quot;, &quot;loop&quot;, &quot;avoidDelayedPlay&quot;, &quot;allowedRecursiveDelay&quot; and &quot;startPlayingTime&quot;, being &quot;this&quot; the <a href="CB_AudioFile_API.ACMP.html"><code>CB_AudioFile_API.ACMP</code></a> object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): &quot;startAt&quot;, &quot;stopAt&quot;, &quot;startAtNextLoop&quot;, &quot;loop&quot;, &quot;avoidDelayedPlay&quot;, &quot;allowedRecursiveDelay&quot; and &quot;startPlayingTime&quot;, being &quot;this&quot; the <a href="CB_AudioFile_API.ACMP.html"><code>CB_AudioFile_API.ACMP</code></a> object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.</p></td>
         </tr>
 
     
@@ -4582,7 +4582,7 @@ When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): &quot;startAt&quot;, &quot;stopAt&quot;, &quot;startAtNextLoop&quot;, &quot;loop&quot;, &quot;avoidDelayedPlay&quot;, &quot;allowedRecursiveDelay&quot; and &quot;startPlayingTime&quot;, being &quot;this&quot; the <a href="CB_AudioFile_API.ACMP.html"><code>CB_AudioFile_API.ACMP</code></a> object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called next loops.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p>Function to be called when the audio starts playing successfully. The function will be called with the following parameters (in order): &quot;startAt&quot;, &quot;stopAt&quot;, &quot;startAtNextLoop&quot;, &quot;loop&quot;, &quot;avoidDelayedPlay&quot;, &quot;allowedRecursiveDelay&quot; and &quot;startPlayingTime&quot;, being &quot;this&quot; the <a href="CB_AudioFile_API.ACMP.html"><code>CB_AudioFile_API.ACMP</code></a> object. If the audio is looping, this will be called only once when the audio starts playing the first time and it will not be called on subsequent loops.</p></td>
         </tr>
 
     
@@ -4963,7 +4963,7 @@ When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><
                 </td>
             
 
-            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p><a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object whose volume we want to set. Used internally to affect either normal or swap <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object (a swap object is stored internally as it is necessary due ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
+            <td class="description last" style="min-width:310px; overflow-wrap:break-word; word-wrap:break-word; word-break:break-word; line-break:strict; hyphens:none; -webkit-hyphens:none; -moz-hyphens:none;"><p><a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object whose volume we want to set. Used internally to affect either normal or swap <a href="https://cordova.apache.org/docs/en/latest/reference/cordova-plugin-media/">Media</a> object (a swap object is stored internally as it is necessary due to ACMP issues when looping a sprite near the end of the audio file). Internal usage only recommended.</p></td>
         </tr>
 
     
@@ -5821,7 +5821,7 @@ When this method is called, if the <a href="CB_AudioFile_API.ACMP.html#status"><
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

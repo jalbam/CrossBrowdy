@@ -14,7 +14,7 @@ if (typeof(CB_Net) === "undefined") { var CB_Net = function() { return CB_Net; }
  */
 CB_Net.Fetch = function() { return CB_Net.Fetch; };
 {
-	CB_Net.Fetch.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Net.Fetch.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	
 	//Initializes all values:

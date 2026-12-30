@@ -3,7 +3,7 @@
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = false;
 
 //Adds the game engine module to CrossBrowdy:
@@ -57,7 +57,7 @@ function main()
 				},
 				sprites: [ { id: "info_sprite" } ]
 			},
-			//'border_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'border_sprites' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "border_sprites",
 				srcType: CB_GraphicSprites.SRC_TYPES.RECTANGLE,
@@ -71,7 +71,7 @@ function main()
 					}
 				]
 			},
-			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
+			//'bitmap_group' ('CB_GraphicSprites.SPRITES_OBJECT' object). Some missing or non-valid properties will be inherited from the parent ('CB_GraphicSpritesScene.SPRITES_GROUPS_OBJECT' object):
 			{
 				id: "bitmap_group",
 				srcType: CB_GraphicSprites.SRC_TYPES.BITMAP,
@@ -167,7 +167,7 @@ function main()
 		
 		if (!CB_GEM.data.emulatorStarted) { return; }
 		else if (emulatorPaused) { return; }
-		else if (screenRendered) { CB_GEM.REM.FPS++; return false; } //Returns false to avoid rendering the screen (the FPS counter needs to be increased manually in we want to count this loop as a frame).
+		else if (screenRendered) { CB_GEM.REM.FPS++; return false; } //Returns false to avoid rendering the screen (the FPS counter needs to be increased manually if we want to count this loop as a frame).
 	};
 	
 	CB_GEM.onLoopEnd = function(graphicSpritesSceneObject, CB_REM_dataObject, expectedCallingTime) //When the loop ends (after rendering the graphics):
@@ -175,7 +175,7 @@ function main()
 		screenRendered = true; //When the loop ends, the screen must have been rendered.
 	};
 	
-	//Modifies the default refresh rate for the loop and the number cycles per loop (it will affect the FPS but not the emulation cycle as it will be processed separately):
+	//Modifies the default refresh rate for the loop and the number of cycles per loop (it will affect the FPS but not the emulation cycle as it will be processed separately):
 	CB_GEM.options.LOOP_REFRESH_RATE = 1;
 	CB_GEM.options.RENDERING_CYCLES_PER_LOOP = 2;
 	
@@ -358,8 +358,7 @@ function emulatorEnd(message)
 
 	//Clears the emulation loop timeout and the CPS (Cycles Per Second) counter:
 	CPS = 0;
-	clearTimeout(emulationLoopTimeout);
-	CB_symmetricCallClear("emulationLoopTimeout"); //Clears the stored last time used by 'CB_symmetricCall' for the given "emulationLoopTimeout" symmetric interval identifier.
+	CB_symmetricCallClear("emulationLoopTimeout", true); //Clears the stored last time used by 'CB_symmetricCall' for the given "emulationLoopTimeout" symmetric interval identifier. Note that the second parameter set to "true" will perform a clearTimeout automatically to the internal timeout ID stored.
 
 	//Disables toolbar icons:
 	enableElements([ "button_pause", "button_reset", "button_fullscreen", "button_file_selector", "file_selector", "rom_selector", "cpl_input" ], false);
@@ -504,7 +503,7 @@ function resizeElements(graphicSpritesSceneObject)
 		waitingForAnyKeyElement.style.top = (CB_Screen.getWindowHeight() / 2 - parseInt(waitingForAnyKeyElement.style.fontSize) / 2) + "px";
 	}
 
-	//Resizes the message when a error happened:
+	//Resizes the message when an error happened:
 	var errorElement = CB_Elements.id("error");
 	if (errorElement !== null)
 	{
@@ -541,7 +540,7 @@ var _inputProcessedLastTime = 0;
 var _ignoreInputMs = 150; //Number of milliseconds that the input will be ignored after an input has been processed (to avoid processing the input too fast).
 function manageInput(action)
 {
-	//If not enough time has been elapsed since the last movement, exits (to avoid moving or processing the input too fast):
+	//If not enough time has elapsed since the last movement, exits (to avoid moving or processing the input too fast):
 	if (CB_Device.getTiming() < _inputProcessedLastTime + _ignoreInputMs) { return; }
 
 	var actionPerformed = false;
@@ -592,7 +591,7 @@ function screenButtonPress(buttonCode, pressed, screenButtonElement) //Button co
 //Returns whether a given screen button is being pressed or not:
 var screenButtonsPressed = new Array(15); //It will keep the screen buttons status.
 for (var x = 0; x < 16; x++) { screenButtonsPressed[x] = false; }
-function isScreenButtonDown(keyCode) //'keyCode' is an hexadecimal code used by CHIP-8.
+function isScreenButtonDown(keyCode) //'keyCode' is a hexadecimal code used by CHIP-8.
 {
 	return screenButtonsPressed[keyCode];
 }

@@ -5,7 +5,7 @@
 		<header><h1 class="category_title" itemprop="name">About <?php echo $projectName; ?></h1></header>
 		<div class="category_text" itemprop="text">
 			<p>
-				CrossBrowdy is a free and open-source JavaScript framework that allows to create multimedia apps, emulators, game engines and games that will be compatible with any device.
+				CrossBrowdy is a free and open-source JavaScript framework that allows creating multimedia apps, emulators, game engines and games that will be compatible with any device.
 			</p>
 			<p>
 				Any software developed with CrossBrowdy should be able to be used in any JavaScript compatible web client (including browser plug-in, add-on, extension, app...) which supports &quot;<i>document.getElementById</i>&quot;.

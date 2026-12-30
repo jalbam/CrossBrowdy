@@ -3,7 +3,7 @@
 /*
 	Symbols meaning:
 		" " (space)	=> Blank space. It will be filled randomly with non-walkable and non-buildable symbols (just decoration).
-		"@"			=> Destiny (there can only be one). Enemies will want to reach this target.
+		"@"			=> Destination (there can only be one). Enemies will want to reach this target.
 		NOTE: Check symbols below ('_LEVELS_SYMBOLS' object) to see the rest.
 */
 

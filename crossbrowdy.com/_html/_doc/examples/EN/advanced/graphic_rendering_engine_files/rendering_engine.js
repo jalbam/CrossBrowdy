@@ -222,7 +222,7 @@ CB_REM.prototype.getCurrentSprite = function(CB_GraphicSpritesObject, returnValu
 {
 	if (!CB_GraphicSpritesObject) { return returnValueOnFail; }
 	
-	var sprite = sprite = CB_GraphicSpritesObject.getCurrent(); //Gets the current sprite (the one indicated by the pointer).
+	var sprite = CB_GraphicSpritesObject.getCurrent(); //Gets the current sprite (the one indicated by the pointer).
 	
 	if (!sprite) { return returnValueOnFail; }
 	
@@ -526,13 +526,13 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 		rotated = true;
 	}
 
-	//Proceeds according the element type:
+	//Proceeds according to the element type:
 	var drawn = true; //Defines whether the element was finally drawn or not.
 	switch (element.srcType)
 	{
 		//Image:
 		case CB_GraphicSprites.SRC_TYPES.IMAGE:
-			if (!element.src) { return false; } //Exists if there is no source.
+			if (!element.src) { return false; } //Exits if there is no source.
 
 			var image = CB_REM._IMAGES_CACHE[element.src];
 			if (CB_REM.IMAGES_CACHE_ENABLED && image)
@@ -567,7 +567,7 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 			break;
 		//Text:
 		case CB_GraphicSprites.SRC_TYPES.TEXT:
-			if (!CB_isString(element.src) && isNaN(element.src) || element.src === null) { return; } //Exists if there is no source (but allows 0 value).
+			if (!CB_isString(element.src) && isNaN(element.src) || element.src === null) { return; } //Exits if there is no source (but allows 0 value).
 			canvasContext.font = 
 							(element.data.fontStyle ? element.data.fontStyle + " " : "") + (element.data.fontVariant ? element.data.fontVariant + " " : "") + (element.data.fontWeight ? element.data.fontWeight + " " : "") +
 							(element.data.fontSize ? element.data.fontSize + " " : "") +  (element.data.fontFamily ? element.data.fontFamily + " " : "") + (element.data.caption ? element.data.caption + " " : "") +
@@ -800,7 +800,7 @@ CB_REM.prototype.drawElement = function(element, canvasContext, canvasBufferCont
 		case CB_GraphicSprites.SRC_TYPES.MAP:
 			if (element.src.length && element.data.elementsData && CB_GraphicSpritesSceneObject)
 			{
-				//If there is still not cache for this map, creates it:
+				//If there is still no cache for this map, creates it:
 				if (typeof(CB_REM._MAP_ELEMENTS_CACHE[element.id]) === "undefined" || CB_REM._MAP_ELEMENTS_CACHE[element.id] === null)
 				{
 					CB_REM._createCacheMapElement(element.id, CB_GraphicSpritesSceneObject);
@@ -1187,7 +1187,7 @@ CB_REM.prototype.setData = function(getDataObject, graphicSpritesSceneObject, av
 	this.data = getDataObject.data;
 	if (!avoidGraphicSpritesSceneData && getDataObject.GraphicSpritesScene_data instanceof CB_GraphicSpritesScene)
 	{
-		//Here we would restore the the graphic sprites object...
+		//Here we would restore the graphic sprites object...
 	}
 	//Here we could also restore other additional data from the rendering engine...
 	

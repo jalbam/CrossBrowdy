@@ -26,7 +26,7 @@ var CB_Touch = function() { return CB_Touch; };
 	CB_Touch._hammerJSObject = null; //Stores the Hammer.js object (if any).
 	CB_Touch._pressureJSObject = null; //Stores the Pressure.js object (if any).
 	
-	CB_Touch.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Touch.initialized = false; //It will tell whether the object has been initialized or not.
 
 	
 	//Initializes all values:

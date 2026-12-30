@@ -6,7 +6,7 @@ CB_init(main); //It will call the "main" function when ready.
 //This function will be called when CrossBrowdy is ready:
 function main()
 {
-	//Sets data in local storage (uses Web Storage API or fallbacks automatically to localStorage or cookies otherwise):
+	//Sets data in local storage (uses Web Storage API or falls back automatically to localStorage or cookies otherwise):
 	CB_setDatum("my_index", "my_value"); //Stores data using the best storage method automatically.
 	CB_setDatum("my_index_2", "my_value_2", undefined, undefined, true); //Stores data forcing it to use cookies (without 'days' nor 'path set).
 	CB_setDatum("my_index_3", "my_value_3", 20, "/subfolder"); //Stores data using the best storage method automatically. If it finally uses cookies, they will last 20 days and use "/subfolder" path (otherwise, these parameter will be ignored).

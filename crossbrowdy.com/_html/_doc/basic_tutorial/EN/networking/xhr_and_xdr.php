@@ -135,7 +135,7 @@
 
 <p>
 	The URL of the proxy used can be defined in the <a href="api/CB_Configuration.CrossBase.html#.CB_Net_XHR_PROXY_URL" target="_blank">CB_Configuration.CrossBase.CB_Net_XHR_PROXY_URL</a> parameter. By default, it points to a proxy already provided by CrossBrowdy.
-	Note that, for safety reasons, the default proxy only allows to request the URLs defined in the '$allowedURLs' array in the 'CB_proxy.config.php' file. Just edit it to allow other URLs.
+	Note that, for safety reasons, the default proxy only allows requesting the URLs defined in the '$allowedURLs' array in the 'CB_proxy.config.php' file. Just edit it to allow other URLs.
 </p>
 <p>
 	Read about the <a href="api/CB_Net.XHR.html#.callProxy" target="_blank">CB_Net.XHR.callProxy</a> function to get more information about its usage, the proxy used, how to create your own one if you want, etc.
@@ -172,7 +172,7 @@
 	Again, the URL of the proxy used (if we do not avoid using it) can be defined in the <a href="api/CB_Configuration.CrossBase.html#.CB_Net_XHR_PROXY_URL" target="_blank">CB_Configuration.CrossBase.CB_Net_XHR_PROXY_URL</a> parameter.
 </p>
 <p>
-	Have into account that it is recommended to use the <a href="api/CB_Net.REST.html" target="_blank">CB_Net.REST</a> static class instead to perform REST calls easier and in a much more powerful way. To get more information, read the <a href="<?php echo basicTutorialLink("networking", "rest"); ?>" target="_blank"><?php echo $basicTutorial["networking"]["topics"]["rest"][$language]; ?></a> topic of the basic tutorial.
+	Take into account that it is recommended to use the <a href="api/CB_Net.REST.html" target="_blank">CB_Net.REST</a> static class instead to perform REST calls easier and in a much more powerful way. To get more information, read the <a href="<?php echo basicTutorialLink("networking", "rest"); ?>" target="_blank"><?php echo $basicTutorial["networking"]["topics"]["rest"][$language]; ?></a> topic of the basic tutorial.
 </p>
 
 <p>

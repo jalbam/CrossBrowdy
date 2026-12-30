@@ -53,7 +53,7 @@ Sound.FX.play = function(id)
 	if (!Game.data.soundEnabled) { return; }
 	else if (!Sound.FX._sfx || typeof(Sound.FX._sfx[id]) !== "function")
 	{
-		showMessage("Sound FX '" + id + "' cannot be played! An user-driven event might be needed to be fired before being able to play sounds.");
+		showMessage("Sound FX '" + id + "' cannot be played! A user-driven event might be needed to be fired before being able to play sounds.");
 		prepareSoundFx(true); //Forces reloading sounds.
 		if (!Sound.FX._sfx || typeof(Sound.FX._sfx[id]) !== "function") { return; }
 	}
@@ -222,7 +222,7 @@ Sound.Music.prepare = function()
 	{
 		showMessage("[CB_AudioFileSpritesPool] Audio file sprites pool object failed: " + error);
 		
-		//Lets continue anyway:
+		//Let's continue anyway:
 		Sound.Music.skipLoading();
 	};
 
@@ -415,7 +415,7 @@ Sound.Music.check = function()
 			showMessage("[CB_AudioFileSpritesPool] Total performed actions (number of CB_AudioFile objects that can be played): " + performedActions);
 			showMessage("[CB_AudioFileSpritesPool] Total unchecked CB_AudioFile objects before calling this method: " + uncheckedObjects);
 			
-			//Lets continue anyway:
+			//Let's continue anyway:
 			Sound.Music.skipLoading();
 		}
 	);	

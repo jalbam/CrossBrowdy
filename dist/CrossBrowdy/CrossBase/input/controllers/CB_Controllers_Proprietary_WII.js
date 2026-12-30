@@ -20,7 +20,7 @@
 if (typeof(CB_Controllers_Proprietary) === "undefined") { var CB_Controllers_Proprietary = {}; }
 CB_Controllers_Proprietary.WII = function() { return CB_Controllers_Proprietary.WII; };
 {
-	CB_Controllers_Proprietary.WII.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Controllers_Proprietary.WII.initialized = false; //It will tell whether the object has been initialized or not.
 
 	//Generic template object that represents the status of a Wiimote:
 	CB_Controllers_Proprietary.WII._wiimoteInfoTemplate = //For buttons: true = pressed, false = released, undefined = unknown.

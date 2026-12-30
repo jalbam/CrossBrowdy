@@ -6,7 +6,7 @@ CB_init(main); //It will call the "main" function when ready.
 //This function will be called when CrossBrowdy is ready:
 function main()
 {
-	//Checks whether canvas would be need to be emulated or not:
+	//Checks whether canvas would need to be emulated or not:
 	if (CB_Canvas.needsEmulation()) { CB_Elements.insertContentById("canvas_needs_emulation", "Yes"); }
 	else { CB_Elements.insertContentById("canvas_needs_emulation", "No (natively supported)"); }
 
@@ -17,7 +17,7 @@ function main()
 	if (CB_Canvas.supportsEmulationMethod("DHTML")) { CB_Elements.appendContentById("canvas_supported_emulation_methods", "<br />DHTML (DOM)"); }
 	if (CB_trim(CB_Elements.id("canvas_supported_emulation_methods").innerHTML) === "") { CB_Elements.insertContentById("canvas_supported_emulation_methods", "NONE"); }
 
-	//Calculate and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
+	//Calculates and returns the best canvas emulation method (can return "NONE", "FLASH", "SILVERLIGHT", "VML" or "DHTML"):
 	var bestEmulationMethod = CB_Canvas.bestEmulation(); //Calculates the best among all possible ones.
 	CB_Elements.insertContentById("canvas_best_emulation_method", bestEmulationMethod);
 	
@@ -70,7 +70,7 @@ function main()
 }
 
 
-//Prinst a message:
+//Prints a message:
 function printMessage(message)
 {
 	CB_Elements.appendContentById("messages", message + "<br />");

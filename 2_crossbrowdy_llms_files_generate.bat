@@ -1,6 +1,10 @@
 @echo OFF
 
-REM Adds source code files links to the README.md and llms_source_code.txt:
+REM Create llms-about-and-faq.txt:
+echo Creating llms-about-and-faq.txt...
+call php _scripts/create_about_and_faq_llms.php >llms-about-and-faq.txt
+
+REM Add source code files links to the README.md and llms_source_code.txt:
 echo Inserting links to source code files into README.md and llms-source-code.txt...
 call node _scripts/insert_js_files_links_into_readme_and_llms.js
 
@@ -16,9 +20,13 @@ REM Add tutorial links into llms-tutorial.txt:
 echo Inserting tutorial links into llms-tutorial.txt...
 call php _scripts/insert_tutorial_links_into_llms.php >llms-tutorial.txt
 
+REM Updating LLMS files version:
+echo Updating LLMS files version...
+call php _scripts/update_llms_versions.php
+
 REM Create llms-full.txt:
 echo Creating llms-full.txt...
-(for %%F in ("llms.txt" "llms-tutorial.txt" "llms-examples.txt" "llms-source-code.txt") do (
+(for %%F in ("llms.txt" "llms-about-and-faq.txt" "llms-tutorial.txt" "llms-examples-full.txt" "llms-source-code-full.txt") do (
     type "%%~F"
     echo.
     echo.

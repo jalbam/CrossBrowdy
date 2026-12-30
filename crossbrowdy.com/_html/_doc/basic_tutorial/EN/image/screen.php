@@ -25,8 +25,8 @@
 	var screenHeightPrevious = CB_Screen.getHeightPrevious(); //Gets the previous height before resizing the window.
 
 	//Gets the current and previous window resolution (in pixels):
-	var windowWidth = CB_Screen.getWindowWidth(); //Uses 'window.innerWidth' (or fallbacks to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
-	var windowHeight = CB_Screen.getWindowHeight(); //Uses 'window.innerWidth' (or fallbacks to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
+	var windowWidth = CB_Screen.getWindowWidth(); //Uses 'window.innerWidth' (or falls back to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
+	var windowHeight = CB_Screen.getWindowHeight(); //Uses 'window.innerWidth' (or falls back to 'document.documentElement.clientWidth' or 'document.body.clientWidth') internally.
 	var windowWidthPrevious = CB_Screen.getWindowWidthPrevious(); //Gets the previous width before resizing the window.
 	var windowHeightPrevious = CB_Screen.getWindowHeightPrevious(); //Gets the previous height before resizing the window.
 	
@@ -72,16 +72,16 @@
 	else { CB_console("Not compatible with FullScreen API!"); }
 	
 	//Tries to set full screen mode (recommended to be called through an event fired by the user as 'onClick' or 'onTouchStart', etc.):
-	CB_Screen.setFullScreen(); //Uses the Fullscreen API and fallbacks to other methods internally, including NW.js, Electron ones, when not available.
+	CB_Screen.setFullScreen(); //Uses the Fullscreen API and falls back to other methods internally, including NW.js, Electron ones, when not available.
 
 	//Checks whether the screen is currently in full screen mode:
 	if (CB_Screen.isFullScreen()) { CB_console("It is full screen!"); }
 	else { CB_console("It is not full screen!"); }
 	
 	//Tries to disable full screen mode:
-	CB_Screen.setFullScreen(false); //Uses the Fullscreen API and fallbacks to other methods internally, including NW.js, Electron ones, when not available.
+	CB_Screen.setFullScreen(false); //Uses the Fullscreen API and falls back to other methods internally, including NW.js, Electron ones, when not available.
 	
-	//Tries to keeps the screen awake and prevents it from turning off:
+	//Tries to keep the screen awake and prevents it from turning off:
 	//NOTE: it uses different methods internally as Apache Cordova's Insomnia plugin, Standby API, Mozilla's Wake Lock API, new W3C's Wake Lock API, old W3C's Wake Lock API, NoSleep.js library (it should be activated by an event fired by the user as 'onClick' or 'onTouchStart', etc.)...
 	CB_Screen.keepAwake(function() { CB_console("Keep awake set successfully!"); }, function() { CB_console("Keep awake could not be set successfully!"); });
 	

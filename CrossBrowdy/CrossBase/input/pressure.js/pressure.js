@@ -566,7 +566,7 @@ var AdapterPolyfill = function (_Adapter3) {
   return AdapterPolyfill;
 }(Adapter);
 
-// This class holds the states of the the Pressure config
+// This class holds the states of the Pressure config
 
 
 var Config = {
@@ -593,7 +593,7 @@ var Config = {
   }
 };
 
-// This class holds the states of the the Pressure support the user has
+// This class holds the states of the Pressure support the user has
 var Support = {
 
   // if the support has already been checked

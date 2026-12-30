@@ -13,7 +13,7 @@
 if (typeof(CB_Controllers_Proprietary) === "undefined") { var CB_Controllers_Proprietary = {}; }
 CB_Controllers_Proprietary.WII_U = function() { return CB_Controllers_Proprietary.WII_U; };
 {
-	CB_Controllers_Proprietary.WII_U.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Controllers_Proprietary.WII_U.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	/**
 	 * Keeps the "wiiu" object (if any).

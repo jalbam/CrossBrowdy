@@ -273,7 +273,7 @@ CB_Configuration[CB_BASE_NAME] =
 
 	
 	/**
-	 * Defines whether to allow Sony Playstation 4 codes set in the {@link CB_Keyboard.extended.PS4CB_Keyboard.extended.PS4} object to be defined in the key aliases even if they use codes which belong to other keys. Used by {@link CB_Keyboard}.
+	 * Defines whether to allow Sony Playstation 4 codes set in the {@link CB_Keyboard.extended.PS4} object to be defined in the key aliases even if they use codes which belong to other keys. Used by {@link CB_Keyboard}.
 	 *  @memberof CB_Configuration.CrossBase
 	 *	@constant
 	 *  @type {boolean}
@@ -303,7 +303,7 @@ CB_Configuration[CB_BASE_NAME] =
 	
 	
 	/**
-	 * Default value for the "avoidProprietary" proprietary when calling different functions of the {@link CB_Controllers} static class, as the {@link CB_Controllers.getButtonsDown}, the {@link CB_Controllers.isButtonDown} and the {@link CB_Controllers.getGamePads} functions, etc.
+	 * Default value for the "avoidProprietary" parameter when calling different functions of the {@link CB_Controllers} static class, as the {@link CB_Controllers.getButtonsDown}, the {@link CB_Controllers.isButtonDown} and the {@link CB_Controllers.getGamePads} functions, etc.
 	 *  @memberof CB_Configuration.CrossBase
 	 *	@constant
 	 *  @type {boolean}
@@ -468,7 +468,7 @@ CB_Configuration[CB_BASE_NAME] =
 			"SM2"			//SoundManager 2.
 		]
 	:
-	[ "WAAPI", "SM2", "ACMP", "AAPI" ], //IE9 have works better with SM2 than with AAPI.
+	[ "WAAPI", "SM2", "ACMP", "AAPI" ], //IE9 works better with SM2 than with AAPI.
 
 	
 	/**
@@ -506,7 +506,7 @@ CB_Configuration[CB_BASE_NAME] =
 		'audio/aac; codecs="aac"',			//audio.aac with AAC codec (?).
 		'audio/aac; codecs="mp4a.40.5"',	//audio/aac with mp4a.40.5 codec (?).
 		'audio/aac; codecs="vorbis"',		//audio.aac with Vorbis codec (?).
-		'audio/aac',						//audio/acc is for .aac.
+		'audio/aac',						//audio/aac is for .aac.
 
 		'audio/x-aac; codecs="aac"',
 		'audio/x-aac',
@@ -545,7 +545,7 @@ CB_Configuration[CB_BASE_NAME] =
  * URL for the proxy to prevent cross-domain issues through AJAX, used by {@link CB_Net.XHR.callProxy} function. Can be relative to the main script folder or not, depending on {@link CB_Configuration.CrossBase.CB_Net_XHR_PROXY_URL_RELATIVE}.
 	&lt;br />
 	NOTE: Edit the "CB_proxy.config.php" file to configure the default proxy. Apart from configuring it, adding some security measures is highly recommended.
-	Have in mind that, for safety reasons, the default proxy only allows to request the URLs defined in the "$allowedURLs" array in the "CB_proxy.config.php" file. Just edit it to allow other URLs.
+	Have in mind that, for safety reasons, the default proxy only allows requesting the URLs defined in the "$allowedURLs" array in the "CB_proxy.config.php" file. Just edit it to allow other URLs.
  *  @memberof CB_Configuration.CrossBase
  *  @name CB_Net_XHR_PROXY_URL
  *	@constant
@@ -573,7 +573,7 @@ CB_Configuration[CB_BASE_NAME].needsWAAPISim = function()
 	{
 		var waapisimForceSim = window.waapisimForceSim || undefined;
 		CB_Configuration[CB_BASE_NAME].needsWAAPISimLastReturn = //Note: copied from waapisim.js
-			//TODO: see what IE versions are compatible.
+			//TODO: check which IE versions are compatible.
 			(navigator.appVersion.indexOf("MSIE 5") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 6") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 7") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 8") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 9") === -1)
 			&amp;&amp;
 			(
@@ -615,7 +615,7 @@ CB_Configuration[CB_BASE_NAME]._supportsCanvas = function()
 			{
 				try //Uses try-catch to avoid some problems with some web clients (as BeZilla / Bon Echo 2.0.0.22Pre on Haiku OS):
 				{
-					//If fillText exists:
+					//If getContext exists:
 					if (typeof(CB_Configuration[CB_BASE_NAME]._supportsCanvasElement.getContext("2d")) !== "undefined" &amp;&amp; CB_Configuration[CB_BASE_NAME]._supportsCanvasElement.getContext("2d") !== null)
 					{
 						CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn = true; //Canvas is supported.
@@ -624,7 +624,7 @@ CB_Configuration[CB_BASE_NAME]._supportsCanvas = function()
 				} catch(E) { CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn = false; return CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn; }
 			}
 		}
-		CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn = false; //If we arrived here, canvas is not supported.
+		CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn = false; //If we get here, canvas is not supported.
 		return CB_Configuration[CB_BASE_NAME]._supportsCanvasLastReturn;
 	}
 }
@@ -776,7 +776,7 @@ CB_Configuration[CB_BASE_NAME].needsCanvasText = function()
  */
 CB_Configuration[CB_BASE_NAME].needsTimbreJS = function()
 {
-	//TODO: see what IE versions are compatible.
+	//TODO: check which IE versions are compatible.
 	return (navigator.appVersion.indexOf("MSIE 5") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 6") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 7") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 8") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 9") === -1);
 }
 
@@ -790,7 +790,7 @@ CB_Configuration[CB_BASE_NAME].needsTimbreJS = function()
  */
 CB_Configuration[CB_BASE_NAME].needsJsfx = function()
 {
-	//TODO: see what IE versions are compatible.
+	//TODO: check which IE versions are compatible.
 	return (navigator.appVersion.indexOf("MSIE 5") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 6") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 7") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 8") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 9") === -1);
 }
 
@@ -804,7 +804,7 @@ CB_Configuration[CB_BASE_NAME].needsJsfx = function()
  */
 CB_Configuration[CB_BASE_NAME].needsPressureJS= function()
 {
-	//TODO: see what IE versions are compatible.
+	//TODO: check which IE versions are compatible.
 	return (navigator.appVersion.indexOf("MSIE 5") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 6") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 7") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 8") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 9") === -1);
 }
 
@@ -818,7 +818,7 @@ CB_Configuration[CB_BASE_NAME].needsPressureJS= function()
  */
 CB_Configuration[CB_BASE_NAME].needsHammerJS = function()
 {
-	//TODO: see what IE versions are compatible.
+	//TODO: check which IE versions are compatible.
 	return (navigator.appVersion.indexOf("MSIE 5") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 6") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 7") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 8") === -1 &amp;&amp; navigator.appVersion.indexOf("MSIE 9") === -1);
 }
 
@@ -829,11 +829,11 @@ CB_Configuration[CB_BASE_NAME].needsHammerJS = function()
  *  @name needsGamepadPlus
  *  @function
  *  @returns {boolean}
- *  @todo Find a better way for this as old Firefox versions can only detect GamePad API support when the events are fired, so we cannot relay on navigator.getGamepads/navigator.webkitGetGamepads/navigator.webkitGamepads.
+ *  @todo Find a better way for this as old Firefox versions can only detect GamePad API support when the events are fired, so we cannot rely on navigator.getGamepads/navigator.webkitGetGamepads/navigator.webkitGamepads.
  */
 CB_Configuration[CB_BASE_NAME].needsGamepadPlus = function()
 {
-	//TODO: Find a better way for this as old Firefox versions can only detect GamePad API support when the events are fired, so we cannot relay on navigator.getGamepads/navigator.webkitGetGamepads/navigator.webkitGamepads.
+	//TODO: Find a better way for this as old Firefox versions can only detect GamePad API support when the events are fired, so we cannot rely on navigator.getGamepads/navigator.webkitGetGamepads/navigator.webkitGamepads.
 	return !!(typeof(navigator) === "object" &amp;&amp; navigator !== null &amp;&amp; (navigator.getGamepads || navigator.webkitGetGamepads || navigator.webkitGamepads));
 }
 
@@ -1547,7 +1547,7 @@ CB_Configuration[CB_BASE_NAME].HAMMERJS_PATH_SCRIPT_FILE = CB_Configuration[CB_B
 CB_Configuration[CB_BASE_NAME].HAMMERJS_HAMMER_TIME_PATH_SCRIPT_FILE = CB_Configuration[CB_BASE_NAME].HAMMERJS_PATH + "hammer-time/hammer-time.min.js";
 
 /**
- * Defines whether the paths defined in {@link CB_Configuration.CrossBase.HAMMERJS_PATH_SCRIPT_FILE} and {@link CB_Configuration.CrossBase.HAMMERJS_HAMMER_TIME_PATH_SCRIPT_FILE} is either absolute or relative to the CrossBrowdy script path.
+ * Defines whether the paths defined in {@link CB_Configuration.CrossBase.HAMMERJS_PATH_SCRIPT_FILE} and {@link CB_Configuration.CrossBase.HAMMERJS_HAMMER_TIME_PATH_SCRIPT_FILE} are either absolute or relative to the CrossBrowdy script path.
  *  @memberof CB_Configuration.CrossBase
  *  @name HAMMERJS_PATH_ABSOLUTE
  *	@constant
@@ -1933,11 +1933,11 @@ CB_Modules.modules[CB_BASE_NAME] =
 					{
 						if (typeof(BrowserDetect) !== "undefined" &amp;&amp; BrowserDetect !== null &amp;&amp; typeof(BrowserDetect.browser) !== "undefined" &amp;&amp; BrowserDetect.browser !== null)
 						{
-							if (CB_soundManager2Loaded || !CB_Configuration[CB_BASE_NAME].SM2_LOAD) //If SM2 has been loaded or we don't need it:
+							if (CB_soundManager2Loaded || !CB_Configuration[CB_BASE_NAME].SM2_LOAD) //If SM2 has loaded or we don't need it:
 							{
 								if (window.localStorage) //Needed for safe use of localStorage polyfill.
 								{
-									if (CB_initializeStaticObjects()) //Initializes all static objects (returns false until it loads totally).
+									if (CB_initializeStaticObjects()) //Initializes all static objects (returns false until it loads completely).
 									{
 										CB_Modules.setStatus("CrossBase", CB_Modules.STATUSES.READY);
 										loopAgain = false;
@@ -1955,7 +1955,7 @@ CB_Modules.modules[CB_BASE_NAME] =
 	//Callback function to call when module has not been loaded successfully:
 	//"onFail" => null,
 	//Needed files:
-		//Following files doesn't support IE5.0:
+		//Following files don't support IE5.0:
 		//	detect_zoom.js, CB_others.js, CB_events.js, CB_Screen.js, CB_Configuration[CB_BASE_NAME].FLASHCANVAS_PATH_SCRIPT_FILE,
 		//	CB_Configuration[CB_BASE_NAME].CANVAS_TEXT_PATH_SCRIPT_FILE, CB_Configuration[CB_BASE_NAME].SM2_PATH_SCRIPT_FILE
 	"neededFiles" :
@@ -1963,7 +1963,7 @@ CB_Modules.modules[CB_BASE_NAME] =
 			//Mandatory files:
 			"CrossBase/general/others/BrowserDetect.js" : { load: true, mandatory: true }, //BrowserDetect by Peter-Paul Koch.
 			"CrossBase/general/others/performanceAndrequestAnimationFrame.js" : { load: true, mandatory: true, id: "performanceAndrequestAnimationFrame" }, //performance.now polyfill by Paul Irish, Aaron Levine and Joan Alba Maldonado, requestAnimationFrame polyfill by Erik Moller (fixes from Paul Irish, Tino Zijdel, Andrew Mao, Klemen Slavic, Darius Bacon, Tim Hall and Joan Alba Maldonado).
-			"CrossBase/general/others/typedarray.js" : { load: true, mandatory: true, id: "typedarray" }, //typedarray.js polyfill by Linden Research, Inc. and Joshua Bell and Joshua Bell.
+			"CrossBase/general/others/typedarray.js" : { load: true, mandatory: true, id: "typedarray" }, //typedarray.js polyfill by Linden Research, Inc. and Joshua Bell.
 			"CrossBase/general/others/base64-binary.js" : { load: true, mandatory: true }, //Base64Binary by Daniel Guerrero.
 			"CrossBase/general/lz-string/lz-string.min.js" : { load: true, mandatory: true }, //lz-string (including base64-string) by pieroxy.
 			"CrossBase/general/lz-string/base64-string.js" : { load: true, mandatory: true }, //lz-string (including base64-string) by pieroxy.
@@ -2134,7 +2134,7 @@ function CB_startSoundManager2(scriptPathGiven)
 	var CB_soundManager2TimeoutFunction =
 		function()
 		{
-			CB_soundManager2Loaded = true; //SoundManager 2 has been loaded succesfully (but is not supported).
+			CB_soundManager2Loaded = true; //SoundManager 2 has been loaded successfully (but is not supported).
 			CB_soundManager2Supported = false; //SoundManager 2 is not supported.
 		};
 
@@ -2189,7 +2189,7 @@ function CB_startSoundManager2(scriptPathGiven)
 					onready: function()
 					{
 						clearTimeout(CB_soundManager2Timeout);
-						CB_soundManager2Loaded = true; //SoundManager 2 has been loaded succesfully (and is supported).
+						CB_soundManager2Loaded = true; //SoundManager 2 has been loaded successfully (and is supported).
 						CB_soundManager2Supported = true; //SoundManager 2 is supported.
 					},
 					ontimeout: CB_soundManager2TimeoutFunction
@@ -2203,7 +2203,7 @@ function CB_startSoundManager2(scriptPathGiven)
 	
 		CB_startSoundManager2Function();
 
-		//Since ontimeout event of SoundManager 2 seems not working on some platforms using Intel XDK (and maybe other Cordova-based engines), we have our own onntimeout:
+		//Since ontimeout event of SoundManager 2 seems not to work on some platforms using Intel XDK (and maybe other Cordova-based engines), we have our own ontimeout:
 		var CB_soundManager2Timeout = setTimeout(CB_soundManager2TimeoutFunction, CB_Configuration[CB_BASE_NAME].SM2_TIMEOUT_MS);
 }</pre>
     </article>
@@ -2250,7 +2250,7 @@ function CB_startSoundManager2(scriptPathGiven)
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

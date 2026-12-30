@@ -1,6 +1,6 @@
 # CrossBrowdy - Tutorial
 
-> Basic tutorial showing how to use CrossBrowdy. Step-by-step guide and documentation for using CrossBrowdy, organized by module and topic. Part of the [CrossBrowdy main LLMS index](https://crossbrowdy.com/llms.txt) file.
+> Basic tutorial showing how to use CrossBrowdy. Step-by-step guide and documentation for using CrossBrowdy, organized by module and topic. Part of the [CrossBrowdy 0.99.96.38 main LLMS index](https://crossbrowdy.com/llms.txt) file.
 
 
 ## General

@@ -114,7 +114,7 @@
 </code></pre>
 
 <p>
-	When using different bases it is important to have into account the following:
+	When using different bases it is important to take into account the following:
 	<ul>
 		<li>
 			The symbols used by the <b>base 64</b> will not be encoded neither by the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/escape" target="_blank">escape</a> function nor by the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent" target="_blank">encodeURIComponent</a> function (<b>recommended for URI components for any client, JavaScript strings or HTML code in the case that we do not want to use base 66</b>). Includes all symbols from lower bases, respecting the same order (which is their value).

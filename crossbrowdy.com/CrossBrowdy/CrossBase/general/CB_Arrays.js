@@ -21,7 +21,7 @@
  */
 var CB_Arrays = function() { return CB_Arrays; };
 {
-	CB_Arrays.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Arrays.initialized = false; //It will tell whether the object has been initialized or not.
 	
 
 	//Initializes all values:
@@ -259,7 +259,7 @@ var CB_Arrays = function() { return CB_Arrays; };
 	 *  @see {@link CB_Arrays.insertElement}
 	 */
 	/**
-	 * Inserts an element in the desired position of a given an array. Elements which are placed after it will be moved a position to the right (increasing their index).
+	 * Inserts an element in the desired position of a given array. Elements which are placed after it will be moved a position to the right (increasing their index).
 	 *  @function
 	 *  @param {array} array - The array whose element we want to delete.
 	 *  @param {integer} [index=0] - Position of the element in the given array that we want to remove.

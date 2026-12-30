@@ -87,7 +87,7 @@
 		'audio/aac; codecs="aac"',			//audio.aac with AAC codec (?).
 		'audio/aac; codecs="mp4a.40.5"',	//audio/aac with mp4a.40.5 codec (?).
 		'audio/aac; codecs="vorbis"',		//audio.aac with Vorbis codec (?).
-		'audio/aac',						//audio/acc is for .aac.
+		'audio/aac',						//audio/aac is for .aac.
 		'audio/x-aac; codecs="aac"',
 		'audio/x-aac',
 		'audio/x-m4b; codecs="aac"',

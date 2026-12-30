@@ -99,7 +99,7 @@
  */
 var CB_Elements = function() { return CB_Elements; };
 {
-	CB_Elements.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Elements.initialized = false; //It will tell whether the object has been initialized or not.
 
 
 	//Initializes all values:
@@ -266,7 +266,7 @@ var CB_Elements = function() { return CB_Elements; };
 	 *  @function
 	 *  @param {string} [tagName] - The name of the tag whose internal cache we want to clear. Use asterisk ("*") in the case that we want to clear the internal cache for {@link CB_Elements.tag} which is used when it is called with this exact parameter. If not provided, it will clear the whole internal cache or the internal cache that belongs to the "baseElement" given (if provided).
 	 *  @param {Node} [baseElement] - The node element parent whose internal cache we want to clear. If not provided but "tagName" is provided, it will clear the internal cache which matches the given "tagName" for any nodes. If it is provided but "tagName" is not, it will clear all the internal cache that belongs to this node element.
-	 *  @returns {Object} Returns the current internal cache after clearing it (if it is has been possible), which is an associative array of two dimensions (JavaScript object) whose first index belongs to the nodes, the second and last index belongs to the tag name and the value belongs to the returning value of the {@link CB_Elements.tag} function when it was called for those parameters.
+	 *  @returns {Object} Returns the current internal cache after clearing it (if it has been possible), which is an associative array of two dimensions (JavaScript object) whose first index belongs to the nodes, the second and last index belongs to the tag name and the value belongs to the returning value of the {@link CB_Elements.tag} function when it was called for those parameters.
 	 */
 	CB_Elements.tagCacheClear = function(tagName, baseElement)
 	{
@@ -521,7 +521,7 @@ var CB_Elements = function() { return CB_Elements; };
 	 *  @function
 	 *  @param {string} [classNames] - The name of the class or classes (separated by a blank space) whose internal cache we want to clear. The order of the classes is important for the internal cache. If not provided, it will clear the whole internal cache or the internal cache that belongs to the "baseElement" given (if provided).
 	 *  @param {Node} [baseElement] - The node element parent whose internal cache we want to clear. If not provided but "classNames" is provided, it will clear the internal cache which matches the given "classNames" for any nodes. If it is provided but "classNames" is not, it will clear all the internal cache that belongs to this node element.
-	 *  @returns {Object} Returns the current internal cache after cleaning it (if it is has been possible), which is an associative array of two dimensions (JavaScript object) whose first index belongs to the nodes, the second and last index belongs to the class name or class names and the value belongs to the returning value of the {@link CB_Elements.classes} function when it was called for those parameters.
+	 *  @returns {Object} Returns the current internal cache after cleaning it (if it has been possible), which is an associative array of two dimensions (JavaScript object) whose first index belongs to the nodes, the second and last index belongs to the class name or class names and the value belongs to the returning value of the {@link CB_Elements.classes} function when it was called for those parameters.
 	 */
 	CB_Elements.classesCacheClear = function(classNames, baseElement)
 	{
@@ -682,7 +682,7 @@ var CB_Elements = function() { return CB_Elements; };
 	 * Clears the internal cache used by {@link CB_Elements.id} and others. If no parameter is given, whole internal cache will be cleared.
 	 *  @function
 	 *  @param {string} [id] - The identifier of the element whose internal cache we want to clear. If not provided, it will clear the whole internal cache.
-	 *  @returns {Object} Returns the current internal cache after cleaning it (if it is has been possible), which is an associative array of one dimension (JavaScript object) whose first and unique index belongs to the identifier and the value belongs to each element.
+	 *  @returns {Object} Returns the current internal cache after cleaning it (if it has been possible), which is an associative array of one dimension (JavaScript object) whose first and unique index belongs to the identifier and the value belongs to each element.
 	 */
 	CB_Elements.idCacheClear = function(id)
 	{
@@ -1146,7 +1146,7 @@ var CB_Elements = function() { return CB_Elements; };
 		}
 		
 		//if (propertyValue === null || CB_trim(propertyValue) === "") { propertyValue = 0; }
-		if (propertyValuesNumeric.length === 0) { propertyValuesNumeric[0] = 0; } //If there are no values, it will returns 0 as the unique one.
+		if (propertyValuesNumeric.length === 0) { propertyValuesNumeric[0] = 0; } //If there are no values, it will return 0 as the unique one.
 		//if (isNaN(propertyValue)) { propertyValue = 0; }
 		//if (isNaN(propertyValue)) { propertyValue = 0; }
 		
@@ -2291,7 +2291,7 @@ var CB_Elements = function() { return CB_Elements; };
 <span class="jsdoc-message">
 	Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.2</a>
 	
-		on Mon Dec 28th 2026
+		on Wed Dec 30th 2026
 	
 	using the <a href="https://github.com/docstrap/docstrap">DocStrap template</a>.
 </span>

@@ -49,7 +49,7 @@ Some simple collisions can be managed easily:
 	}
 	if (CB_Mouse.isOverLine(0, 0, 100, 100)) //Note that a fifth parameter can also be given to specify desired "tolerance".
 	{
-		CB_console("The mouse is over an infinite line which cross both the (0, 0) and (100, 100) coordinates.");
+		CB_console("The mouse is over an infinite line which crosses both the (0, 0) and (100, 100) coordinates.");
 	}
 	if (CB_Mouse.isOverSegment(200, 500, 700, 600)) //Note that a fifth parameter can also be given to specify desired "tolerance".
 	{

@@ -11,7 +11,7 @@
  */
 var CB_Mouse = function() { return CB_Mouse; };
 {
-	CB_Mouse.initialized = false; //It will tells whether the object has been initialized or not.
+	CB_Mouse.initialized = false; //It will tell whether the object has been initialized or not.
 	
 	CB_Mouse._x = 0; //Keeps the X position of the mouse (relative to the window).
 	CB_Mouse._y = 0; //Keeps the X position of the mouse (relative to the window).

@@ -3,7 +3,7 @@
 //Path to the graphic rendering engine module:
 var CB_GEM_PATH = CB_GEM_PATH || "../simple_game_engine_files/";
 
-//Defines whether to shows debug messages or not:
+//Defines whether to show debug messages or not:
 var CB_GEM_DEBUG_MESSAGES = true;
 
 //Adds the game engine module to CrossBrowdy:
@@ -247,13 +247,13 @@ function main()
 						
 						//Inclination of the ball depends on the part of the paddle hit:
 						var verticalDistance = CB_Collisions.getDistancePoints(0, CB_GEM.data.ball.y, 0, CB_GEM.data.player2.y + CB_GEM.data.player2.height / 2);
-						var verticalIncination = 5;
-						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalIncination = 1; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalIncination = 2; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalIncination = 3; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalIncination = 4; }
-						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalIncination *= -1; }
-						CB_GEM.data.ball.movePercentageVertical = verticalIncination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
+						var verticalInclination = 5;
+						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalInclination = 1; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalInclination = 2; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalInclination = 3; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalInclination = 4; }
+						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalInclination *= -1; }
+						CB_GEM.data.ball.movePercentageVertical = verticalInclination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
 						
 						playSoundFx("hit_paddle"); //Plays the paddle hit sound.
 					}
@@ -315,13 +315,13 @@ function main()
 
 						//Inclination of the ball depends on the part of the paddle hit:
 						var verticalDistance = CB_Collisions.getDistancePoints(0, CB_GEM.data.ball.y, 0, CB_GEM.data.player1.y + CB_GEM.data.player1.height / 2);
-						var verticalIncination = 5;
-						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalIncination = 1; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalIncination = 2; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalIncination = 3; }
-						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalIncination = 4; }
-						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalIncination *= -1; }
-						CB_GEM.data.ball.movePercentageVertical = verticalIncination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
+						var verticalInclination = 5;
+						if (verticalDistance <= CB_GEM.data.player2.height / 16) { verticalInclination = 1; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 8) { verticalInclination = 2; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 6) { verticalInclination = 3; }
+						else if (verticalDistance <= CB_GEM.data.player2.height / 4) { verticalInclination = 4; }
+						if (CB_GEM.data.ball.movePercentageVertical < 0) { verticalInclination *= -1; }
+						CB_GEM.data.ball.movePercentageVertical = verticalInclination * Math.abs(CB_GEM.data.ball.movePercentageVerticalInitial);
 						
 						playSoundFx("hit_paddle"); //Plays the paddle hit sound.
 					}
@@ -516,7 +516,7 @@ function resizeElements(graphicSpritesSceneObject, firstTime)
 {
 	if (graphicSpritesSceneObject instanceof CB_GraphicSpritesScene)
 	{
-		//Calculates the sized and position of the visual elements according to the screen size:
+		//Calculates the size and position of the visual elements according to the screen size:
 		var fieldWidth = CB_Screen.getWindowWidth() - 150;
 		var fieldHeight = fieldWidth / 3;
 		var decrementPixelsHeight = 150;
@@ -686,7 +686,7 @@ function setPointerEvents()
 		pointerCoordinates.processed = false;
 		if (pointerCoordinates.type !== "pointermove") //Only modifies (enables or disables it) the pressing flag ("down" property) when the pointer is not moving:
 		{
-			pointerCoordinates.down = (pointerCoordinates.type === "pointerdown" || pointerCoordinates.type === "pointerenter"); //Defines whether the pointer is being pressing or not (note that this way it will never be true when emulating Pointer events).
+			pointerCoordinates.down = (pointerCoordinates.type === "pointerdown" || pointerCoordinates.type === "pointerenter"); //Defines whether the pointer is being pressed or not (note that this way it will never be true when emulating Pointer events).
 		}
 		e.preventDefault(); //Prevents default behaviour (it will be polyfilled internally if needed).
 	}; 
@@ -712,7 +712,7 @@ function manageInput()
 	if (CB_Keyboard.isKeyDown(CB_Keyboard.keys.ESC) || CB_Controllers.isButtonDown([5, 6, 7, 8])) { gameEnd("Game aborted"); } //After pressing the ESC key, ends the game.
 	else
 	{
-		//If return, space or a button (button 1, 2 or 3) or axis from any gamepad is pressed, starts the game (if it has not stared already):
+		//If return, space or a button (button 1, 2 or 3) or axis from any gamepad is pressed, starts the game (if it has not started already):
 		if (!CB_GEM.data.gameStarted && (CB_Keyboard.isKeyDown(CB_Keyboard.keys.ENTER) || CB_Keyboard.isKeyDown(CB_Keyboard.keys.SPACEBAR) || CB_Controllers.isButtonDown([1, 2, 3]) || CB_Controllers.getAxesDown().length > 0 || CB_Controllers.getAxesDown("", -1).length > 0))
 		{
 			gameStart(CB_GEM.graphicSpritesSceneObject);
@@ -951,302 +951,302 @@ function playMusic()
 	//Creates an instrument and adds notes:
 	var tempo = 126;
 	bandJSObject.setTimeSignature(4, 4);
-    bandJSObject.setTempo(tempo);
+	bandJSObject.setTempo(tempo);
 
-    var right = bandJSObject.createInstrument('square', 'oscillators');
+	var right = bandJSObject.createInstrument('square', 'oscillators');
 	var left = bandJSObject.createInstrument('square', 'oscillators');
 	
 	right.setVolume(0.50);
 	left.setVolume(0.50);
 
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('half', 'G4')
-    .note('quarter', 'D4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('dottedHalf', 'B4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'E4')
-    .note('quarter', 'A4')
-    .note('tripletQuarter', 'B4')
-    .note('tripletEighth', 'C5');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3');
-    
-    right.note('tripletEighth', 'B4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('half', 'G4')
-    .note('quarter', 'D4');
-    
-    left.note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'B4')
-    .note('quarter', 'C5')
-    .note('quarter', 'B4');
-    
-    left.note('quarter', 'A3, F3')
-    .note('quarter', 'A3, F3')
-    .note('quarter', 'B3, G3')
-    .note('quarter', 'B3, G3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'A4')
-    .note('tripletEighth', 'G4')
-    .note('tripletEighth', 'A4')
-    .note('quarter', 'A4')
-    .rest('quarter');
-    
-    left.note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .note('quarter', 'C4, A3')
-    .rest('quarter');
-    
-    right.note('tripletQuarter', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('quarter', 'E5')
-    .note('quarter', 'A5');
-    
-    left.note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3');
-    
-    right.note('half', 'G5')
-    .note('dottedQuarter', 'E5')
-    .note('eighth', 'C5');
-    
-    left.note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3')
-    .note('quarter', 'C4, G3, E3');
-    
-    right.note('dottedHalf', 'A4')
-    .rest('quarter');
-    
-    left.note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3');
-    
-    right.note('tripletEighth', 'A4')
-    .note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'B4')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'D5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'G5');
-    
-    left.note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .rest('tripletEighth')
-    .note('tripletEighth', 'D4, B3, G3')
-    .rest('tripletEighth')
-    .note('quarter', 'D4, B3, G3');
-    
-    right.note('tripletQuarter', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'E5')
-    .note('tripletEighth', 'C5')
-    .note('tripletEighth', 'D5')
-    .note('quarter', 'E5')
-    .note('quarter', 'A5');
-    
-    left.note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3')
-    .note('quarter', 'E4, C4, A3');
-    
-    right.note('quarter', 'B5', true)
-    .note('tripletEighth', 'B5')
-    .note('tripletEighth', 'C6')
-    .note('tripletEighth', 'B5')
-    .note('quarter', 'A5')
-    .note('quarter', 'G5');
-    
-    left.note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3')
-    .note('quarter', 'D4, B3, G3');
-    
-    right.note('whole', 'A5');
-    
-    left.note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3')
-    .note('quarter', 'C4, A3, F3');
-    
-    right.note('half', 'A5')
-    .note('half', 'B5');
-    
-    left.note('quarter', 'B3, A3, E3')
-    .note('quarter', 'B3, A3, E3')
-    .rest('tripletEighth')
-    .note('tripletEighth', 'B3, G#3, E3')
-    .rest('tripletEighth')
-    .note('quarter', 'B3, G#3, E3');
-    
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('tripletQuarter', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'G5')
-      .note('tripletEighth', 'F5')
-      .note('half', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'A3')
-      .note('quarter', 'E4, B3, A3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('half', 'A5')
-      .note('half', 'B5');
-      
-    left.note('quarter', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('tripletEighth', 'A3, F#3, D3')
-      .note('quarter', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3')
-      .note('tripletEighth', 'B3, G#3, E3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'A5')
-      .note('quarter', 'G5')
-      .note('quarter', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('tripletQuarter', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'A5')
-      .note('tripletEighth', 'G5')
-      .note('tripletEighth', 'F5')
-      .note('half', 'E5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'A3')
-      .note('quarter', 'E4, B3, A3');
-      
-    right.note('tripletQuarter', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'C6')
-      .note('tripletEighth', 'B5')
-      .note('tripletEighth', 'C6')
-      .note('quarter', 'D6')
-      .note('quarter', 'B5');
-      
-    left.note('quarter', 'F3')
-      .note('quarter', 'C4, A3, F3')
-      .note('quarter', 'G3')
-      .note('quarter', 'D4, B3, G3');
-      
-    right.note('half', 'B5')
-      .note('quarter', 'A5')
-      .rest('quarter');
-      
-    left.note('quarter', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('tripletEighth', 'E4, C4, A3')
-      .note('quarter', 'E4, C4, A3')
-      .rest('quarter');
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('half', 'G4')
+	.note('quarter', 'D4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('dottedHalf', 'B4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'E4')
+	.note('quarter', 'A4')
+	.note('tripletQuarter', 'B4')
+	.note('tripletEighth', 'C5');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3');
+	
+	right.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('half', 'G4')
+	.note('quarter', 'D4');
+	
+	left.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'B4')
+	.note('quarter', 'C5')
+	.note('quarter', 'B4');
+	
+	left.note('quarter', 'A3, F3')
+	.note('quarter', 'A3, F3')
+	.note('quarter', 'B3, G3')
+	.note('quarter', 'B3, G3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'G4')
+	.note('tripletEighth', 'A4')
+	.note('quarter', 'A4')
+	.rest('quarter');
+	
+	left.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.note('quarter', 'C4, A3')
+	.rest('quarter');
+	
+	right.note('tripletQuarter', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('quarter', 'E5')
+	.note('quarter', 'A5');
+	
+	left.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3');
+	
+	right.note('half', 'G5')
+	.note('dottedQuarter', 'E5')
+	.note('eighth', 'C5');
+	
+	left.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3')
+	.note('quarter', 'C4, G3, E3');
+	
+	right.note('dottedHalf', 'A4')
+	.rest('quarter');
+	
+	left.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3');
+	
+	right.note('tripletEighth', 'A4')
+	.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'B4')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'D5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'G5');
+	
+	left.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.rest('tripletEighth')
+	.note('tripletEighth', 'D4, B3, G3')
+	.rest('tripletEighth')
+	.note('quarter', 'D4, B3, G3');
+	
+	right.note('tripletQuarter', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'E5')
+	.note('tripletEighth', 'C5')
+	.note('tripletEighth', 'D5')
+	.note('quarter', 'E5')
+	.note('quarter', 'A5');
+	
+	left.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3')
+	.note('quarter', 'E4, C4, A3');
+	
+	right.note('quarter', 'B5', true)
+	.note('tripletEighth', 'B5')
+	.note('tripletEighth', 'C6')
+	.note('tripletEighth', 'B5')
+	.note('quarter', 'A5')
+	.note('quarter', 'G5');
+	
+	left.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3')
+	.note('quarter', 'D4, B3, G3');
+	
+	right.note('whole', 'A5');
+	
+	left.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3')
+	.note('quarter', 'C4, A3, F3');
+	
+	right.note('half', 'A5')
+	.note('half', 'B5');
+	
+	left.note('quarter', 'B3, A3, E3')
+	.note('quarter', 'B3, A3, E3')
+	.rest('tripletEighth')
+	.note('tripletEighth', 'B3, G#3, E3')
+	.rest('tripletEighth')
+	.note('quarter', 'B3, G#3, E3');
+	
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('tripletQuarter', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'G5')
+	  .note('tripletEighth', 'F5')
+	  .note('half', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'A3')
+	  .note('quarter', 'E4, B3, A3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('half', 'A5')
+	  .note('half', 'B5');
+	  
+	left.note('quarter', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('tripletEighth', 'A3, F#3, D3')
+	  .note('quarter', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3')
+	  .note('tripletEighth', 'B3, G#3, E3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'A5')
+	  .note('quarter', 'G5')
+	  .note('quarter', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('tripletQuarter', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'A5')
+	  .note('tripletEighth', 'G5')
+	  .note('tripletEighth', 'F5')
+	  .note('half', 'E5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'A3')
+	  .note('quarter', 'E4, B3, A3');
+	  
+	right.note('tripletQuarter', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'C6')
+	  .note('tripletEighth', 'B5')
+	  .note('tripletEighth', 'C6')
+	  .note('quarter', 'D6')
+	  .note('quarter', 'B5');
+	  
+	left.note('quarter', 'F3')
+	  .note('quarter', 'C4, A3, F3')
+	  .note('quarter', 'G3')
+	  .note('quarter', 'D4, B3, G3');
+	  
+	right.note('half', 'B5')
+	  .note('quarter', 'A5')
+	  .rest('quarter');
+	  
+	left.note('quarter', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('tripletEighth', 'E4, C4, A3')
+	  .note('quarter', 'E4, C4, A3')
+	  .rest('quarter');
 	
 	bandJSObject.setMasterVolume(0.25);
 	
