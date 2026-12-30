@@ -7,7 +7,7 @@
 
 - [CrossBrowdy official website](https://crossbrowdy.com/): CrossBrowdy official website.
 - [CrossBrowdy GitHub project](https://github.com/jalbam/CrossBrowdy): CrossBrowdy source code hosted on GitHub (includes its website).
-- [CrossBrowdy ReadMe.md file](https://crossbrowdy.com/README.md): README.md file.
+- [CrossBrowdy ReadMe file](https://crossbrowdy.com/README.md): README.md file.
 - [CrossBrowdy LICENSE file](https://crossbrowdy.com/CrossBrowdy/LICENSE): LICENSE file.
 - [About CrossBrowdy & FAQ](https://crossbrowdy.com/about): Information about CrossBrowdy framework.
   - [About CrossBrowdy & FAQ LLMS file](https://crossbrowdy.com/llms-about-and-faq.txt)
